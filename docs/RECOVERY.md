@@ -1,6 +1,6 @@
 # Deployment and recovery
 
-## Public archive pilot
+## Private archive pilot
 
 The pilot serves the comparative WDI annual inflation archive for Iran, 2020 through 2025. `deploy/cloudflare/export_snapshot.py` reruns the baseline normalizer against the bundled captured publication, matches it to the receipt hash, and compares the canonical record contents. The export supplies the release and receipt clocks, CC BY 4.0 license, origin link and source scope. Its only inputs are three named evidence files.
 
@@ -18,11 +18,13 @@ npm.cmd exec --yes --package wrangler@4.169.1 -- wrangler deploy --config deploy
 if ($LASTEXITCODE -ne 0) { throw "Pilot bundling failed." }
 ```
 
-Use Cloudflare's interactive Wrangler login on the project operator account. Complete any provider verification in the owner-controlled browser. Use `wrangler whoami` privately and confirm account eligibility, Free limits and its spending controls. Before an actual deployment, configure and verify a protected route or equivalent private identity gate. Deploy an approved reviewed commit manually with the pinned Wrangler command after that gate passes. Retain deployment version and access instructions in private operational evidence.
+Use the approved Cloudflare account and the pinned Wrangler build. Upload the reviewed Worker with both URL settings disabled. In the Worker’s Access tab, apply a Worker-specific policy for all traffic and allow the designated owner. Set `OWNER_ACCESS_AUDIENCE` to that Access application's audience and `OWNER_ACCESS_EMAIL` to the exact owner identity using Worker secrets. Enable only the intended `workers.dev` route after checking the policy. Keep preview routes disabled. Retain the deployment version, owner instructions and credentials in private operational storage. [Protect one Worker](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#protect-one-worker)
+
+The current hosted shell was created through Cloudflare's all-traffic Access bootstrap. For this existing Worker, use a scoped Individual Workers Editor token and keep the current production bindings with `wrangler versions upload --keep-vars`. Promote the verified version with `wrangler versions deploy`. Confirm the Worker-specific policy, production URL and disabled previews again after deployment. [Worker permissions](https://developers.cloudflare.com/workers/authorization/workers/) · [Worker versions](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/)
 
 From an independent connection, test authenticated and anonymous access first. With identity confirmed, verify `/`, `/fa`, `/snapshot.json` and `/healthz`. Confirm `upstream_probed: false`, snapshot digest agreement and `/private` returning 404 after authentication. Record HTTPS status, UTC timing, response classification and the selected Free plan. [Deployment settings](https://developers.cloudflare.com/workers/wrangler/configuration/) · [Cloudflare sign-up](https://dash.cloudflare.com/sign-up)
 
-For rollback, choose the last approved commit, rerun the export and tests, then redeploy it with the pinned command. Because the pilot embeds the reviewed snapshot and has no mutable bindings, the commit carries its data and configuration. Check both languages and the claimed source hash again. Track the version and incident dates and independently confirm Free usage and eligibility. Hosted visibility can be disabled by setting `workers_dev = false` and retaining `preview_urls = false` before a controlled redeploy. [Workers versioning](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/)
+For an access incident, disable the route and preview URLs in the Worker settings first. To redeploy, choose an approved commit with the in-Worker identity check, regenerate the verified snapshot and test both languages and the source hash. Verify the Worker-specific Access policy and configured audience and email before enabling the route again. Track the version and incident dates in the private inventory. [Workers versioning](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/)
 
 ## SQLite backup and restore
 

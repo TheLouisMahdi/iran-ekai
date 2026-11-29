@@ -3,7 +3,7 @@
 ## Operational checkpoint limits
 
 - The browser console is local review software. Hosted authentication, alerts, workload controls, the AI assistant and remaining functional areas still require production implementation and acceptance.
-- A zero-cost claim requires account controls and measured operation. Provider documentation and the local Worker test cover limits and compatibility.
+- Edge showed Workers Free and Zero Trust Free for the approved account. A zero-cost operating claim still needs a running service and measured bills. The archive Worker passed local access tests with a simulated identity.
 - No model completed a production-quality Persian benchmark or a deployed inference route. The small benchmark measures only narrowly specified tasks.
 - The USDT review labels available candle and indicative context. Independently observed reopening depth, quote alignment and execution remain unresolved.
 

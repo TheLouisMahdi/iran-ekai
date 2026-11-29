@@ -1,0 +1,139 @@
+{
+  "deployment": {
+    "commit": "147af9a",
+    "deployment": "f4c7e01c-4664-475b-8a79-54fbde2e6fb1",
+    "version": "b6f7afbf-81d7-4eb1-8c04-b260bf59aed8",
+    "previous_version": "d089df04-8b5e-47e4-8304-108f658b6076",
+    "production_route": true,
+    "previews": false,
+    "bindings": [
+      "OFFICIAL_CPI:durable_object_namespace",
+      "OWNER_ACCESS_AUDIENCE:secret_text",
+      "OWNER_ACCESS_EMAIL:secret_text"
+    ]
+  },
+  "source": {
+    "catalog_url": "https://amar.org.ir/prices",
+    "official_pdf_url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "official_pdf_http_status": 200,
+    "official_pdf_bytes": 555819,
+    "official_pdf_captured_at": "2026-11-29T17:00:19.0002050Z",
+    "official_pdf_sha256": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+    "period": "1405-07",
+    "published_solar_hijri": "1405-08-05",
+    "base_year_solar_hijri": 1400,
+    "index": "761.8",
+    "monthly_percent": "4.4",
+    "year_on_year_percent": "88.7",
+    "twelve_month_percent": "76.8",
+    "workbook_entries_crc_verified": 5,
+    "workbook_values_match_official_pdf_when_rounded": true,
+    "central_bank_probe": "timeout from the Windows environment"
+  },
+  "anonymous": {
+    "status": 302,
+    "paths": [
+      "/",
+      "/fa",
+      "/snapshot.json",
+      "/official-cpi.json"
+    ]
+  },
+  "owner_browser": {
+    "verified": [
+      "/fa"
+    ],
+    "seed_render_verified": true
+  },
+  "ci": {
+    "run_id": 46289834524,
+    "result": "success in all four jobs",
+    "worker_tests": 11,
+    "fallback_run_id": 46291223159
+  },
+  "hosted_cron": {
+    "production_readiness": "scheduled_with_origin_tls_blocker",
+    "observed_scheduled_runs": [
+      {
+        "checked_at": "2026-11-29T17:40:20.292Z",
+        "stage": "catalog",
+        "status": "unavailable",
+        "origin_http_status": 525
+      },
+      {
+        "checked_at": "2026-11-29T17:45:17.717Z",
+        "stage": "catalog",
+        "status": "unavailable",
+        "origin_http_status": 526
+      }
+    ],
+    "latest_attempt_read_in_owner_session": true,
+    "latest_reviewed_pdf_retained_after_both_failures": true,
+    "live_numeric_refresh_verified": false,
+    "tls_verification_required": true,
+    "steady_cron": "17 */6 * * *",
+    "next_in_cloudflare_dashboard_utc": "2026-11-29T18:17:00Z",
+    "owner_access_policy_confirmed_after_schedule_change": true
+  },
+  "fallback_deployment": {
+    "commit": "2c2b802",
+    "deployment": "47f4b0f9-d431-4e71-9400-5493936b20cf",
+    "version": "6450fadf-5d8f-4259-a2cd-44a11c3702bc",
+    "created_on": "2026-11-29T17:43:52.112081Z",
+    "production_route": true,
+    "previews": false,
+    "bindings": [
+      "OFFICIAL_CPI:durable_object_namespace",
+      "OWNER_ACCESS_AUDIENCE:secret_text",
+      "OWNER_ACCESS_EMAIL:secret_text"
+    ]
+  },
+  "strict_tls_followup": {
+    "cloudflare_last_observed_before_mehr_fallback": {
+      "checked_at": "2026-11-29T18:17:05.779Z",
+      "stage": "catalog",
+      "amar.org.ir": 526,
+      "www.amar.org.ir": 525
+    },
+    "windows_strict_openssl": "unexpected EOF before peer certificate on both official hosts, including with verified Certum intermediate",
+    "github_ci": {
+      "run_id": 46294513163,
+      "job_id": 141445334160,
+      "outcome": "ECONNRESET on both official hosts with default trust and verified supplementary intermediate"
+    },
+    "intermediate_sha256_der": "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+    "public_repo_candidates": {
+      "repository": "https://github.com/sepehr071/amar-mcp",
+      "commit": "dd62052e82a9c550144e51a2b4f3718b310a53c0",
+      "fixture_pdf_sha256": "3f3188ca2860aaa71056ad49e4ecaccadb7385cb9c5ea485538177c44ea428cc",
+      "fixture_xlsx_bytes": 22084,
+      "sci_xlsx_content_length": 912952,
+      "eligible_as_original": false
+    },
+    "laptop_vpn_configuration_changed": false
+  },
+  "hosted_mehr_republication": {
+    "commit": "ccf59bc",
+    "deployment": "643c0428-c3d2-4669-8ae9-bdcfd7a9eb23",
+    "version": "c52e80f0-f029-4a46-94e3-96a95aa833a4",
+    "scheduled_invocation_outcome": "ok",
+    "checked_at": "2026-11-29T18:30:54.915Z",
+    "official_catalog_http_status": { "amar.org.ir": 526, "www.amar.org.ir": 526 },
+    "capture": {
+      "source_url": "https://www.mehrnews.com/news/6992806",
+      "classification": "attributed_republication",
+      "retrieved_at": "2026-11-29T18:30:55.986Z",
+      "publisher_published_at": "2026-10-28T12:18:02.000Z",
+      "sha256": "a79390dbede58a1ddfab83d0749515094a0223bd12895eddcd6b940c04a96805",
+      "period": "1405-07",
+      "matched_official_metrics": 4,
+      "new_reporting_period": false
+    },
+    "owner_browser_verified": ["/official-cpi.json", "/fa"],
+    "official_workbook_acquired_by_cloudflare": false,
+    "steady_schedule_verified_at": "2026-11-29T18:31:51.6222959Z",
+    "steady_schedules": ["* * * * *", "17 */6 * * *"],
+    "temporary_schedule_removed": true,
+    "previews": false
+  }
+}

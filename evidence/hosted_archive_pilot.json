@@ -1,0 +1,102 @@
+{
+  "surface": "private_read_only_comparative_archive",
+  "deployment": {
+    "commit": "9ae535a",
+    "deployment_id": "f492c8d5-da21-4452-9170-6712fb3ca78f",
+    "version_id": "d089df04-8b5e-47e4-8304-108f658b6076",
+    "created_on": "2026-11-29T16:49:42.899641Z",
+    "traffic_percentage": 100,
+    "rollback_id": "614cef26-0f24-4b34-bc7c-c5c8a32f07c1",
+    "rollback_version": "de7ad2d6-e713-45be-8115-fe49778f8e52",
+    "production_route": true,
+    "preview_urls": false,
+    "encrypted_bindings": [
+      "OWNER_ACCESS_AUDIENCE",
+      "OWNER_ACCESS_EMAIL"
+    ]
+  },
+  "anonymous_verification": {
+    "checked_at": "2026-11-29T16:49:59.0416676Z",
+    "scope": "fresh unauthenticated Windows HTTPS requests",
+    "routes": [
+      {
+        "path": "/",
+        "status": 302,
+        "access_redirect": true
+      },
+      {
+        "path": "/fa",
+        "status": 302,
+        "access_redirect": true
+      },
+      {
+        "path": "/style.css",
+        "status": 302,
+        "access_redirect": true
+      },
+      {
+        "path": "/snapshot.json",
+        "status": 302,
+        "access_redirect": true
+      },
+      {
+        "path": "/healthz",
+        "status": 302,
+        "access_redirect": true
+      },
+      {
+        "path": "/private",
+        "status": 302,
+        "access_redirect": true
+      }
+    ],
+    "spoofed_email_header_status": 302
+  },
+  "owner_verification": {
+    "status": "verified",
+    "checked_at": "2026-11-29T16:57:03.687173+00:00",
+    "session": "owner-authenticated Microsoft Edge",
+    "pages": [
+      {
+        "path": "/",
+        "lang": "en",
+        "direction": "ltr",
+        "records": 6,
+        "matches_hosted_json": true,
+        "source_link_verified": true
+      },
+      {
+        "path": "/fa",
+        "lang": "fa",
+        "direction": "rtl",
+        "records": 6,
+        "matches_hosted_json": true,
+        "source_link_verified": true
+      }
+    ],
+    "snapshot": {
+      "path": "/snapshot.json",
+      "matching_fields": 15,
+      "matches_committed_snapshot": true,
+      "original_capture_sha256_matches": true,
+      "observation_years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "scope": "comparative_archive",
+      "revision": "2026-11-11",
+      "payload_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54"
+    },
+    "health": {
+      "path": "/healthz",
+      "status": "ok",
+      "upstream_probed": false
+    }
+  },
+  "observed_billing": "not_measured",
+  "production_acceptance": "open"
+}

@@ -8,6 +8,7 @@ dist/
 .env
 !.env.example
 .wrangler/
+node_modules/
 /deploy/worker-dry-run/
 *.log
 *.zip

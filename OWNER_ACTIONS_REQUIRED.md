@@ -1,6 +1,6 @@
 # Owner actions for the next phase
 
-The project repository is private. To unblock private hosting, open the intended Cloudflare project account in Edge and confirm an eligible Free configuration and the identity-control entitlement. Complete any provider sign-in or verification yourself. Authorize only the minimum project-scoped deployment access once no-spend and private access have been checked. Keep initial credentials and recovery material in secure storage. The exact continuation is in [next actions](NEXT_ACTIONS.md) and [secure account handover](docs/SECURE_HANDOVER.md).
+The project repository is private. The owner approved the Cloudflare account signed in to Edge for the read-only pilot. Workers Free and Zero Trust Free are active. The archive Worker is deployed. The project-only credential was handed over through Windows DPAPI and used to deploy the approved archive version. The owner completed the email sign-in. Both language pages and the full archive response were verified. Revoke the temporary token in Cloudflare Account API tokens. Complete any provider sign-in verification in the owner-controlled browser. Keep initial credentials and recovery material in secure storage. The exact continuation is in [next actions](NEXT_ACTIONS.md) and [secure account handover](docs/SECURE_HANDOVER.md).
 
 Phase 0 can run with no account. No account, billing plan, public repository or production deployment was created. Operational and geographic eligibility remains pending.
 

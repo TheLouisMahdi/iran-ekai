@@ -18,9 +18,19 @@ Date 2026-11-29. Delivery status `LATEST_VERIFIED_CHECKPOINT`. The working proje
 
 The integrated checkpoint passed 119 application and regression tests, four Python recovery tests and four Worker tests. A protected HTTP smoke check returned two research matches and one recorded forecast. The application served 20 serial loopback requests to the 90-day market API with a 16.38 ms median. This route measurement covers local serial requests. The recorded PyPI advisory scan returned no listed advisories for 15 installed functional dependencies. [Test evidence](evidence/checkpoint_verification.txt) · [Advisory snapshot](evidence/dependency_advisories.json)
 
+## 2026-11-29 checkpoint re-verification
+
+The extracted baseline reproduced 100 tests. The updated package passed 121 application tests, four recovery tests and five Worker tests. Local Wrangler returned HTTP 403 without Access context and HTTP 200 on the known archive paths with a simulated matching identity. Edge showed active Workers Free and Zero Trust Free in the account the owner approved for the read-only pilot. The approved archive version serves all traffic behind owner-only Cloudflare Access. Anonymous checks on six paths received HTTP 302 to the gate. The owner session verified both language pages, Persian RTL, the primary link to the World Bank publication, six records and archive health. All 15 JSON fields matched the committed snapshot and the original capture matched its recorded SHA-256. Billed spend, hosted source access and production uptime remain open. [Hosted pilot evidence](evidence/hosted_archive_pilot.json) [Re-verification record](evidence/continuation_verification.md)
+
+## Hosted CPI and market collection
+
+Cloudflare Free retrieved 14 Iranian market estimates and the world gold spot reference on schedule. The owner session verified 15 fresh quotes, both languages and the XAU timestamp advancing without a reload. Anonymous requests to all eight endpoints reached the access gate. [Market evidence](evidence/hosted_market_refresh.json)
+
+Cloudflare Cron captured the national CPI republication from Mehr News Agency at `18:30:55Z`. The four figures match the retained original Mehr 1405 report. The first direct hosted SCI workbook capture remains blocked by origin TLS errors. No newer national SCI release was verified. The official and republication records have independent provenance. The six-hour CPI and one-minute market triggers are active. [CPI evidence](evidence/official_cpi_refresh.json)
+
 ## Open acceptance gates
 
-- Private hosted identity, hard zero-charge evidence and an authorized host that runs while the laptop is off. No production URL or hosted private access was verified.
+- Seven days of hosted uptime and measured zero charges. Owner-only access and server-side Cron execution were verified for the Cloudflare pilot.
 - Official SCI receipt and validation, wider domestic indicator coverage, dated reopenings and permission for production redistribution.
 - End-to-end LLM assistant, full research autonomy, scientific learning, calibrated prospective forecasts, comprehensive private portfolio/advisory features and remaining interface and administration areas.
 - Hosted security review, service-side origin access, operation logs, resource exhaustion and at least seven observed production days.

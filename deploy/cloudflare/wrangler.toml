@@ -1,9 +1,25 @@
-name = "iran-ekai-public-pilot"
+name = "iran-ekai-archive-pilot"
 main = "worker.mjs"
 compatibility_date = "2026-11-29"
 workers_dev = false
 preview_urls = false
 upload_source_maps = false
 
+[exports.OfficialCpiArchive]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.MarketQuoteArchive]
+type = "durable-object"
+storage = "sqlite"
+
+[[durable_objects.bindings]]
+name = "OFFICIAL_CPI"
+class_name = "OfficialCpiArchive"
+
+[[durable_objects.bindings]]
+name = "MARKET_QUOTES"
+class_name = "MarketQuoteArchive"
+
 [triggers]
-crons = []
+crons = ["17 */6 * * *", "* * * * *"]

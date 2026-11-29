@@ -1,0 +1,44 @@
+{
+  "plan": "Workers Free and Zero Trust Free",
+  "market_rollout": {
+    "commit": "de911fd",
+    "deployment": "a598ae7b-806c-4e21-b811-b006fb1fbd78",
+    "version": "75e5bd80-d1bc-4b92-8f51-230d6734f6e0",
+    "created_at": "2026-11-29T18:12:22.177309Z"
+  },
+  "runtime": {
+    "cron": "* * * * *",
+    "origin_invocation": "Cloudflare Cron",
+    "state": "MarketQuoteArchive SQLite Durable Object",
+    "selected_verified_runs": {
+      "nerkhara": {
+        "source_url": "https://nerkhara.com/api/v1/latest.json",
+        "captured_at": "2026-11-29T18:22:55.591Z",
+        "next_captured_at": "2026-11-29T18:32:53.019Z",
+        "accepted": 14,
+        "usd_publisher_updated_at": "2026-11-29T18:17:07.000Z",
+        "unit": "IRT"
+      },
+      "gold_api": {
+        "source_url": "https://api.gold-api.com/price/XAU",
+        "captured_at": ["2026-11-29T18:23:53.126Z", "2026-11-29T18:24:53.218Z", "2026-11-29T18:25:53.101Z", "2026-11-29T18:32:53.019Z"],
+        "accepted_per_run": 1,
+        "selected_publisher_updated_at": "2026-11-29T18:24:28.000Z",
+        "unit": "USD per troy ounce"
+      }
+    }
+  },
+  "owner_browser": {
+    "paths": ["/", "/fa", "/markets.json"],
+    "valid_quotes": 15,
+    "fresh_at_check": 15,
+    "xau_publisher_time_before": "2026-11-29T18:24:28.000Z",
+    "xau_publisher_time_after_without_page_reload": "2026-11-29T18:26:28.000Z"
+  },
+  "anonymous_https": {
+    "status": 302,
+    "gate": "Cloudflare Access",
+    "paths": ["/", "/fa", "/markets.json", "/markets.js", "/official-cpi.json", "/snapshot.json", "/style.css", "/healthz"]
+  },
+  "ci": { "run_id": 46294898120, "worker_tests": 17, "result": "success" }
+}

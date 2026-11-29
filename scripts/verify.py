@@ -153,6 +153,18 @@ def verify_phase02():
     print("Verified Phase 0.2 evidence for 15 source captures, nine series, 12 events and strict replay.",flush=True)
 
 
+def verify_workflow_pins():
+    # The evidence manifest records the original pins. The workflows carry the current pins.
+    workflows = ROOT / ".github/workflows"
+    for workflow in sorted([*workflows.glob("*.yml"), *workflows.glob("*.yaml")]):
+        for match in re.finditer(r"^\s*(?:-\s+)?uses:\s*(\S+)", workflow.read_text(encoding="utf-8"), re.M):
+            action = match.group(1).strip("'\"")
+            if action.startswith("./"):
+                continue
+            check(re.fullmatch(r"[^@\s]+@[0-9a-f]{40}", action) is not None,
+                  f"{workflow.name}: external action must use a full commit SHA: {action}")
+
+
 def verify_project():
     schema = validator(ROOT / "schemas/record-v1.schema.json")
     example = Settings.read(ROOT / "config/pipeline.example.toml")
@@ -167,13 +179,7 @@ def verify_project():
     records = verify_live_evidence(schema)
     domestic_runs = verify_phase01(schema)
     verify_phase02()
-    pins = read_json("evidence/ci_action_pins.json")
-    workflow = (ROOT / ".github/workflows/verify.yml").read_text(encoding="utf-8")
-    for key, value in pins.items():
-        if isinstance(value, dict):
-            sha = value["sha"]
-            check(re.fullmatch("[0-9a-f]{40}", sha) is not None and f"{key}@{sha}" in workflow,
-                  "CI pin mismatch")
+    verify_workflow_pins()
     print(f"Verified project syntax, registry ({count}), requirements ({requirements}), "
           f"contracts ({len(schema.schema['$defs'])}), live records ({records}), configuration, CI pins and Phase 0.1 live evidence ({domestic_runs} runs).",
           flush=True)

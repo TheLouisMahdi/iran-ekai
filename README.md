@@ -3,7 +3,9 @@
 **Intelligence Beyond Economics.**  
 Technical identifier `iran-ekai`.
 
-The verified checkpoint provides a local Persian and English dashboard, an attributed SQLite archive, a research watcher and search, a forecast ledger, and an optional owner console. The owner console provides a purchasing power calculator, evidence search and the recorded forecast ledger. The repository is private by owner direction. The [acceptance report](FINAL_ACCEPTANCE_REPORT.md) records deployment gates.
+The verified checkpoint provides a local Persian and English dashboard, an attributed SQLite archive, a research watcher and search, a forecast ledger, and an optional owner console. The owner console provides a purchasing power calculator, evidence search and the recorded forecast ledger. The repository and hosted dashboard are private. [Acceptance report](FINAL_ACCEPTANCE_REPORT.md)
+
+The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
 
 ## Start the dashboard
 

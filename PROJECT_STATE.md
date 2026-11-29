@@ -3,10 +3,10 @@
 ## Operational checkpoint
 
 **CONFIRMED**  
-The local bilingual dashboard, scoped research retrieval, forecast ledger, USDT review, optional owner calculator and SQLite recovery are implemented. D-023 governs private visibility. Original baseline studies and source contracts remain the system of record.
+The local bilingual dashboard, scoped research retrieval, forecast ledger, USDT review, optional owner calculator and SQLite recovery are implemented. The private hosted dashboard collected 14 Iranian market estimates and the world gold spot reference on Cloudflare Free. Both languages show the rates, source timestamps and freshness. The hosted archive checks national CPI every six hours. After the official origin returned TLS errors, the fallback captured four Mehr 1405 figures from Mehr News Agency and matched them to the last verified original SCI release. D-023 governs private visibility. The baseline passed 100 tests when re-extracted. The updated checkpoint passed 121 Python, four recovery and 17 Worker tests. [Market refresh](docs/MARKET_REFRESH.md) · [CPI rollout evidence](evidence/official_cpi_refresh.json)
 
 **OPEN**  
-Production hosting requires an authorized eligible Free account and a verified private access gateway. Laptop-independent uptime, zero billed service cost, current official domestic CPI, calibrated forecasts and all remaining end-to-end product gates remain open. Start with [the acceptance report](FINAL_ACCEPTANCE_REPORT.md).
+The owner-approved Cloudflare account shows Workers Free and Zero Trust Free. The hosted Worker retains the exact-owner Access policy and two encrypted bindings. Live owner checks verified both languages, the archive and price data. Full Python hosting and persistence require a separate eligible runtime. Sustained uptime, measured billing, direct scheduled SCI acquisition, calibrated forecasts and the remaining end-to-end product gates remain open. [Deployment evidence](evidence/hosted_archive_pilot.json) · [Acceptance report](FINAL_ACCEPTANCE_REPORT.md)
 
 ## Phase 0 baseline
 

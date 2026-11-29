@@ -20,6 +20,7 @@ A prospective smoke check also issued two research forecasts for November 30, 20
 - The persistence baseline uses the latest eligible full UTC day from the preceding 14 dates. The weekly naive baseline needs the eligible value for exactly seven calendar days before the target. The common-cohort rule records unavailable inputs or outcomes separately.
 - The issue command timestamps and commits its point estimate before the target day starts. For retries with the same explicit input cutoff, it returns the existing ledger entry while issuance is open. Forecasts include the model version, input revision, receipt, URL and payload SHA-256. The score operation writes the first numeric outcome and signed and absolute errors once. Local SQLite triggers block ordinary update and delete operations on these ledgers. File-level administration remains a privileged trust boundary.
 - The benchmark contains point errors. Nominal coverage, interval width, calibration, regime robustness and markets other than this commodity series require separate experiments. The module omits unsupported prediction intervals and probabilities.
+- `forecast score-ready` records up to 30 newly available scores per invocation by default, with a maximum of 100. It scores closed UTC days against the earliest captured numeric revision of the complete target interval. Missing or misaligned outcomes stay open. Each batch is atomic and retries do not rewrite recorded evaluations. An authorized collector or timer can invoke it after importing outcomes.
 
 ## Reproduction
 
@@ -29,10 +30,11 @@ From the repository root with the package installed, import the archive into a s
 python -m iran_ekai memory import-eia --db forecast-demo.sqlite --file data/phase02/eia-brent-via-fred.csv --proof evidence/phase02/brent_archive.json
 python -m iran_ekai forecast backtest --db forecast-demo.sqlite --series eia.brent.daily --from 2025-01-01 --to 2025-12-31 --as-of 2026-11-29T09:59:47.547944Z
 python -m iran_ekai forecast backtest --db forecast-demo.sqlite --series eia.brent.daily --from 2025-01-01 --to 2025-12-31 --as-of 2026-11-29T09:59:47.547944Z --retrospective
+python -m iran_ekai forecast score-ready --db forecast-demo.sqlite --limit 30
 python -m unittest discover -s tests -p test_forecast.py -v
 ```
 
-The focused suite passed six tests on Python 3.11. It exercises immutable issuance, idempotency, pre-cutoff and withdrawn data, first numeric scoring and two distinct evaluation modes. Restrict future forecast evidence to duly authorized data with timely capture. Schedule repeated collection, issuance and scoring before evaluating prospective performance. Keep daily market observation labels, publisher release times and capture timestamps distinct.
+The focused suite passed eight tests on Python 3.11. It exercises immutable issuance, retries, pre-cutoff and withdrawn data, first numeric scoring, batch rollback and both evaluation modes. The command ran successfully against an empty ledger and scored zero records. Prospective performance requires repeat collection, issuance and observed outcomes from authorized sources.
 
 ## Attribution
 

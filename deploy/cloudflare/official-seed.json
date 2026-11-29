@@ -1,0 +1,15 @@
+{
+  "period": "1405-07",
+  "calendar": "solar-hijri",
+  "base_year": 1400,
+  "scope": "national_households",
+  "index": "761.8",
+  "monthly_percent": "4.4",
+  "year_on_year_percent": "88.7",
+  "twelve_month_percent": "76.8",
+  "source_url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+  "catalog_url": "https://amar.org.ir/prices",
+  "publication_date": "1405-08-05",
+  "payload_sha256": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+  "verification": "reviewed_official_pdf"
+}
