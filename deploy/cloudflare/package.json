@@ -1,0 +1,11 @@
+{
+  "name": "iran-ekai-archive-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3"
+  }
+}

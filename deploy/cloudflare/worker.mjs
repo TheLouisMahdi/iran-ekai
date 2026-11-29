@@ -1,4 +1,9 @@
 import snapshot from "./snapshot.json" with { type: "json" };
+import { initialState, OfficialCpiArchive } from "./official-cpi.mjs";
+
+export { OfficialCpiArchive };
+
+const officialArchive = env => env?.OFFICIAL_CPI?.getByName("national");
 
 const securityHeaders = {
   "Content-Security-Policy": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
@@ -18,6 +23,7 @@ a{color:var(--accent)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .tagline{margin-block:.25rem 1.4rem}
 article{background:white;border:1px solid #a9c9c6;border-radius:1rem;padding:clamp(1rem,4vw,2rem)}
+article+article{margin-block-start:1rem}
 table{width:100%;border-collapse:collapse;text-align:start;font-variant-numeric:tabular-nums}
 th,td{text-align:start;border-block-end:1px solid #b9d4d0;padding:.5rem}
 footer{margin-block-start:1rem}
@@ -45,7 +51,41 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function dashboard(lang) {
+function officialPanel(lang, { latest, last_attempt: attempt }) {
+  const fa = lang === "fa";
+  const labels = fa ? ["شاخص قیمت مصرف‌کننده", "تورم ماهانه (درصد)", "تورم نقطه‌به‌نقطه (درصد)", "تورم دوازده‌ماهه (درصد)"]
+    : ["Consumer price index", "Monthly inflation (%)", "Year-on-year inflation (%)", "Twelve-month inflation (%)"];
+  const values = [latest.index, latest.monthly_percent, latest.year_on_year_percent, latest.twelve_month_percent];
+  const rows = labels.map((label, i) => `<tr><th scope="row">${label}</th><td><bdi>${escape(Number(values[i]).toFixed(1))}</bdi></td></tr>`).join("");
+  const status = attempt?.status === "unavailable"
+    ? (fa ? "آخرین دریافت ناموفق بود. آخرین دادهٔ تأییدشده نمایش داده می‌شود." : "The latest check failed. Showing the last verified release.")
+    : attempt ? (fa ? "منبع رسمی بررسی شد." : "Official source checked.")
+      : (fa ? "گزارش رسمی تأییدشده. نتیجهٔ نخستین بررسی زمان‌بندی‌شده هنوز ثبت نشده است."
+        : "Verified official release. No scheduled check has been recorded yet.");
+  return `<article aria-labelledby="official-title">
+  <h2 id="official-title">${fa ? "شاخص ملی قیمت مصرف‌کننده | مرکز آمار ایران" : "National CPI | Statistical Center of Iran"}</h2>
+  <p>${fa ? "کل خانوارهای کشور · ماه شمسی" : "All households nationwide · Solar Hijri month"}
+  <bdi>${escape(latest.period)}</bdi> · ${fa ? "سال پایه" : "Base year"} <bdi>${latest.base_year}</bdi></p>
+  <p>${status} ${attempt ? `<bdi>${escape(attempt.checked_at)}</bdi>` : ""}</p>
+  <table><tbody>${rows}</tbody></table>
+  <footer><a href="${escape(latest.source_url)}">${fa ? "سند اصلی مرکز آمار" : "Official SCI release"}</a> ·
+  <a href="/official-cpi.json">${fa ? "داده و وضعیت دریافت" : "Data and collection status"}</a></footer>
+  </article>`;
+}
+
+async function officialState(env) {
+  const archive = officialArchive(env);
+  if (!archive) return initialState;
+  try {
+    const result = await archive.fetch("https://official-cpi.invalid/state");
+    if (result.ok) return await result.json();
+  } catch {
+    // Keep the reviewed release available during a storage incident.
+  }
+  return { ...initialState, last_attempt: { status: "unavailable", checked_at: "", reason: "archive_unavailable" } };
+}
+
+function dashboard(lang, official) {
   const m = messages[lang];
   const rows = snapshot.observations.map(({ year, value }) =>
     `<tr><th scope="row"><bdi>${escape(year)}</bdi></th><td><bdi>${escape(value ?? "—")}</bdi></td></tr>`
@@ -56,6 +96,7 @@ function dashboard(lang) {
   <header class="masthead"><div><h1 lang="en" dir="ltr">iran'eka'i</h1>
   <p class="tagline" lang="en" dir="ltr">Intelligence Beyond Economics.</p></div>
   <a href="${m.switchUrl}" hreflang="${m.switchLanguage}" lang="${m.switchLanguage}">${m.switchLabel}</a></header>
+  ${officialPanel(lang, official)}
   <article aria-labelledby="snapshot-title"><h2 id="snapshot-title">${m.title}</h2><p>${m.scope}</p>
   <p>${m.revision} <bdi>${escape(snapshot.revision)}</bdi> · ${m.retrieved}
   <bdi>${escape(snapshot.retrieved_at)}</bdi></p>
@@ -80,6 +121,18 @@ function response(request, body, mime, { status = 200, ...extra } = {}) {
 }
 
 export default {
+  async scheduled(controller, env) {
+    const archive = officialArchive(env);
+    if (!archive) throw new Error("Official CPI archive binding missing");
+    const result = await archive.fetch("https://official-cpi.invalid/collect", {
+      method: "POST", headers: { "x-scheduled-at": String(controller.scheduledTime) },
+    });
+    if (!result.ok) throw new Error("Official CPI collector could not record the check");
+    const attempt = await result.json();
+    console.info("Official CPI scheduled check", attempt);
+    if (attempt.status === "unavailable") throw new Error("Official CPI source check failed");
+  },
+
   async fetch(request, env, ctx) {
     const access = ctx?.access;
     const audience = env?.OWNER_ACCESS_AUDIENCE;
@@ -101,9 +154,9 @@ export default {
     }
     switch (new URL(request.url).pathname) {
       case "/":
-        return response(request, dashboard("en"), "text/html");
+        return response(request, dashboard("en", await officialState(env)), "text/html");
       case "/fa":
-        return response(request, dashboard("fa"), "text/html");
+        return response(request, dashboard("fa", await officialState(env)), "text/html");
       case "/style.css":
         return response(request, style, "text/css");
       case "/healthz":
@@ -115,6 +168,8 @@ export default {
         }), "application/json");
       case "/snapshot.json":
         return response(request, JSON.stringify(snapshot), "application/json");
+      case "/official-cpi.json":
+        return response(request, JSON.stringify(await officialState(env)), "application/json");
       default:
         return response(request, "Not found\n", "text/plain", { status: 404 });
     }

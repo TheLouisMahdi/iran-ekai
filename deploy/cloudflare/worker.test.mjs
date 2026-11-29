@@ -13,7 +13,7 @@ function request(path, init, env = bindings, context = owner) {
 
 test("every endpoint denies requests without the configured owner and Access audience", async () => {
   const headers = { "Cf-Access-Authenticated-User-Email": bindings.OWNER_ACCESS_EMAIL };
-  for (const path of ["/", "/fa", "/style.css", "/healthz", "/snapshot.json"]) {
+  for (const path of ["/", "/fa", "/style.css", "/healthz", "/snapshot.json", "/official-cpi.json"]) {
     const denied = await request(path, { headers }, bindings, {});
     assert.equal(denied.status, 403);
     assert.equal(await denied.text(), "Access required\n");
@@ -82,4 +82,17 @@ test("only fixed archive paths and read-only methods are available to the owner"
   assert.equal(post.status, 405);
   assert.equal(post.headers.get("Allow"), "GET, HEAD");
   assert.equal(post.headers.get("Set-Cookie"), null);
+});
+
+test("official CPI is labeled and separate from the comparative archive", async () => {
+  const state = await (await request("/official-cpi.json")).json();
+  assert.equal(state.latest.scope, "national_households");
+  assert.equal(state.latest.verification, "reviewed_official_pdf");
+  assert.equal(state.last_attempt, null);
+  const english = await (await request("/")).text();
+  const persian = await (await request("/fa")).text();
+  assert.match(english, /Statistical Center of Iran/);
+  assert.match(persian, /مرکز آمار ایران/);
+  assert.ok(english.indexOf("official-title") < english.indexOf("snapshot-title"));
+  assert.equal((await request("/official-cpi.json", { method: "POST" })).status, 405);
 });

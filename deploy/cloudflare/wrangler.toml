@@ -5,5 +5,13 @@ workers_dev = false
 preview_urls = false
 upload_source_maps = false
 
+[exports.OfficialCpiArchive]
+type = "durable-object"
+storage = "sqlite"
+
+[[durable_objects.bindings]]
+name = "OFFICIAL_CPI"
+class_name = "OfficialCpiArchive"
+
 [triggers]
-crons = []
+crons = ["17 */6 * * *"]

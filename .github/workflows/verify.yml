@@ -29,4 +29,7 @@ jobs:
       - name: Verify recovery
         run: python -B -m unittest discover -s deploy -p 'test_*.py'
       - name: Verify Workers pilot
-        run: node --test deploy/cloudflare/worker.test.mjs
+        working-directory: deploy/cloudflare
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm test
