@@ -50,4 +50,10 @@ jobs:
         working-directory: deploy/cloudflare
         run: |
           npm ci --ignore-scripts --no-audit
+          curl --silent --show-error --fail --max-time 15 --proto '=https' \
+            https://repository.certum.pl/certumdvtlsg2r39ca.pem -o "$RUNNER_TEMP/sci-intermediate.pem"
+          openssl x509 -in "$RUNNER_TEMP/sci-intermediate.pem" -outform DER -out "$RUNNER_TEMP/sci-intermediate.der"
+          printf '%s  %s\n' 83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083 "$RUNNER_TEMP/sci-intermediate.der" | sha256sum --check
+          node scripts/probe-sci-tls.mjs
+          NODE_EXTRA_CA_CERTS="$RUNNER_TEMP/sci-intermediate.pem" node scripts/probe-sci-tls.mjs
           node --input-type=module -e 'import {collectOfficialCpi} from "./official-cpi.mjs"; const result = await collectOfficialCpi(new Date()); console.log(JSON.stringify(result)); if (!result.latest) process.exitCode = 1;'
