@@ -20,7 +20,7 @@ The integrated checkpoint passed 119 application and regression tests, four Pyth
 
 ## 2026-11-29 checkpoint re-verification
 
-The extracted baseline reproduced 100 tests. The updated package passed 121 application tests, four recovery tests and five Worker tests. Local Wrangler returned HTTP 403 without Access context and HTTP 200 on the known archive paths with a simulated matching identity. Edge showed active Workers Free and Zero Trust Free in the account the owner approved for the read-only pilot. These observations do not establish billed spend, hosted source access or production uptime. [Re-verification record](evidence/continuation_verification.md)
+The extracted baseline reproduced 100 tests. The updated package passed 121 application tests, four recovery tests and five Worker tests. Local Wrangler returned HTTP 403 without Access context and HTTP 200 on the known archive paths with a simulated matching identity. Edge showed active Workers Free and Zero Trust Free in the account the owner approved for the read-only pilot. The Worker shell is hosted behind owner-only Access. Anonymous checks on four paths received HTTP 302 to that gate. The approved archive code still awaits upload and authenticated verification. Billed spend, hosted source access and production uptime remain open. [Re-verification record](evidence/continuation_verification.md)
 
 ## Open acceptance gates
 

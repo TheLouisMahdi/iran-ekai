@@ -17,5 +17,7 @@ Validated and extracted the supplied Phase 0.2 archive. Input SHA-256 `871233e31
 - Re-extracted and ran the authoritative baseline. All 100 tests passed. The supplied architecture digest matched the prior record.
 - Fixed the workflow verifier and checked the exact failing Dependabot revision. Added bounded forecast batch scoring with one SQLite transaction. Added the Worker audience and owner checks while keeping both route switches disabled.
 - The updated suites passed 121 Python, four recovery and five Worker tests. The local Wrangler checks authenticated only a simulated owner. The approved account showed both Free plans in Edge. [Re-verification record](evidence/continuation_verification.md)
+- GitHub CI passed all four Windows and Ubuntu jobs. The release ZIP passed a clean extraction and the same application, recovery and Worker tests.
+- Created the hosted Worker shell behind a single-owner Access policy, verified anonymous denial with previews disabled and added the two encrypted production bindings. The private pilot code upload awaits the scoped credential. No project paid services were activated. [Re-verification record](evidence/continuation_verification.md)
 
 Resume using [current task](CURRENT_TASK.md), [next actions](NEXT_ACTIONS.md) and [recovery](docs/RECOVERY.md). For the exact revision use `git rev-parse HEAD` on the checkpoint branch. The official input is kept separately.

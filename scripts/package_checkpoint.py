@@ -17,6 +17,7 @@ REQUIRED = {"README.md", "LICENSE", "AGENTS.md", "FINAL_ACCEPTANCE_REPORT.md", "
 SECRET_MARKERS = (
     re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
     re.compile(rb"\b(?:github_pat_[A-Za-z0-9_]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|AIza[A-Za-z0-9_-]{35}|hf_[A-Za-z0-9]{30,})\b"),
+    re.compile(rb"\b(?:cfk|cfut|cfat|cfoat)_[A-Za-z0-9_-]{40,}\b"),
     re.compile(rb"https?://[^\s/\"<>@:]+:[^\s/\"<>@]+@[^\s/\"<>]+"),
 )
 
