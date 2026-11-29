@@ -255,10 +255,10 @@ Ran 4 tests in 0.185s
 OK
 
 ### Workers pilot
-✔ public snapshot is exact, attributed and explicitly comparative (56.5433ms)
-✔ health measures the public artifact and states its coverage (1.8256ms)
-✔ English and Persian render the same public values with direction and citations (3.6779ms)
-✔ only fixed public paths and read-only methods are available (5.8584ms)
+✔ public snapshot is exact, attributed and explicitly comparative (50.4908ms)
+✔ health measures the public artifact and states its coverage (1.2255ms)
+✔ English and Persian render the same public values with direction and citations (2.7199ms)
+✔ only fixed public paths and read-only methods are available (2.5512ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -266,4 +266,4 @@ OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 219.6689
+ℹ duration_ms 207.6079

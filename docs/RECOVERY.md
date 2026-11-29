@@ -4,7 +4,7 @@
 
 The pilot serves the comparative WDI annual inflation archive for Iran, 2020 through 2025. `deploy/cloudflare/export_snapshot.py` reruns the baseline normalizer against the bundled captured publication, matches it to the receipt hash, and compares the canonical record contents. The export supplies the release and receipt clocks, CC BY 4.0 license, origin link and source scope. Its only inputs are three named evidence files.
 
-From the repository root, use Python 3.11+ and Node 22.12+ with npm. The commands below assume Windows PowerShell 7. Set up a Free Cloudflare account and `workers.dev` subdomain only after confirming eligibility and the no-paid-service constraint.
+From the repository root, use Python 3.11+ and Node 22.12+ with npm. The commands below assume Windows PowerShell 7. The checked-in config disables both `workers.dev` and preview URLs. Keep these settings while access is private.
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -18,9 +18,9 @@ npm.cmd exec --yes --package wrangler@4.169.1 -- wrangler deploy --config deploy
 if ($LASTEXITCODE -ne 0) { throw "Pilot bundling failed." }
 ```
 
-Use Cloudflare's interactive Wrangler login on the project operator account. Complete any provider verification in the owner-controlled browser. Check `wrangler whoami` privately to confirm the selected account before deploying. Keep operator account identifiers and credentials out of captured console output or public evidence. Deploy the reviewed commit manually with the same pinned Wrangler command, omitting `--dry-run` and `--outdir` only for the approved actual deployment. Retain the reported deployment version and URL.
+Use Cloudflare's interactive Wrangler login on the project operator account. Complete any provider verification in the owner-controlled browser. Use `wrangler whoami` privately and confirm account eligibility, Free limits and its spending controls. Before an actual deployment, configure and verify a protected route or equivalent private identity gate. Deploy an approved reviewed commit manually with the pinned Wrangler command after that gate passes. Retain deployment version and access instructions in private operational evidence.
 
-From an independent connection, open the returned hostname in a separate browser session. Verify `/`, `/fa`, `/snapshot.json` and `/healthz`. Confirm the latter reports the public pilot and `upstream_probed: false`, the snapshot digest equals the deployment export and `/private` returns 404. Record HTTPS status, UTC timing, response classification and the selected Free plan. The allowed browser URLs are read-only and do not require identity. [Deployment settings](https://developers.cloudflare.com/workers/wrangler/configuration/) · [Cloudflare sign-up](https://dash.cloudflare.com/sign-up)
+From an independent connection, test authenticated and anonymous access first. With identity confirmed, verify `/`, `/fa`, `/snapshot.json` and `/healthz`. Confirm `upstream_probed: false`, snapshot digest agreement and `/private` returning 404 after authentication. Record HTTPS status, UTC timing, response classification and the selected Free plan. [Deployment settings](https://developers.cloudflare.com/workers/wrangler/configuration/) · [Cloudflare sign-up](https://dash.cloudflare.com/sign-up)
 
 For rollback, choose the last approved commit, rerun the export and tests, then redeploy it with the pinned command. Because the pilot embeds the reviewed snapshot and has no mutable bindings, the commit carries its data and configuration. Check both languages and the claimed source hash again. Track the version and incident dates and independently confirm Free usage and eligibility. Hosted visibility can be disabled by setting `workers_dev = false` and retaining `preview_urls = false` before a controlled redeploy. [Workers versioning](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/)
 

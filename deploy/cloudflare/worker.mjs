@@ -67,13 +67,13 @@ function dashboard(lang) {
   </article></main></body></html>`;
 }
 
-function response(request, body, mime, { status = 200, cache = false, ...extra } = {}) {
+function response(request, body, mime, { status = 200, ...extra } = {}) {
   return new Response(request.method === "HEAD" ? null : body, {
     status,
     headers: {
       ...securityHeaders,
       "Content-Type": `${mime}; charset=utf-8`,
-      "Cache-Control": cache ? "public, max-age=300" : "no-store",
+      "Cache-Control": "no-store",
       ...extra,
     },
   });
@@ -86,20 +86,20 @@ export default {
     }
     switch (new URL(request.url).pathname) {
       case "/":
-        return response(request, dashboard("en"), "text/html", { cache: true });
+        return response(request, dashboard("en"), "text/html");
       case "/fa":
-        return response(request, dashboard("fa"), "text/html", { cache: true });
+        return response(request, dashboard("fa"), "text/html");
       case "/style.css":
-        return response(request, style, "text/css", { cache: true });
+        return response(request, style, "text/css");
       case "/healthz":
         return response(request, JSON.stringify({
           status: "ok",
-          surface: "public_archive_pilot",
+          surface: "archive_pilot",
           upstream_probed: false,
           snapshot_retrieved_at: snapshot.retrieved_at,
         }), "application/json");
       case "/snapshot.json":
-        return response(request, JSON.stringify(snapshot), "application/json", { cache: true });
+        return response(request, JSON.stringify(snapshot), "application/json");
       default:
         return response(request, "Not found\n", "text/plain", { status: 404 });
     }

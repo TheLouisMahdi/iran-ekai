@@ -26,7 +26,7 @@ test("health measures the public artifact and states its coverage", async () => 
   const result = request("/healthz");
   const data = await result.json();
   assert.equal(result.headers.get("Cache-Control"), "no-store");
-  assert.equal(data.surface, "public_archive_pilot");
+  assert.equal(data.surface, "archive_pilot");
   assert.equal(data.upstream_probed, false);
 });
 
