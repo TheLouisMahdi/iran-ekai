@@ -87,5 +87,53 @@
       "OWNER_ACCESS_AUDIENCE:secret_text",
       "OWNER_ACCESS_EMAIL:secret_text"
     ]
+  },
+  "strict_tls_followup": {
+    "cloudflare_last_observed_before_mehr_fallback": {
+      "checked_at": "2026-11-29T18:17:05.779Z",
+      "stage": "catalog",
+      "amar.org.ir": 526,
+      "www.amar.org.ir": 525
+    },
+    "windows_strict_openssl": "unexpected EOF before peer certificate on both official hosts, including with verified Certum intermediate",
+    "github_ci": {
+      "run_id": 46294513163,
+      "job_id": 141445334160,
+      "outcome": "ECONNRESET on both official hosts with default trust and verified supplementary intermediate"
+    },
+    "intermediate_sha256_der": "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+    "public_repo_candidates": {
+      "repository": "https://github.com/sepehr071/amar-mcp",
+      "commit": "dd62052e82a9c550144e51a2b4f3718b310a53c0",
+      "fixture_pdf_sha256": "3f3188ca2860aaa71056ad49e4ecaccadb7385cb9c5ea485538177c44ea428cc",
+      "fixture_xlsx_bytes": 22084,
+      "sci_xlsx_content_length": 912952,
+      "eligible_as_original": false
+    },
+    "laptop_vpn_configuration_changed": false
+  },
+  "hosted_mehr_republication": {
+    "commit": "ccf59bc",
+    "deployment": "643c0428-c3d2-4669-8ae9-bdcfd7a9eb23",
+    "version": "c52e80f0-f029-4a46-94e3-96a95aa833a4",
+    "scheduled_invocation_outcome": "ok",
+    "checked_at": "2026-11-29T18:30:54.915Z",
+    "official_catalog_http_status": { "amar.org.ir": 526, "www.amar.org.ir": 526 },
+    "capture": {
+      "source_url": "https://www.mehrnews.com/news/6992806",
+      "classification": "attributed_republication",
+      "retrieved_at": "2026-11-29T18:30:55.986Z",
+      "publisher_published_at": "2026-10-28T12:18:02.000Z",
+      "sha256": "a79390dbede58a1ddfab83d0749515094a0223bd12895eddcd6b940c04a96805",
+      "period": "1405-07",
+      "matched_official_metrics": 4,
+      "new_reporting_period": false
+    },
+    "owner_browser_verified": ["/official-cpi.json", "/fa"],
+    "official_workbook_acquired_by_cloudflare": false,
+    "steady_schedule_verified_at": "2026-11-29T18:31:51.6222959Z",
+    "steady_schedules": ["* * * * *", "17 */6 * * *"],
+    "temporary_schedule_removed": true,
+    "previews": false
   }
 }
