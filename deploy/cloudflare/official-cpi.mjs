@@ -3,6 +3,7 @@ import seed from "./official-seed.json" with { type: "json" };
 
 const origin = "https://amar.org.ir";
 export const catalogUrl = origin + "/prices";
+const alternateCatalogUrl = "https://www.amar.org.ir/prices";
 const nationalWorkbook = /href=["'](\/Portals\/0\/Statistics\/ts_national_(1[34]\d{2})(0[1-9]|1[0-2])-(1[34]\d{12})\.xlsx)["']/gi;
 const months = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
 const sheets = [
@@ -120,8 +121,27 @@ async function download(url, limit, milliseconds, mime) {
 export async function collectOfficialCpi(now, downloadSource = download) {
   let stage = "catalog";
   try {
-    const catalog = await downloadSource(catalogUrl, 1_200_000, 40_000, /^text\/html\b/i);
+    const readCatalog = url => downloadSource(url, 1_200_000, 40_000, /^text\/html\b/i);
+    let sourceCatalog = catalogUrl;
+    let catalog;
+    try {
+      catalog = await readCatalog(sourceCatalog);
+    } catch (error) {
+      if (error?.message !== "unexpected_origin_response_525") throw error;
+      sourceCatalog = alternateCatalogUrl;
+      try {
+        catalog = await readCatalog(sourceCatalog);
+      } catch (alternateError) {
+        if (alternateError?.message === "unexpected_origin_response_525") {
+          throw new Error("both_official_hosts_tls_525");
+        }
+        throw alternateError;
+      }
+    }
     const release = discoverWorkbook(decoder.decode(catalog), now);
+    if (sourceCatalog === alternateCatalogUrl) {
+      release.source_url = new URL(new URL(release.source_url).pathname, sourceCatalog).href;
+    }
     stage = "workbook";
     const bytes = await downloadSource(release.source_url, 2_000_000, 110_000,
       /^application\/(?:vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|octet-stream|zip)\b/i);
@@ -131,7 +151,7 @@ export async function collectOfficialCpi(now, downloadSource = download) {
     const sha256 = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
     return { latest: {
       ...release, ...values, calendar: "solar-hijri", base_year: 1400, scope: "national_households",
-      catalog_url: catalogUrl, payload_sha256: sha256, retrieved_at: new Date().toISOString(),
+      catalog_url: sourceCatalog, payload_sha256: sha256, retrieved_at: new Date().toISOString(),
       verification: "validated_official_workbook",
     } };
   } catch (error) {
@@ -175,7 +195,8 @@ export class OfficialCpiArchive {
       attempt.status = current ? "unchanged" : "updated";
       if (!current) {
         next.latest = result.latest;
-        records[`capture:${result.latest.payload_sha256}`] = result.latest;
+        const captureKey = `capture:${result.latest.payload_sha256}`;
+        if (!await this.storage.get(captureKey)) records[captureKey] = result.latest;
       }
     } else {
       attempt.status = "unavailable";

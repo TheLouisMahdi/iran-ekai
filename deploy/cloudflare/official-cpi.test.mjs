@@ -55,6 +55,24 @@ test("collection retains source identity and a digest, and records the failing s
   assert.deepEqual(failed, { stage: "catalog", failure: "national_workbook_not_found" });
 });
 
+test("a TLS failure can use only the official HTTPS alternate; access denials are not retried", async () => {
+  const visited = [];
+  const result = await collectOfficialCpi(current, async url => {
+    visited.push(url);
+    if (url === catalogUrl) throw new Error("unexpected_origin_response_525");
+    return url.endsWith("/prices") ? strToU8(catalog) : workbook();
+  });
+  assert.equal(result.latest.catalog_url, "https://www.amar.org.ir/prices");
+  assert.equal(result.latest.source_url, "https://www.amar.org.ir" + link);
+  assert.equal(visited.length, 3);
+  const denied = [];
+  await collectOfficialCpi(current, async url => {
+    denied.push(url);
+    throw new Error("unexpected_origin_response_403");
+  });
+  assert.deepEqual(denied, [catalogUrl]);
+});
+
 test("storage retains last official values and skips a repeated scheduled slot", async t => {
   const state = new Map();
   const storage = {
