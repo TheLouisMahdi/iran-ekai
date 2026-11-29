@@ -44,8 +44,8 @@ R-042,T-ANALYSIS,"Measure aligned sample, uncertainty and limitations",Baseline 
 R-043,T-SCHED,Recover from retrieval errors with persistent cursors and leases,Bounded local leases and incremental behavior; hosted scheduling and recovery pending,docs/INFRASTRUCTURE_COST.md,PARTIALLY_IMPLEMENTED
 R-044,T-CPI-BRIDGE,Verify CPI import metadata and report original-source access limitation,Original/secondary/comparative semantics and failed primary path verified,docs/NETWORK_ACCESS.md,VERIFIED
 R-045,T-ENV,Confirm execution surface and record project operations,"Windows terminal, same project files and Edge responsive GUI verified",docs/BASELINE_AUDIT.md,VERIFIED
-R-046,T-OPS / T-PRIVATE,Use authorized sign-in and isolate credential storage,Exact-owner policy and encrypted bindings verified; scoped token handoff and hosted owner access pending,docs/SECURE_HANDOVER.md,PARTIALLY_IMPLEMENTED
+R-046,T-OPS / T-PRIVATE,Use authorized sign-in and isolate credential storage,Scoped deployment and exact-owner Access verified; authenticated owner session pending,docs/SECURE_HANDOVER.md,PARTIALLY_IMPLEMENTED
 R-047,T-ENV,Log routing observation and restore any changed state,Windscribe app detected and TLS measured; GUI did not expose VPN status and no switch was made,docs/NETWORK_ACCESS.md,PARTIALLY_IMPLEMENTED
-R-048,T-VISIBILITY,Verify repository PRIVATE and no unauthenticated hosted dashboard,Private GitHub verified and four hosted Worker paths redirected unauthenticated requests to Access,EXECUTION_LOG.md,VERIFIED
-R-049,T-OBSERVE,Record runtime origin checks cost and failures independently of the laptop,Seven-day operational window cannot begin until private deployment,docs/INFRASTRUCTURE_COST.md,BLOCKED
+R-048,T-VISIBILITY,Verify repository PRIVATE and no unauthenticated hosted dashboard,Private GitHub verified and all six hosted Worker paths redirected unauthenticated requests to Access,EXECUTION_LOG.md,VERIFIED
+R-049,T-OBSERVE,Record runtime origin checks cost and failures independently of the laptop,Private archive is deployed; seven-day full-system operational verification has not started,docs/INFRASTRUCTURE_COST.md,BLOCKED
 R-050,T-RESTORE,Restore a validated backup with provenance and record the result,SQLite recovery drill reproduced real payload and seven records; hosted backup unverified,docs/RECOVERY.md,PARTIALLY_IMPLEMENTED
