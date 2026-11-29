@@ -22,6 +22,10 @@ The integrated checkpoint passed 119 application and regression tests, four Pyth
 
 The extracted baseline reproduced 100 tests. The updated package passed 121 application tests, four recovery tests and five Worker tests. Local Wrangler returned HTTP 403 without Access context and HTTP 200 on the known archive paths with a simulated matching identity. Edge showed active Workers Free and Zero Trust Free in the account the owner approved for the read-only pilot. The approved archive version serves all traffic behind owner-only Cloudflare Access. Anonymous checks on six paths received HTTP 302 to the gate. The owner session verified both language pages, Persian RTL, the primary link to the World Bank publication, six records and archive health. All 15 JSON fields matched the committed snapshot and the original capture matched its recorded SHA-256. Billed spend, hosted source access and production uptime remain open. [Hosted pilot evidence](evidence/hosted_archive_pilot.json) [Re-verification record](evidence/continuation_verification.md)
 
+## Official CPI collector
+
+Cloudflare Free ran two private archive trials without a client invocation. The official catalog returned TLS errors 525 and 526. The owner dashboard retained four verified Mehr 1405 metrics and displayed the failed collection state. The steady six-hour schedule is configured. Successful automatic retrieval and publication of newer official data remain blocked by origin TLS. [Test evidence](evidence/official_cpi_refresh.json)
+
 ## Open acceptance gates
 
 - Private hosted identity, hard zero-charge evidence and an authorized host that runs while the laptop is off. No production URL or hosted private access was verified.

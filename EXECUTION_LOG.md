@@ -26,3 +26,9 @@ Validated and extracted the supplied Phase 0.2 archive. Input SHA-256 `871233e31
 - A fresh unauthenticated HTTPS session received a Cloudflare Access redirect on all six paths. The check with a client-supplied email header was also redirected. The signed-in owner session verified both language pages, Persian RTL and the archive health response. All six visible rows agreed across both languages and the JSON response. All 15 JSON fields matched the committed snapshot. [Deployment receipt](evidence/hosted_archive_pilot.json)
 
 Resume using [current task](CURRENT_TASK.md), [next actions](NEXT_ACTIONS.md) and [recovery](docs/RECOVERY.md). For the exact revision use `git rev-parse HEAD` on the checkpoint branch. The official input is kept separately.
+
+## 2026-11-29 · Official Iranian CPI collector
+
+- Verified the complete original SCI PDF and four monthly national CPI values. CRC-verified the five relevant workbook entries. Windows CBI requests timed out.
+- Deployed the SQLite-backed Durable Object and private Worker. An unauthenticated session was redirected on the new data route. All four GitHub CI jobs passed for both code revisions.
+- Cloudflare executed two scheduled trials. Both persisted the origin TLS failures and kept the last official values. Replaced the trial schedule with the steady six-hour schedule. [Evidence](evidence/official_cpi_refresh.json)

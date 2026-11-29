@@ -34,14 +34,14 @@ R-032,T-SCI,"Rolling-origin comparisons, locked holdout, uncertainty calibration
 R-033,T-CHANGE,Dry-run automatic proposal and verify no unauthorized merge or deploy,Approval restriction recorded; production release gate unexercised,THREAT_MODEL.md,PARTIALLY_IMPLEMENTED
 R-034,T-DATA / T-OPS,"Verify terms, region and source permissions and halt at quotas","Source roles, rights and local guards measured; hosted egress/terms pending",docs/NETWORK_ACCESS.md,PARTIALLY_IMPLEMENTED
 R-035,T-IRAN-POLICY,Policy rejects foreign substitution and prioritizes direct domestic primary sources,Domestic precedence and provenance regressions pass; WDI labeled comparative,evidence/checkpoint_verification.txt,VERIFIED
-R-036,T-IRAN-CPI,Verify SCI manifest binding and clearly labeled Iranian republication,Live secondary Mehr and fixture validation; authorized original pending,docs/NETWORK_ACCESS.md,PARTIALLY_IMPLEMENTED
+R-036,T-IRAN-CPI,Verify SCI manifest binding and clearly labeled Iranian republication,SCI primary PDF and national workbook entries verified; Cloudflare collection evaluated separately,evidence/official_cpi_refresh.json,PARTIALLY_IMPLEMENTED
 R-037,T-IRAN-MARKET,"Verify normalized series, direct trade or estimate classification and applicable stale states",Windows candle and indicative capture preserved units and verification context,evidence/checkpoint_checks.json,VERIFIED
 R-038,T-IRAN-CALENDAR,"Verify digit, calendar, Tehran timezone and precise numeric regression cases","Persian dates, digits, zone and number tests pass",evidence/checkpoint_verification.txt,VERIFIED
 R-039,T-HISTORY,"Report verified coverage, native unit and source permission",Scoped historical domestic and secondary international capture verified,evidence/checkpoint_checks.json,VERIFIED
 R-040,T-MEMORY,Versions are reconstructable at explicit cutoffs,Existing temporal tests and newly prospective ledger pass,evidence/checkpoint_verification.txt,VERIFIED
 R-041,T-EVENTS,"Separate announcement, planned, actual and contradictory evidence",12 curated events imported and visible with attribution,evidence/checkpoint_checks.json,VERIFIED
 R-042,T-ANALYSIS,"Measure aligned sample, uncertainty and limitations",Baseline association tests and descriptive Brent evaluation pass,docs/FORECAST_EVALUATION.md,VERIFIED
-R-043,T-SCHED,Recover from retrieval errors with persistent cursors and leases,Bounded local leases and incremental behavior; hosted scheduling and recovery pending,docs/INFRASTRUCTURE_COST.md,PARTIALLY_IMPLEMENTED
+R-043,T-SCHED,Recover from retrieval errors with persistent cursors and leases,Hosted SCI cron invoked twice and retained the last verified release after origin TLS errors; successful refresh pending,evidence/official_cpi_refresh.json,PARTIALLY_IMPLEMENTED
 R-044,T-CPI-BRIDGE,Verify CPI import metadata and report original-source access limitation,Original/secondary/comparative semantics and failed primary path verified,docs/NETWORK_ACCESS.md,VERIFIED
 R-045,T-ENV,Confirm execution surface and record project operations,"Windows terminal, same project files and Edge responsive GUI verified",docs/BASELINE_AUDIT.md,VERIFIED
 R-046,T-OPS / T-PRIVATE,Use authorized sign-in and isolate credential storage,Scoped deployment and authenticated owner content verified for the archive pilot,evidence/hosted_archive_pilot.json,PARTIALLY_IMPLEMENTED

@@ -1,6 +1,6 @@
 # Network accessibility
 
-Checks ran from the Windows project environment on 2026-11-29. Edge and Windscribe were present. The VPN panel exposed no conclusive connection state, and the connection configuration was left as observed. These tests used ordinary validated HTTPS over the active Windows route. No hosted runtime was available for source access measurements. [DNS and TLS evidence](../evidence/network_diagnostics.json)
+Checks ran from the Windows project environment on 2026-11-29. Edge and Windscribe were present. The VPN panel exposed no conclusive connection state, and the connection configuration was left as observed. These tests used ordinary validated HTTPS over the active Windows route. The initial probes preceded the hosted collector. The subsequent official CPI rollout is recorded below. [DNS and TLS evidence](../evidence/network_diagnostics.json)
 
 | Source | Windows HTTP or application outcome | Response and permitted route | Hosted |
 |---|---|---|---|
@@ -12,4 +12,4 @@ Checks ran from the Windows project environment on 2026-11-29. Edge and Windscri
 | [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | Successful TLS 1.3, 12 English-query and seven Persian-query records | Anonymous bibliographic discovery. Source access and publication rights beyond metadata remain separate. | Unmeasured |
 | [EIA Brent through FRED](https://fred.stlouisfed.org/series/DCOILBRENTEU) | Attributed offline import, 10,310 rows | Bundled public reference series and capture proof. | Unmeasured |
 
-The quoted source outcomes reflect each named route and payload scope. Host reachability does not establish account eligibility, region support or automated reuse rights. The Worker pilot echoes the bundled WDI snapshot and performs zero origin requests.
+The quoted source outcomes reflect each named route and payload scope. Host reachability does not establish account eligibility, region support or automated reuse rights. The comparative WDI archive performs no origin requests. The separate official CPI collector is hosted on Cloudflare. Windows later retrieved the complete Mehr 1405 primary PDF, and five verified workbook entries reproduced the four official readings to publication precision. The CBI probe timed out. [Official CPI rollout](../evidence/official_cpi_refresh.json)

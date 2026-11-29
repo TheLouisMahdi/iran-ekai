@@ -1,0 +1,91 @@
+{
+  "deployment": {
+    "commit": "147af9a",
+    "deployment": "f4c7e01c-4664-475b-8a79-54fbde2e6fb1",
+    "version": "b6f7afbf-81d7-4eb1-8c04-b260bf59aed8",
+    "previous_version": "d089df04-8b5e-47e4-8304-108f658b6076",
+    "production_route": true,
+    "previews": false,
+    "bindings": [
+      "OFFICIAL_CPI:durable_object_namespace",
+      "OWNER_ACCESS_AUDIENCE:secret_text",
+      "OWNER_ACCESS_EMAIL:secret_text"
+    ]
+  },
+  "source": {
+    "catalog_url": "https://amar.org.ir/prices",
+    "official_pdf_url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "official_pdf_http_status": 200,
+    "official_pdf_bytes": 555819,
+    "official_pdf_captured_at": "2026-11-29T17:00:19.0002050Z",
+    "official_pdf_sha256": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+    "period": "1405-07",
+    "published_solar_hijri": "1405-08-05",
+    "base_year_solar_hijri": 1400,
+    "index": "761.8",
+    "monthly_percent": "4.4",
+    "year_on_year_percent": "88.7",
+    "twelve_month_percent": "76.8",
+    "workbook_entries_crc_verified": 5,
+    "workbook_values_match_official_pdf_when_rounded": true,
+    "central_bank_probe": "timeout from the Windows environment"
+  },
+  "anonymous": {
+    "status": 302,
+    "paths": [
+      "/",
+      "/fa",
+      "/snapshot.json",
+      "/official-cpi.json"
+    ]
+  },
+  "owner_browser": {
+    "verified": [
+      "/fa"
+    ],
+    "seed_render_verified": true
+  },
+  "ci": {
+    "run_id": 46289834524,
+    "result": "success in all four jobs",
+    "worker_tests": 11,
+    "fallback_run_id": 46291223159
+  },
+  "hosted_cron": {
+    "production_readiness": "scheduled_with_origin_tls_blocker",
+    "observed_scheduled_runs": [
+      {
+        "checked_at": "2026-11-29T17:40:20.292Z",
+        "stage": "catalog",
+        "status": "unavailable",
+        "origin_http_status": 525
+      },
+      {
+        "checked_at": "2026-11-29T17:45:17.717Z",
+        "stage": "catalog",
+        "status": "unavailable",
+        "origin_http_status": 526
+      }
+    ],
+    "latest_attempt_read_in_owner_session": true,
+    "latest_reviewed_pdf_retained_after_both_failures": true,
+    "live_numeric_refresh_verified": false,
+    "tls_verification_required": true,
+    "steady_cron": "17 */6 * * *",
+    "next_in_cloudflare_dashboard_utc": "2026-11-29T18:17:00Z",
+    "owner_access_policy_confirmed_after_schedule_change": true
+  },
+  "fallback_deployment": {
+    "commit": "2c2b802",
+    "deployment": "47f4b0f9-d431-4e71-9400-5493936b20cf",
+    "version": "6450fadf-5d8f-4259-a2cd-44a11c3702bc",
+    "created_on": "2026-11-29T17:43:52.112081Z",
+    "production_route": true,
+    "previews": false,
+    "bindings": [
+      "OFFICIAL_CPI:durable_object_namespace",
+      "OWNER_ACCESS_AUDIENCE:secret_text",
+      "OWNER_ACCESS_EMAIL:secret_text"
+    ]
+  }
+}
