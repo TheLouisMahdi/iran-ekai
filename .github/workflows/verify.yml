@@ -3,6 +3,11 @@ name: Verify checkpoint
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      probe_official_source:
+        description: Test the project's official CPI collector from a fresh GitHub runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,3 +38,16 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit
           npm test
+  official-origin:
+    if: github.event_name == 'workflow_dispatch' && inputs.probe_official_source
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify direct official CPI acquisition
+        working-directory: deploy/cloudflare
+        run: |
+          npm ci --ignore-scripts --no-audit
+          node --input-type=module -e 'import {collectOfficialCpi} from "./official-cpi.mjs"; const result = await collectOfficialCpi(new Date()); console.log(JSON.stringify(result)); if (!result.latest) process.exitCode = 1;'
