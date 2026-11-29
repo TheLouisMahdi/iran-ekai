@@ -29,3 +29,8 @@ export function failureCode(error) {
   return error instanceof Error && /^[a-z_]+(?:[0-9]{3})?$/.test(error.message)
     ? error.message : error?.name === "TimeoutError" ? "timed_out" : "source_unavailable_or_invalid";
 }
+
+export async function sha256(bytes) {
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+}

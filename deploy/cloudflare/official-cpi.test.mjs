@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { zipSync, strToU8 } from "fflate";
 import { catalogUrl, collectOfficialCpi, discoverWorkbook, initialState, OfficialCpiArchive, parseWorkbook } from "./official-cpi.mjs";
+import { candidateArticles, mehrFeed, parseMehrCpi } from "./mehr-cpi.mjs";
 
 const current = new Date("2026-11-29T15:00:00Z");
 const link = "/Portals/0/Statistics/ts_national_140507-14050813162616.xlsx";
@@ -88,6 +89,51 @@ test("storage retains last official values and skips a repeated scheduled slot",
   assert.equal(first.status, "unavailable");
   assert.equal(first.reason, "unexpected_origin_response_503");
   assert.deepEqual(await (await send()).json(), first);
-  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(fetch.mock.callCount(), 3);
+  assert.equal(first.republication.status, "unavailable");
   assert.deepEqual(state.get("state").latest, initialState.latest);
+});
+
+const mehrUrl = "https://www.mehrnews.com/news/7027580/iran-cpi";
+const publisherDate = "2026-11-29T11:00:00Z";
+const mehrArticle = `<link rel="canonical" href="${mehrUrl}">
+  <meta property="article:published_time" content="${publisherDate}">
+  <div itemprop="articleBody"><p>به گزارش خبرگزاری مهر، مرکز آمار ایران شاخص قیمت در آبان ماه ۱۴۰۵ را اعلام کرد که بر این اساس شاخص قیمت مصرف‌کننده خانوارهای کشور به عدد ۷۴۶٫۴ رسیده است که نسبت به ماه قبل ۲٫۰ درصد کاهش، نسبت به ماه مشابه سال قبل ۸۰.۱ درصد افزایش و در ۱۲ ماهه منتهی به ماه جاری نسبت به دوره مشابه سال قبل ۷۷.۴ درصد افزایش داشته است.</p></div>`;
+const rssItem = (title, link, description = "مرکز آمار ایران") => `<item><title>${title}</title>
+  <link>${link}</link><description>${description}</description><pubDate>${publisherDate}</pubDate></item>`;
+const mehrRss = `<rss><channel>${rssItem("تورم سالانه آبان‌ماه", mehrUrl)}
+  ${rssItem("تورم آبان ماه", "https://www.mehrnews.com/news/7027581/cbi", "بانک مرکزی")}
+  ${rssItem("تورم سالانه آبان‌ماه", "https://foreign.example/news/7027582/cpi")}</channel></rss>`;
+
+test("Mehr fallback validates attribution, figures, period and exact source link", () => {
+  assert.deepEqual(candidateArticles(mehrRss, current), [mehrUrl]);
+  const record = parseMehrCpi(mehrArticle, mehrUrl, current);
+  assert.equal(record.verification, "attributed_republication");
+  assert.equal(record.period, "1405-08");
+  assert.equal(record.monthly_percent, "-2.0");
+  assert.throws(() => parseMehrCpi(mehrArticle.replace("مرکز آمار ایران", "بانک مرکزی"), mehrUrl, current),
+    /mehr_no_national_cpi_quote/);
+  assert.throws(() => parseMehrCpi(mehrArticle, mehrUrl + "-other", current), /mehr_canonical_mismatch/);
+  assert.throws(() => parseMehrCpi(mehrArticle.replace("آبان ماه", "آذر ماه"), mehrUrl, current), /mehr_period_not_complete/);
+});
+
+test("scheduled origin failure records a newer Mehr period separately from the official release", async t => {
+  const records = new Map();
+  const storage = { get: async key => records.get(key),
+    put: async values => Object.entries(values).forEach(([key, value]) => records.set(key, value)) };
+  const archive = new OfficialCpiArchive({ storage });
+  t.mock.method(globalThis, "fetch", async url => {
+    if (url === catalogUrl) return new Response("", { status: 526 });
+    if (url === mehrFeed) return new Response(mehrRss, { headers: { "content-type": "application/rss+xml" } });
+    if (url === mehrUrl) return new Response(mehrArticle, { headers: { "content-type": "text/html" } });
+    return new Response("", { status: 525 });
+  });
+  const attempt = await archive.refresh(current.getTime());
+  const latest = records.get("state");
+  assert.equal(attempt.reason, "both_official_hosts_tls");
+  assert.equal(attempt.republication.status, "updated");
+  assert.equal(attempt.republication.period, "1405-08");
+  assert.deepEqual(latest.latest, initialState.latest);
+  assert.match(latest.republication.payload_sha256, /^[a-f0-9]{64}$/);
+  assert.deepEqual(records.get(`republication:${latest.republication.payload_sha256}`), latest.republication);
 });

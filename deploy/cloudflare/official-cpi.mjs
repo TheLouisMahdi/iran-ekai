@@ -1,12 +1,13 @@
 import { unzipSync } from "fflate";
 import seed from "./official-seed.json" with { type: "json" };
-import { download, failureCode } from "./retrieval.mjs";
+import { collectMehrCpi } from "./mehr-cpi.mjs";
+import { months, normalize, persianPeriod } from "./persian.mjs";
+import { download, failureCode, sha256 } from "./retrieval.mjs";
 
 const origin = "https://amar.org.ir";
 export const catalogUrl = origin + "/prices";
 const alternateCatalogUrl = "https://www.amar.org.ir/prices";
 const nationalWorkbook = /href=["'](\/Portals\/0\/Statistics\/ts_national_(1[34]\d{2})(0[1-9]|1[0-2])-(1[34]\d{12})\.xlsx)["']/gi;
-const months = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
 const sheets = [
   ["index", "xl/worksheets/sheet3.xml", /شاخص قیمت مصرف کننده.*سال پایه 100\s*=\s*1400/],
   ["monthly_percent", "xl/worksheets/sheet4.xml", /درصد تغییر ماهانه شاخص قیمت مصرف کننده/],
@@ -16,21 +17,10 @@ const sheets = [
 const sharedPath = "xl/sharedStrings.xml";
 const allowedFiles = new Map([[sharedPath, 100_000], ...sheets.map(([, path]) => [path, 850_000])]);
 const decoder = new TextDecoder("utf-8", { fatal: true });
-const persianClock = new Intl.DateTimeFormat("en-u-ca-persian-nu-latn", {
-  timeZone: "Asia/Tehran", year: "numeric", month: "2-digit",
-});
-
 export const initialState = { latest: seed, last_attempt: null };
 
-function normalize(value) {
-  return value.replace(/[۰-۹]/g, n => String(n.charCodeAt(0) - 1776))
-    .replace(/[٠-٩]/g, n => String(n.charCodeAt(0) - 1632))
-    .replace(/ك/g, "ک").replace(/[يى]/g, "ی").replace(/[\s\u200c]+/g, " ").trim();
-}
-
 export function discoverWorkbook(html, now) {
-  const parts = Object.fromEntries(persianClock.formatToParts(now).map(({ type, value }) => [type, value]));
-  const currentPeriod = parts.year + "-" + parts.month;
+  const currentPeriod = persianPeriod(now);
   const links = Array.from(html.matchAll(nationalWorkbook), ([, path, year, month, version]) => ({
     source_url: origin + path, period: year + "-" + month, version,
   })).filter(({ period }) => period < currentPeriod);
@@ -122,11 +112,9 @@ export async function collectOfficialCpi(now, downloadSource = download) {
       /^application\/(?:vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|octet-stream|zip)\b/i);
     stage = "validation";
     const values = parseWorkbook(bytes, release.period);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const sha256 = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
     return { latest: {
       ...release, ...values, calendar: "solar-hijri", base_year: 1400, scope: "national_households",
-      catalog_url: sourceCatalog, payload_sha256: sha256, retrieved_at: new Date().toISOString(),
+      catalog_url: sourceCatalog, payload_sha256: await sha256(bytes), retrieved_at: new Date().toISOString(),
       verification: "validated_official_workbook",
     } };
   } catch (error) {
@@ -178,6 +166,29 @@ export class OfficialCpiArchive {
       if (result.primary && result.alternate) {
         attempt.primary = result.primary;
         attempt.alternate = result.alternate;
+      }
+      const republication = await collectMehrCpi(new Date(slot), previous.republication?.source_url);
+      const prior = previous.republication;
+      const newer = republication.latest;
+      attempt.republication = { status: "unavailable", checked_at: new Date().toISOString(),
+        ...(republication.feed_error && { feed_error: republication.feed_error }) };
+      if (!newer) {
+        attempt.republication.reason = republication.reason;
+      } else if (newer.period < previous.latest.period || (prior && (newer.period < prior.period ||
+          (newer.period === prior.period && newer.publisher_modified_at < prior.publisher_modified_at)))) {
+        attempt.republication.reason = "mehr_release_regressed";
+      } else if (newer.period === previous.latest.period && sheets.some(([metric]) =>
+          Number(newer[metric]).toFixed(1) !== Number(previous.latest[metric]).toFixed(1))) {
+        attempt.republication.reason = "mehr_differs_from_verified_official_release";
+      } else {
+        const unchanged = newer.payload_sha256 === prior?.payload_sha256;
+        attempt.republication.status = unchanged ? "unchanged" : "updated";
+        attempt.republication.period = newer.period;
+        if (!unchanged) {
+          next.republication = newer;
+          const key = `republication:${newer.payload_sha256}`;
+          if (!await this.storage.get(key)) records[key] = newer;
+        }
       }
     }
     await this.storage.put(records);

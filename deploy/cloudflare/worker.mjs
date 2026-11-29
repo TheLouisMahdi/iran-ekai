@@ -56,12 +56,16 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function officialPanel(lang, { latest, last_attempt: attempt }) {
+function cpiRows(lang, observation) {
   const fa = lang === "fa";
   const labels = fa ? ["شاخص قیمت مصرف‌کننده", "تورم ماهانه (درصد)", "تورم نقطه‌به‌نقطه (درصد)", "تورم دوازده‌ماهه (درصد)"]
     : ["Consumer price index", "Monthly inflation (%)", "Year-on-year inflation (%)", "Twelve-month inflation (%)"];
-  const values = [latest.index, latest.monthly_percent, latest.year_on_year_percent, latest.twelve_month_percent];
-  const rows = labels.map((label, i) => `<tr><th scope="row">${label}</th><td><bdi>${escape(Number(values[i]).toFixed(1))}</bdi></td></tr>`).join("");
+  const values = [observation.index, observation.monthly_percent, observation.year_on_year_percent, observation.twelve_month_percent];
+  return labels.map((label, i) => `<tr><th scope="row">${label}</th><td><bdi>${escape(Number(values[i]).toFixed(1))}</bdi></td></tr>`).join("");
+}
+
+function officialPanel(lang, { latest, last_attempt: attempt, republication }) {
+  const fa = lang === "fa";
   const status = attempt?.status === "unavailable"
     ? (fa ? "آخرین دریافت ناموفق بود. آخرین دادهٔ تأییدشده نمایش داده می‌شود." : "The latest check failed. Showing the last verified release.")
     : attempt ? (fa ? "منبع رسمی بررسی شد." : "Official source checked.")
@@ -72,9 +76,17 @@ function officialPanel(lang, { latest, last_attempt: attempt }) {
   <p>${fa ? "کل خانوارهای کشور · ماه شمسی" : "All households nationwide · Solar Hijri month"}
   <bdi>${escape(latest.period)}</bdi> · ${fa ? "سال پایه" : "Base year"} <bdi>${latest.base_year}</bdi></p>
   <p>${status} ${attempt ? `<bdi>${escape(attempt.checked_at)}</bdi>` : ""}</p>
-  <table><tbody>${rows}</tbody></table>
+  <table><tbody>${cpiRows(lang, latest)}</tbody></table>
   <footer><a href="${escape(latest.source_url)}">${fa ? "سند اصلی مرکز آمار" : "Official SCI release"}</a> ·
   <a href="/official-cpi.json">${fa ? "داده و وضعیت دریافت" : "Data and collection status"}</a></footer>
+  ${republication && republication.period >= latest.period ? `<section aria-labelledby="mehr-title">
+    <h3 id="mehr-title">${fa ? "بازنشر خبرگزاری مهر به نقل از مرکز آمار" : "Mehr News Agency, citing SCI"}</h3>
+    <p>${fa ? "ماه شمسی" : "Solar Hijri month"} <bdi>${escape(republication.period)}</bdi> ·
+    ${fa ? "آخرین بررسی مسیر مهر" : "Latest Mehr check"} <bdi>${escape(attempt?.republication?.checked_at ?? republication.retrieved_at)}</bdi>
+    ${attempt?.republication?.status === "unavailable" ? (fa ? " · آخرین بررسی ناموفق" : " · Latest check failed") : ""}</p>
+    ${republication.period > latest.period ? `<table><tbody>${cpiRows(lang, republication)}</tbody></table>` : ""}
+    <a href="${escape(republication.source_url)}">${fa ? "گزارش خبرگزاری مهر" : "Mehr article"}</a>
+  </section>` : ""}
   </article>`;
 }
 
@@ -143,8 +155,8 @@ function dashboard(lang, official, markets) {
   <header class="masthead"><div><h1 lang="en" dir="ltr">iran'eka'i</h1>
   <p class="tagline" lang="en" dir="ltr">Intelligence Beyond Economics.</p></div>
   <a href="${m.switchUrl}" hreflang="${m.switchLanguage}" lang="${m.switchLanguage}">${m.switchLabel}</a></header>
-  ${officialPanel(lang, official)}
   ${marketPanel(lang, markets)}
+  ${officialPanel(lang, official)}
   <article aria-labelledby="snapshot-title"><h2 id="snapshot-title">${m.title}</h2><p>${m.scope}</p>
   <p>${m.revision} <bdi>${escape(snapshot.revision)}</bdi> · ${m.retrieved}
   <bdi>${escape(snapshot.retrieved_at)}</bdi></p>
@@ -188,7 +200,9 @@ export default {
     if (!result.ok) throw new Error("Official CPI collector could not record the check");
     const attempt = await result.json();
     console.info("Official CPI scheduled check", attempt);
-    if (attempt.status === "unavailable") throw new Error("Official CPI source check failed");
+    if (attempt.status === "unavailable" && !["updated", "unchanged"].includes(attempt.republication?.status)) {
+      throw new Error("Official CPI acquisition and republication check failed");
+    }
   },
 
   async fetch(request, env, ctx) {
