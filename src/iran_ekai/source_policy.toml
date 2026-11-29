@@ -1,0 +1,11 @@
+[priorities]
+domestic_statistics = ["statistical-center-iran", "mehr-sci-cpi"]
+domestic_market = ["nobitex", "wallex", "tabdeal", "nerkhara"]
+comparative_statistics = ["worldbank-wdi", "imf-weo"]
+global_factors = ["us-ofac", "us-eia", "opec-asb"]
+
+[freshness]
+cpi_period_max_days = 45
+trade_max_seconds = 300
+book_max_seconds = 180
+indicative_max_seconds = 1200

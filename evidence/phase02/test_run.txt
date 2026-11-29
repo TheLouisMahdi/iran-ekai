@@ -1,0 +1,111 @@
+Verified Phase 0.2 evidence for 15 source captures, nine series, 12 events and strict replay.
+Verified project syntax, registry (34), requirements (44), contracts (14), live records (7), configuration, CI pins and Phase 0.1 live evidence (16 runs).
+test_aggregate_requires_method_id_and_positive_price (test_consumer_schema.ConsumerSchemaTests.test_aggregate_requires_method_id_and_positive_price) ... ok
+test_transaction_requires_settlement_evidence (test_consumer_schema.ConsumerSchemaTests.test_transaction_requires_settlement_evidence) ... ok
+test_every_kind_has_a_valid_example (test_contracts.ContractTests.test_every_kind_has_a_valid_example) ... ok
+test_format_checks_reject_ambiguous_calendar_and_instant (test_contracts.ContractTests.test_format_checks_reject_ambiguous_calendar_and_instant) ... ok
+test_invalid_interval_values (test_contracts.ContractTests.test_invalid_interval_values) ... ok
+test_look_ahead_and_horizon_ordering (test_contracts.ContractTests.test_look_ahead_and_horizon_ordering) ... ok
+test_market_requires_denomination_and_executable_eligibility (test_contracts.ContractTests.test_market_requires_denomination_and_executable_eligibility) ... ok
+test_market_semantics (test_contracts.ContractTests.test_market_semantics) ... ok
+test_observation_explicit_missing_and_vintage (test_contracts.ContractTests.test_observation_explicit_missing_and_vintage) ... ok
+test_scoring_needs_outcome_and_defined_metric (test_contracts.ContractTests.test_scoring_needs_outcome_and_defined_metric) ... ok
+test_empty_or_crossed_book_has_no_executable_signal (test_domestic_market.MarketTests.test_empty_or_crossed_book_has_no_executable_signal) ... ok
+test_fresh_trade_has_separate_clock_and_rial (test_domestic_market.MarketTests.test_fresh_trade_has_separate_clock_and_rial) ... ok
+test_future_timestamp_is_rejected (test_domestic_market.MarketTests.test_future_timestamp_is_rejected) ... ok
+test_halted_market_protects_cached_prices (test_domestic_market.MarketTests.test_halted_market_protects_cached_prices) ... ok
+test_notice_conflict_is_visible (test_domestic_market.MarketTests.test_notice_conflict_is_visible) ... ok
+test_routes_are_read_only_and_fixed (test_domestic_market.MarketTests.test_routes_are_read_only_and_fixed) ... ok
+test_stale_trade_survives_fresh_book_without_freshening (test_domestic_market.MarketTests.test_stale_trade_survives_fresh_book_without_freshening) ... ok
+test_tabdeal_public_trade_and_original_toman (test_domestic_market.MarketTests.test_tabdeal_public_trade_and_original_toman) ... ok
+test_wallex_toman_and_no_book_clock (test_domestic_market.MarketTests.test_wallex_toman_and_no_book_clock) ... ok
+test_cross_rate_requires_shared_pivot (test_economics.EconomicsTests.test_cross_rate_requires_shared_pivot) ... ok
+test_denominations_round_trip (test_economics.EconomicsTests.test_denominations_round_trip) ... ok
+test_errors_keep_zero_actual_for_absolute_metrics (test_economics.EconomicsTests.test_errors_keep_zero_actual_for_absolute_metrics) ... ok
+test_percentage_and_simple_return_have_explicit_units (test_economics.EconomicsTests.test_percentage_and_simple_return_have_explicit_units) ... ok
+test_purchasing_power_and_inflation_adjustment (test_economics.EconomicsTests.test_purchasing_power_and_inflation_adjustment) ... ok
+test_risk (test_economics.EconomicsTests.test_risk) ... ok
+test_types_and_missing (test_economics.EconomicsTests.test_types_and_missing) ... ok
+test_freshness_distinguishes_future_unknown_stale (test_economics.TimeTests.test_freshness_distinguishes_future_unknown_stale) ... ok
+test_offset_to_utc (test_economics.TimeTests.test_offset_to_utc) ... ok
+test_unknown_or_invalid_offsets (test_economics.TimeTests.test_unknown_or_invalid_offsets) ... ok
+test_eia_nulls_remain_null_and_are_attributed (test_history_adapters.HistoryTests.test_eia_nulls_remain_null_and_are_attributed) ... ok
+test_finite_toman_history_drops_partial_day_and_does_not_fill_gap (test_history_adapters.HistoryTests.test_finite_toman_history_drops_partial_day_and_does_not_fill_gap) ... ok
+test_normal_entrypoint_persists_actual_fixed_route_and_known_at (test_history_adapters.HistoryTests.test_normal_entrypoint_persists_actual_fixed_route_and_known_at) ... ok
+test_publisher_unit_and_identity_are_verified (test_history_adapters.HistoryTests.test_publisher_unit_and_identity_are_verified) ... ok
+test_wallex_quarantines_off_grid_timestamps_and_stores_native_close (test_history_adapters.HistoryTests.test_wallex_quarantines_off_grid_timestamps_and_stores_native_close) ... ok
+test_wallex_range_is_bounded_and_candle_identity_checks (test_history_adapters.HistoryTests.test_wallex_range_is_bounded_and_candle_identity_checks) ... ok
+test_analogues_exclude_current_window_and_its_future (test_memory_analysis.AnalysisTests.test_analogues_exclude_current_window_and_its_future) ... ok
+test_event_window_excludes_event_from_baseline_and_benchmark_aligns (test_memory_analysis.AnalysisTests.test_event_window_excludes_event_from_baseline_and_benchmark_aligns) ... ok
+test_insufficient_pre_event_vintage_abstains (test_memory_analysis.AnalysisTests.test_insufficient_pre_event_vintage_abstains) ... ok
+test_pearson_reports_sample_and_undefined_variance (test_memory_analysis.AnalysisTests.test_pearson_reports_sample_and_undefined_variance) ... ok
+test_positive_lag_means_left_leads (test_memory_analysis.AnalysisTests.test_positive_lag_means_left_leads) ... ok
+test_regime_reference_uses_only_earlier_windows (test_memory_analysis.AnalysisTests.test_regime_reference_uses_only_earlier_windows) ... ok
+test_return_does_not_cross_closed_or_missing_day (test_memory_analysis.AnalysisTests.test_return_does_not_cross_closed_or_missing_day) ... ok
+test_rolling_windows_require_contiguous_dates (test_memory_analysis.AnalysisTests.test_rolling_windows_require_contiguous_dates) ... ok
+test_comparative_cpi_does_not_enter_domestic_import_implicitly (test_memory_cpi.LegacyCpiTests.test_comparative_cpi_does_not_enter_domestic_import_implicitly) ... ok
+test_read_only_bridge_preserves_secondary_original_provenance_and_cutoff (test_memory_cpi.LegacyCpiTests.test_read_only_bridge_preserves_secondary_original_provenance_and_cutoff) ... ok
+test_daily_budget_is_shared_and_resets (test_memory_scheduler.SchedulerTests.test_daily_budget_is_shared_and_resets) ... ok
+test_lease_prevents_parallel_call_and_expires (test_memory_scheduler.SchedulerTests.test_lease_prevents_parallel_call_and_expires) ... ok
+test_one_day_window_reaches_latest (test_memory_scheduler.SchedulerTests.test_one_day_window_reaches_latest) ... ok
+test_quota_response_does_not_immediately_retry (test_memory_scheduler.SchedulerTests.test_quota_response_does_not_immediately_retry) ... ok
+test_retry_recovers_and_does_not_advance_failed_cursor (test_memory_scheduler.SchedulerTests.test_retry_recovers_and_does_not_advance_failed_cursor) ... ok
+test_contradiction_is_versioned_and_preserves_earlier_event (test_memory_temporal.TemporalMemoryTests.test_contradiction_is_versioned_and_preserves_earlier_event) ... ok
+test_dedup_decimal_shape_and_reversion (test_memory_temporal.TemporalMemoryTests.test_dedup_decimal_shape_and_reversion) ... ok
+test_duplicate_or_partial_input_and_provenance_mismatch_fail_atomically (test_memory_temporal.TemporalMemoryTests.test_duplicate_or_partial_input_and_provenance_mismatch_fail_atomically) ... ok
+test_future_events_and_naive_timestamps_rejected (test_memory_temporal.TemporalMemoryTests.test_future_events_and_naive_timestamps_rejected) ... ok
+test_observation_is_hidden_until_receipt_and_revision_is_frozen (test_memory_temporal.TemporalMemoryTests.test_observation_is_hidden_until_receipt_and_revision_is_frozen) ... ok
+test_period_boundary_and_denomination_changes_are_rejected (test_memory_temporal.TemporalMemoryTests.test_period_boundary_and_denomination_changes_are_rejected) ... ok
+test_scheduled_window_does_not_become_effective_and_queries_cut_off (test_memory_temporal.TemporalMemoryTests.test_scheduled_window_does_not_become_effective_and_queries_cut_off) ... ok
+test_unchanged_copy_does_not_reset_first_known_clock (test_memory_temporal.TemporalMemoryTests.test_unchanged_copy_does_not_reset_first_known_clock) ... ok
+test_cross_derived_rates_use_distinct_regime (test_nerkhara.EstimateTests.test_cross_derived_rates_use_distinct_regime) ... ok
+test_gold_purity_and_units (test_nerkhara.EstimateTests.test_gold_purity_and_units) ... ok
+test_invalid_route_and_units_are_rejected (test_nerkhara.EstimateTests.test_invalid_route_and_units_are_rejected) ... ok
+test_publisher_stale_or_age_is_not_freshened (test_nerkhara.EstimateTests.test_publisher_stale_or_age_is_not_freshened) ... ok
+test_usd_estimate_toman_and_attributed (test_nerkhara.EstimateTests.test_usd_estimate_toman_and_attributed) ... ok
+test_localized_numbers (test_persian_policy.PersianTests.test_localized_numbers) ... ok
+test_mixed_digits_and_letters (test_persian_policy.PersianTests.test_mixed_digits_and_letters) ... ok
+test_month_and_fiscal_year (test_persian_policy.PersianTests.test_month_and_fiscal_year) ... ok
+test_nowruz_and_leap_boundary (test_persian_policy.PersianTests.test_nowruz_and_leap_boundary) ... ok
+test_tehran_time_and_dst (test_persian_policy.PersianTests.test_tehran_time_and_dst) ... ok
+test_aggregate_cannot_corroborate_its_own_publishers (test_persian_policy.PolicyTests.test_aggregate_cannot_corroborate_its_own_publishers) ... ok
+test_config_cannot_promote_international_source_to_domestic (test_persian_policy.PolicyTests.test_config_cannot_promote_international_source_to_domestic) ... ok
+test_differences_only_for_independent_same_series (test_persian_policy.PolicyTests.test_differences_only_for_independent_same_series) ... ok
+test_no_international_fallback (test_persian_policy.PolicyTests.test_no_international_fallback) ... ok
+test_republication_is_explicit_and_same_upstream (test_persian_policy.PolicyTests.test_republication_is_explicit_and_same_upstream) ... ok
+test_stale_unlicensed_incompatible_excluded (test_persian_policy.PolicyTests.test_stale_unlicensed_incompatible_excluded) ... ok
+test_bad_config_and_cli_failure_are_explicit (test_pipeline.PipelineTests.test_bad_config_and_cli_failure_are_explicit) ... ok
+test_missing_predecessor_yields_no_change (test_pipeline.PipelineTests.test_missing_predecessor_yields_no_change) ... ok
+test_non_retryable_or_long_window_stops (test_pipeline.PipelineTests.test_non_retryable_or_long_window_stops) ... ok
+test_normalize_rejects_bad_source_duplicate_and_missing (test_pipeline.PipelineTests.test_normalize_rejects_bad_source_duplicate_and_missing) ... ok
+test_normalizer_marks_publisher_time_unknown (test_pipeline.PipelineTests.test_normalizer_marks_publisher_time_unknown) ... ok
+test_redirect_handler_refuses_redirect (test_pipeline.PipelineTests.test_redirect_handler_refuses_redirect) ... ok
+test_rejects_invalid_media_and_oversize (test_pipeline.PipelineTests.test_rejects_invalid_media_and_oversize) ... ok
+test_retrieval_exhaustion (test_pipeline.PipelineTests.test_retrieval_exhaustion) ... transport failure (URLError); retry 1/2
+transport failure (URLError); retry 2/2
+ok
+test_rollback_keeps_prior_snapshot (test_pipeline.PipelineTests.test_rollback_keeps_prior_snapshot) ... ok
+test_snapshot_dedup_change_and_provenance (test_pipeline.PipelineTests.test_snapshot_dedup_change_and_provenance) ... ok
+test_source_url_is_bounded_and_fixed (test_pipeline.PipelineTests.test_source_url_is_bounded_and_fixed) ... ok
+test_transient_retry_and_retry_after_floor (test_pipeline.PipelineTests.test_transient_retry_and_retry_after_floor) ... transport failure (IncompleteRead); retry 1/2
+HTTP 429; retry 2/2
+ok
+test_checksum_and_calendar_are_enforced (test_sci.SCITests.test_checksum_and_calendar_are_enforced) ... ok
+test_malicious_or_unapproved_publication_urls_declined (test_sci.SCITests.test_malicious_or_unapproved_publication_urls_declined) ... ok
+test_mehr_checks_attribution_url_and_freshness (test_sci.SCITests.test_mehr_checks_attribution_url_and_freshness) ... ok
+test_mehr_republication_not_the_original (test_sci.SCITests.test_mehr_republication_not_the_original) ... ok
+test_pdf_exact_reviewed_layout (test_sci.SCITests.test_pdf_exact_reviewed_layout) ... ok
+test_sci_retrieval_failure_does_not_touch_irrelevant_sources (test_sci.SCITests.test_sci_retrieval_failure_does_not_touch_irrelevant_sources) ... ok
+test_secondary_needs_explicit_opt_in (test_sci.SCITests.test_secondary_needs_explicit_opt_in) ... ok
+test_xlsx_mappings_keep_provenance_and_base_year (test_sci.SCITests.test_xlsx_mappings_keep_provenance_and_base_year) ... ok
+test_aed_route_preserves_provenance (test_valuation.ValuationTests.test_aed_route_preserves_provenance) ... ok
+test_crossed_stale_future_skewed_and_unpublished_rejected (test_valuation.ValuationTests.test_crossed_stale_future_skewed_and_unpublished_rejected) ... ok
+test_direct_route_in_correct_denomination (test_valuation.ValuationTests.test_direct_route_in_correct_denomination) ... ok
+test_divergence_requires_matched_clock_and_denomination (test_valuation.ValuationTests.test_divergence_requires_matched_clock_and_denomination) ... ok
+test_eligibility_and_provenance (test_valuation.ValuationTests.test_eligibility_and_provenance) ... ok
+test_wrong_market_or_currency_legs_rejected (test_valuation.ValuationTests.test_wrong_market_or_currency_legs_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 0.282s
+
+OK

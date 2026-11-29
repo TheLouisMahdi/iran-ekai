@@ -1,0 +1,6 @@
+[pipeline]
+timeout_seconds = 15
+attempts = 3
+retry_backoff_seconds = 1.0
+max_bytes = 262144
+annual_max_age_days = 730

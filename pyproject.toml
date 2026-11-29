@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iran-ekai"
+version = "0.2.0"
+description = "iran'eka'i economic intelligence and research checkpoint"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+domestic = ["persiantools==6.2.0", "tzdata==2026.6"]
+documents = ["openpyxl==3.1.5", "pypdf==7.2.0", "defusedxml==0.7.1"]
+validation = ["jsonschema==4.26.0", "rfc3339-validator==0.1.4", "rfc3986-validator==0.1.1"]
+
+[project.scripts]
+iran-ekai = "iran_ekai.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iran_ekai = ["*.toml", "*.json", "web/*.html", "web/*.css", "web/*.js", "web/*.json"]
+
+[tool.setuptools]
+include-package-data = true

@@ -1,0 +1,85 @@
+{
+  "observed_at": "2026-11-29T11:01:31.834014+00:00",
+  "browser": {
+    "browser": "Microsoft Edge on Windows",
+    "scope": "loopback desktop and responsive 390x844 preview",
+    "persian": {
+      "html_lang": "fa",
+      "html_dir": "rtl",
+      "viewport_width": 390,
+      "body_scroll_width": 375,
+      "card_columns": 1
+    },
+    "observed": {
+      "curated_event_count": 12,
+      "valued_brent_90_day": 61,
+      "valued_brent_30_day": 17
+    }
+  },
+  "http_micro_measurement": {
+    "path": "/api/market?days=90",
+    "local_serial_requests": 20,
+    "median_ms": 16.377000000000002,
+    "slowest_ms": 25.09,
+    "scope": "loopback only; excludes Internet, concurrency, browser render, and production load"
+  },
+  "source_runs": {
+    "nerkhara_usd": {
+      "rows": 3716,
+      "retrieved_at": "2026-11-29T10:43:44.437638Z",
+      "raw_sha256": "12518a813713804ef21d255cc0afc12d2998bea08cd9e81701b952fb5493ad7d"
+    },
+    "wallex": {
+      "rows": 28,
+      "retrieved_at": "2026-11-29T10:43:52.541925Z",
+      "raw_sha256": "fdaefc36e7eeee1708f54ff5999bdcdc0b92c5d623a41e5cbe580e66e4fd0d4f"
+    },
+    "wdi": {
+      "observations": 6,
+      "retrieved_at": "2026-11-29T10:43:13.760215Z",
+      "raw_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54"
+    },
+    "sci": {
+      "exit_code": 2,
+      "error_class": "retrieval_error",
+      "cause_observed": "TLS SSLEOFError on direct diagnostic",
+      "attempts": 3
+    },
+    "mehr_secondary": {
+      "records": 7,
+      "retrieved_at": "2026-11-29T10:57:52.524890Z",
+      "raw_sha256": "e22bd39bf1a92800cb640560ed56f1d8b9e6e7d425f7b52e095871a92277085a",
+      "source_class": "official_statistics_republication"
+    },
+    "crossref_inflation_fa_repeat": {
+      "accepted": 6,
+      "queried": 12,
+      "retrieved_at": "2026-11-29T11:04:24.343181Z",
+      "raw_sha256": "1d4cf907108b30f90502db0f10ba2bc9bedc88aceb2623dd72c2b802bb86c7b7"
+    }
+  },
+  "usdt_review": {
+    "status": "insufficient_executable_evidence",
+    "event_id": "wallex-usdt-halt-notice-2026-11-28",
+    "as_of": "2026-11-29T10:57:49.501068Z",
+    "context_roles": [
+      "venue_candle",
+      "indicative_usd"
+    ],
+    "missing_series_roles": [
+      "indicative_aed",
+      "indicative_gold",
+      "indicative_usdt"
+    ],
+    "band": null,
+    "verified_reopening_fill": null
+  },
+  "owner_http": {
+    "anonymous_ledger_status": 401,
+    "research_http_status": 200,
+    "research_matches": 2,
+    "forecast_ledger_http_status": 200,
+    "forecast_rows": 1,
+    "temporary_credential_only": true
+  }
+}

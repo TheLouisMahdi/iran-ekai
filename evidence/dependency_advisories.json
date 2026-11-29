@@ -1,0 +1,97 @@
+{
+  "observed_at": "2026-11-29T10:51:31.182477+00:00",
+  "scope": "Installed optional extras and their functional transitive dependencies; excludes laptop build tools.",
+  "index": "https://pypi.org/",
+  "results": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "persiantools",
+      "version": "6.2.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "pypdf",
+      "version": "7.2.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "rfc3986-validator",
+      "version": "0.1.1",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "status": "checked",
+      "advisories": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "status": "checked",
+      "advisories": []
+    }
+  ]
+}

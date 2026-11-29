@@ -1,0 +1,28 @@
+# Checkpoint acceptance report
+
+Date 2026-11-29. Delivery status `LATEST_VERIFIED_CHECKPOINT`. The working project is in a single private GitHub repository. The local Windows application and the local Workers feasibility pilot have separate evidence scopes. Hosted availability, zero-cost operation and seven-day runtime acceptance remain open.
+
+## Reproduced and verified
+
+| Area | Measured result | Evidence |
+|---|---|---|
+| Baseline | The authoritative archive extracted cleanly. The original 100-test baseline passed before feature work. | [Baseline audit](docs/BASELINE_AUDIT.md) |
+| Web UI | Edge displayed comparative WDI, EIA Brent and 12 dated events. Chart selection changed 61 valued observations in 90 days to 17 in 30 days. Persian text used RTL and a 390-pixel view showed a single-column layout. | [Browser and integration evidence](evidence/checkpoint_checks.json) |
+| Owner scenario | Authorized loopback and TLS path tests passed. Unauthenticated access, plaintext non-loopback access, missing custom request header and repeated invalid credentials were denied. The calculator persisted no input. | [Regression output](evidence/checkpoint_verification.txt) |
+| Data | Six annual WDI observations, 3,716 indicative NerkhAra USD rows and 28 Wallex candle rows were collected on Windows. The direct SCI path failed at TLS. Mehr yielded six secondary CPI observations plus citation. | [Network matrix](docs/NETWORK_ACCESS.md) |
+| Research | Fixed Crossref lanes ingested 12 English-query and seven Persian-query references. Search retained citation and availability. | [Research workflow](docs/RESEARCH_WORKFLOW.md) |
+| Forecasts | Two one-day-ahead reference forecasts were persisted before the target. Strict historical Brent replay found no eligible 2025 vintages. The 246-target run is descriptive. | [Forecast evaluation](docs/FORECAST_EVALUATION.md) |
+| USDT | A retrospective review identified candle and indicative context, missing same-time quotes and missing reopening fills. The workflow abstained from a price band. | [USDT study](research/USDT_MARKET_SUSPENSION.md) |
+| Local inference | On eight Persian reasoning cases, Qwen3 0.6B passed two and Qwen2.5 1.5B passed four after loading. Neither model met the quality needed for promotion. | [Model benchmark](docs/MODEL_BENCHMARK.md) |
+| Infrastructure and recovery | Worker snapshot built and passed local runtime checks. SQLite backup and restore reproduced six observations and one citation with matching payload digest. | [Cost and hosting](docs/INFRASTRUCTURE_COST.md) · [Recovery](docs/RECOVERY.md) |
+
+The integrated checkpoint passed 119 application and regression tests, four Python recovery tests and four Worker tests. A protected HTTP smoke check returned two research matches and one recorded forecast. The application served 20 serial loopback requests to the 90-day market API with a 16.38 ms median. This route measurement covers local serial requests. The recorded PyPI advisory scan returned no listed advisories for 15 installed functional dependencies. [Test evidence](evidence/checkpoint_verification.txt) · [Advisory snapshot](evidence/dependency_advisories.json)
+
+## Open acceptance gates
+
+- Private hosted identity, hard zero-charge evidence and an authorized host that runs while the laptop is off. No production URL or hosted private access was verified.
+- Official SCI receipt and validation, wider domestic indicator coverage, dated reopenings and permission for production redistribution.
+- End-to-end LLM assistant, full research autonomy, scientific learning, calibrated prospective forecasts, comprehensive private portfolio/advisory features and remaining interface and administration areas.
+- Hosted security review, service-side origin access, operation logs, resource exhaustion and at least seven observed production days.
+
+Use the [acceptance matrix](requirements/ACCEPTANCE_MATRIX.csv), [owner actions](OWNER_ACTIONS_REQUIRED.md), [security controls](SECURITY.md), [handover](docs/SECURE_HANDOVER.md), and [continuation](NEXT_ACTIONS.md) when resuming. The private GitHub remote uses the owner-authorized repository URL. Current distribution includes the checkpoint ZIP.

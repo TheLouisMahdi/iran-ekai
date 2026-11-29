@@ -1,0 +1,14 @@
+{
+  "wallex-5y": {
+    "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1638144000&to=1795824000",
+    "http": "200",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:54:07.084626+00:00"
+  },
+  "wallex-first-year": {
+    "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1577836800&to=1609372800",
+    "http": "200",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:54:06.857531+00:00"
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "amar-root": {
+    "url": "https://amar.org.ir/",
+    "result": "000\t\thttps://amar.org.ir/",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:44.763459+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "amar-release": {
+    "url": "https://amar.org.ir/statistical-information/statid/58298",
+    "result": "000\t\thttps://amar.org.ir/statistical-information/statid/58298",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:44.733251+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "amar-pdf": {
+    "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "result": "000\t\thttps://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:44.734175+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "amar-national-catalog": {
+    "url": "https://amar.org.ir/statistical-information/statid/28579",
+    "result": "000\t\thttps://amar.org.ir/statistical-information/statid/28579",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:44.734440+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "amar-urban-catalog": {
+    "url": "https://amar.org.ir/statistical-information/statid/28595",
+    "result": "000\t\thttps://amar.org.ir/statistical-information/statid/28595",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:44.731890+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "amar-rural-catalog": {
+    "url": "https://amar.org.ir/statistical-information/statid/28569",
+    "result": "000\t\thttps://amar.org.ir/statistical-information/statid/28569",
+    "exit_code": 28,
+    "checked_at": "2026-11-29T09:38:54.747848+00:00",
+    "size_bytes": 0,
+    "sha256": null,
+    "note": null
+  },
+  "cbi-rates": {
+    "url": "https://www.cbi.ir/ExRates/rates_fa.aspx",
+    "result": "200\ttext/html\thttps://www.cbi.ir/ExRates/rates_fa.aspx",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:49.084307+00:00",
+    "size_bytes": 245,
+    "sha256": "67399e63379bb922bb40186ad93a7abf90139be1e7349e69233b12a32c3f8819",
+    "note": "HTML rejection page with upstream status 200. No publisher observations."
+  },
+  "ice-iran": {
+    "url": "https://www.ice.ir/",
+    "result": "403\ttext/html\thttps://www.ice.ir/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:50.226519+00:00",
+    "size_bytes": 205338,
+    "sha256": "76ab140b49dab9383e467530db32569cbbabc4fbf08dadfb0da808c661a4b50a",
+    "note": null
+  },
+  "ime-contracts": {
+    "url": "https://dataapi.ime.co.ir/api/CDC/CDCContracts",
+    "result": "503\ttext/plain\thttps://dataapi.ime.co.ir/api/CDC/CDCContracts",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:52.350820+00:00",
+    "size_bytes": 91,
+    "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+    "note": "upstream connect error or disconnect/reset before headers. reset reason: connection timeout"
+  },
+  "tgju-terms": {
+    "url": "https://www.tgju.org/terms",
+    "result": "200\ttext/html; charset=UTF-8\thttps://www.tgju.org/terms",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:50.379950+00:00",
+    "size_bytes": 365636,
+    "sha256": "1ba9eae03724bf8ede503401197df3d1034af7b931d2ca91fa856aa6d90d6a45",
+    "note": null
+  },
+  "bonbast-terms": {
+    "url": "https://www.bonbast.com/disclaimer",
+    "result": "200\ttext/html; charset=utf-8\thttps://www.bonbast.com/disclaimer",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:53.925457+00:00",
+    "size_bytes": 15753,
+    "sha256": "343cacd104cab236c93137de22d8b3f464679d57a6aa66e5c4499fe1dcb403ea",
+    "note": null
+  },
+  "bitpin-trades": {
+    "url": "https://api.bitpin.ir/api/v1/mth/matches/USDT_IRT/",
+    "result": "200\tapplication/json\thttps://api.bitpin.ir/api/v1/mth/matches/USDT_IRT/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:55.377236+00:00",
+    "size_bytes": 13079,
+    "sha256": "c1b51f0679d23f7338c66a6c702421a15b57ea856e63a9b443a77c5433183e60",
+    "note": "Decoded public JSON probe only, no configured adapter or distribution claim. 100 top-level entries."
+  },
+  "bitpin-book": {
+    "url": "https://api.bitpin.ir/api/v1/mth/orderbook/USDT_IRT/",
+    "result": "200\tapplication/json\thttps://api.bitpin.ir/api/v1/mth/orderbook/USDT_IRT/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:55.209406+00:00",
+    "size_bytes": 809,
+    "sha256": "9d7ae266a1f35d06194ad69c62e993906c4a9e436d1ae5dfe805b8300f5159a6",
+    "note": "Decoded public JSON probe only, no configured adapter or distribution claim. 2 top-level entries."
+  },
+  "torob-public": {
+    "url": "https://torob.com/",
+    "result": "200\ttext/html; charset=utf-8\thttps://torob.com/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:57.473298+00:00",
+    "size_bytes": 24280,
+    "sha256": "73951b5209e3cbf42bbad9a45c74c6be35de08e5d0c6618029925ef28b068706",
+    "note": null
+  },
+  "digikala-public": {
+    "url": "https://www.digikala.com/",
+    "result": "200\ttext/html; charset=UTF-8\thttps://www.digikala.com/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:59.461327+00:00",
+    "size_bytes": 15249,
+    "sha256": "509b0cb6a6d59ddf3cc6279bc3ae495f7c3a8fd12fa88d7c3e87219653522991",
+    "note": null
+  },
+  "divar-public": {
+    "url": "https://divar.ir/",
+    "result": "200\ttext/html; charset=utf-8\thttps://divar.ir/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:59.612941+00:00",
+    "size_bytes": 205788,
+    "sha256": "88b63081f77d9b138ce6b13e928d2b0069dd9c7bfa45ddbeb198ca8a68fa0e6f",
+    "note": null
+  },
+  "bama-public": {
+    "url": "https://bama.ir/",
+    "result": "200\ttext/html;charset=utf-8\thttps://bama.ir/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:38:59.901838+00:00",
+    "size_bytes": 225914,
+    "sha256": "e2d399fd0eda70a14009568a94ea95229f54c8a3e6881d61cd0891e7526764c4",
+    "note": null
+  },
+  "metror-public": {
+    "url": "https://www.metror.ir/",
+    "result": "403\ttext/html; charset=UTF-8\thttps://www.metror.ir/",
+    "exit_code": 0,
+    "checked_at": "2026-11-29T09:39:03.683673+00:00",
+    "size_bytes": 1045,
+    "sha256": "f74ad7cafb1c30901041ce5706f71464d6407934ab52b31c145ea7115b1a31fd",
+    "note": null
+  },
+  "initial-mehr": {
+    "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+    "checked_at": "2026-11-29T09:25:39.539686+00:00",
+    "result": "200\ttext/html; charset=UTF-8",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-mehr_short": {
+    "url": "https://www.mehrnews.com/x3dstm",
+    "checked_at": "2026-11-29T09:25:39.546026+00:00",
+    "result": "301",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-mehr_no_slug": {
+    "url": "https://www.mehrnews.com/news/6992806",
+    "checked_at": "2026-11-29T09:25:39.114879+00:00",
+    "result": "301",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-nobi_trades": {
+    "url": "https://apiv2.nobitex.ir/v2/trades/USDTIRT",
+    "checked_at": "2026-11-29T09:25:38.967278+00:00",
+    "result": "200\tapplication/json",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-wallex_trades": {
+    "url": "https://api.wallex.ir/v1/trades?symbol=USDTTMN",
+    "checked_at": "2026-11-29T09:25:38.906561+00:00",
+    "result": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-wallex_depth": {
+    "url": "https://api.wallex.ir/v1/depth?symbol=USDTTMN",
+    "checked_at": "2026-11-29T09:25:38.957580+00:00",
+    "result": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-bitpin_orders": {
+    "url": "https://api.bitpin.ir/v1/mth/orderbook/5/",
+    "checked_at": "2026-11-29T09:25:43.006736+00:00",
+    "result": "404\ttext/html; charset=utf-8",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-tabdeal_docs": {
+    "url": "https://docs.tabdeal.org/",
+    "checked_at": "2026-11-29T09:25:50.975064+00:00",
+    "result": "200\ttext/html",
+    "exit_code": 28,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-tabdeal_book": {
+    "url": "https://api.tabdeal.org/r/api/v1/depth?symbol=USDTTMN",
+    "checked_at": "2026-11-29T09:25:42.667069+00:00",
+    "result": "404\tapplication/json",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-metror": {
+    "url": "https://www.metror.ir/",
+    "checked_at": "2026-11-29T09:25:45.900949+00:00",
+    "result": "403\ttext/html; charset=UTF-8",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-amar_urban": {
+    "url": "https://amar.org.ir/statistical-information/statid/28595",
+    "checked_at": "2026-11-29T09:25:45.220364+00:00",
+    "result": "503\ttext/plain",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-amar_rural": {
+    "url": "https://amar.org.ir/statistical-information/statid/28569",
+    "checked_at": "2026-11-29T09:25:45.217440+00:00",
+    "result": "503\ttext/plain",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe before adapter run."
+  },
+  "initial-amar-release": {
+    "url": "https://amar.org.ir/statistical-information/statid/58298",
+    "result": "503\ttext/plain",
+    "exit_code": 0,
+    "note": "503 in initial probe. Later direct request showed a timeout."
+  },
+  "initial-amar-attachment": {
+    "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "result": "503\ttext/plain",
+    "exit_code": 0,
+    "note": "Initial bounded HTTP probe. The proxy body reported a remote connection failure."
+  },
+  "nerkhara-usd": {
+    "url": "https://nerkhara.com/api/v1/latest/usd.json",
+    "result": "200\tapplication/json",
+    "checked_at": "2026-11-29T09:36:45.136521Z",
+    "exit_code": 0,
+    "note": "Initial GET 200 and follow-up parsed CLI execution."
+  },
+  "tabdeal-official": {
+    "url": "https://api1.tabdeal.org/r/api/v1/trades?symbol=USDTIRT",
+    "result": "200\tapplication/json",
+    "checked_at": "2026-11-29T09:36:51.117853Z",
+    "exit_code": 0,
+    "note": "Documented route returned 200 and follow-up collector parsed execution rows."
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iran'eka'i | Economic intelligence</title>
+  <meta name="description" content="Observed economic data, source evidence, and timeline research on Iran.">
+  <link rel="stylesheet" href="/assets/main.css">
+  <script defer src="/assets/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="iran'eka'i home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>iran'eka'i</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#overview" data-i="overview">Overview</a>
+      <a href="/#markets" data-i="markets">Markets</a>
+      <a href="/#timeline" data-i="timeline">Timeline</a>
+      <a href="/#sources" data-i="sources">Sources</a>
+      <a id="owner-nav" href="/owner" data-i="owner" hidden>Owner tools</a>
+    </nav>
+    <p class="tagline" lang="en" dir="ltr">Intelligence Beyond Economics.</p>
+  </aside>
+  <main id="main">
+    <header class="top"><span data-i="workspace">Intelligence workspace</span><button id="language" type="button" lang="fa">فارسی</button></header>
+    <div class="content" id="public">
+      <section id="overview" class="intro">
+        <div><h1 data-i="brief">Economic briefing</h1><p data-i="description">Follow price movements, inflation and dated developments with their original sources.</p></div>
+        <div class="time"><span data-i="asof">Data view as of</span><time id="asof">—</time></div>
+      </section>
+      <p class="notice" role="status" id="notice" hidden></p>
+      <div class="cards">
+        <article class="card metric"><p class="label" data-i="brent">Europe Brent spot</p><div class="metric-value" id="brent-value">—</div><p class="metric-unit" data-i="usdBarrel">USD per barrel</p><p class="metric-note" id="brent-age">—</p></article>
+        <article class="card metric"><p class="label" data-i="cpi">Iran annual consumer inflation</p><div class="metric-value" id="cpi-value">—</div><p class="metric-unit" data-i="cpiLabel">Percent · World Bank comparison</p><p class="metric-note" id="cpi-age">—</p></article>
+        <article class="card metric"><p class="label" data-i="events">Documented developments</p><div class="metric-value" id="event-count">—</div><p class="metric-unit" data-i="eventsLabel">Events with source evidence</p><p class="metric-note" data-i="eventsNote">Publication and effective dates are recorded separately.</p></article>
+      </div>
+      <section id="markets" class="card chart-panel">
+        <div class="section-head"><div><h2 data-i="chartTitle">Brent price history</h2><p data-i="chartSubtitle">Daily EIA observations distributed by FRED</p></div>
+          <fieldset class="periods"><legend class="sr-only" data-i="period">Date range</legend>
+            <button type="button" data-days="30" aria-pressed="false">30D</button>
+            <button type="button" data-days="90" aria-pressed="true">90D</button>
+            <button type="button" data-days="365" aria-pressed="false">1Y</button>
+          </fieldset>
+        </div>
+        <div class="plot"><canvas id="price-chart" role="img" aria-describedby="chart-summary"></canvas></div>
+        <p class="chart-note" id="chart-summary" aria-live="polite"></p>
+        <details><summary data-i="tableLabel">View price observations</summary><div class="table-wrap"><table><thead><tr><th scope="col" data-i="date">Date</th><th scope="col" data-i="usdBarrel">USD per barrel</th></tr></thead><tbody id="series"></tbody></table></div></details>
+      </section>
+      <div class="panels">
+        <section id="timeline" class="card timeline"><div class="section-head"><div><h2 data-i="timeline">Timeline</h2><p data-i="timelineSub">Events with linked publisher evidence</p></div></div><ol id="events"></ol></section>
+        <section id="sources" class="card source-panel"><div class="section-head"><div><h2 data-i="sources">Sources</h2><p data-i="sourcesSub">Origins and coverage</p></div></div>
+          <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU"><strong>EIA / FRED</strong><span data-i="sourceOil">Europe Brent Spot Price FOB</span></a>
+          <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IR"><strong>World Bank WDI</strong><span data-i="sourceWdi">Annual CPI inflation, comparative series</span></a>
+          <p class="callout" data-i="availability">Official domestic CPI remains pending verification from the original release.</p>
+        </section>
+      </div>
+    </div>
+    <div class="content" id="owner-view" hidden>
+      <section class="intro"><div><h1 data-i="owner">Owner tools</h1><p data-i="ownerIntro">Compare purchasing power and essential spending coverage after a one-time purchase.</p></div></section>
+      <section class="card calculator">
+        <h2 data-i="scenario">Purchasing power scenario</h2>
+        <p data-i="privateNote">Values are processed for this calculation and are never saved. Use your own inflation assumption.</p>
+        <form id="scenario-form" method="post" action="/api/owner/scenario" autocomplete="off">
+          <label><span data-i="amount">Available cash (toman)</span><input name="amount" inputmode="decimal" required maxlength="20"></label>
+          <label><span data-i="inflation">Assumed inflation (%)</span><input name="inflation_percent" inputmode="decimal" required maxlength="20"></label>
+          <label><span data-i="expenses">Monthly essentials (toman)</span><input name="essential_monthly_expenses" inputmode="decimal" required maxlength="20"></label>
+          <label><span data-i="upfront">One-time purchase cost (toman)</span><input name="upfront_cost" inputmode="decimal" required maxlength="20"></label>
+          <button type="submit" class="primary" data-i="calculate">Calculate scenarios</button>
+        </form>
+        <p id="calculation-status" role="status"></p>
+        <dl id="scenario-result" hidden></dl>
+      </section>
+      <section class="card calculator">
+        <h2 data-i="research">Research evidence</h2>
+        <p data-i="researchIntro">Search local bibliography and dated events in Persian or English.</p>
+        <form id="research-form" method="post" action="/api/owner/research" autocomplete="off">
+          <label><span data-i="query">Search term</span><input name="query" required maxlength="160"></label>
+          <button type="submit" class="primary" data-i="search">Search</button>
+        </form>
+        <p id="research-status" role="status"></p>
+        <ol id="research-results"></ol>
+      </section>
+      <section class="card calculator">
+        <h2 data-i="forecast">Forecast ledger</h2>
+        <p data-i="forecastIntro">Point forecasts issued before their target and available outcome scores.</p>
+        <p id="forecast-status" role="status"></p>
+        <ol id="forecast-results"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

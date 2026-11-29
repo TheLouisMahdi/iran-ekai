@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-11-29",
+  "source": "Coinbase Exchange",
+  "endpoint": "https://api.exchange.coinbase.com/products/USDT-USD/ticker",
+  "publisher_trade_time": "2026-11-29T08:35:10.238499532Z",
+  "fields": {
+    "ask": "str",
+    "bid": "str",
+    "volume": "str",
+    "trade_id": "int",
+    "price": "str",
+    "size": "str",
+    "time": "str"
+  },
+  "scope": "Single live payload shape inspection; no numerical quote reused or redistributed."
+}

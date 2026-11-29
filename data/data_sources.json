@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-11-29",
+  "status_notes": "Reachability refers to the recorded work runtime. API docs and HTTP probes are weaker evidence than a live parser and stored result. All automation and redistribution require appropriate terms.",
+  "sources": [
+    {
+      "source_id": "central-bank-iran",
+      "name": "Central Bank of Iran",
+      "url": "https://www.cbi.ir/ExRates/rates_fa.aspx",
+      "categories": [
+        "money",
+        "banking",
+        "policy",
+        "official FX"
+      ],
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "access_method": "Official HTML and downloadable bulletins",
+      "api_availability": "No supported public series API verified",
+      "authentication": "None for tested homepage",
+      "historical_coverage": "By bulletin; machine-readable years unknown",
+      "update_frequency": "Monthly or event-driven, by table",
+      "units": "IRR, monetary aggregates, rates, period-specific scale",
+      "reliability_considerations": "Primary official numbers, latest revisions and release lag. Official FX is a separate regime.",
+      "known_restrictions": "Request rejected in HTML despite HTTP 200. No verified rates. Keep CPI and FX series separate.",
+      "license_and_usage": "Rights unconfirmed, link and cite only",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "cbi-rates",
+      "probe_http": "200",
+      "references": [],
+      "role": "domestic_primary_distinct_series"
+    },
+    {
+      "source_id": "statistical-center-iran",
+      "name": "Statistical Center of Iran",
+      "url": "https://amar.org.ir/",
+      "categories": [
+        "CPI",
+        "labor",
+        "population",
+        "GDP",
+        "wages"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Official catalog and checksum-bound PDF or XLSX. User-assisted file intake preserves reviewed source and metadata.",
+      "api_availability": "No tested API",
+      "authentication": "Unknown beyond public landing page",
+      "historical_coverage": "By series and base-year change; archive depth unverified",
+      "update_frequency": "Monthly CPI, other schedules by series",
+      "units": "index, percent, persons, monetary units",
+      "reliability_considerations": "Primary statistics; retain calendar, base year and revisions",
+      "known_restrictions": "Original initial probes returned 503. Later request timeout. Authorized document import implemented and fixture-tested.",
+      "license_and_usage": "Do not mirror until explicit terms checked",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "sci",
+      "probe_http": "503",
+      "references": [
+        "https://amar.org.ir/statistical-information/statid/58298",
+        "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+        "https://amar.org.ir/statistical-information/statid/28579"
+      ],
+      "role": "domestic_primary"
+    },
+    {
+      "source_id": "tgju",
+      "name": "TGJU",
+      "url": "https://www.tgju.org/",
+      "categories": [
+        "retail FX",
+        "gold",
+        "coins",
+        "commodities",
+        "market news"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public HTML tables and article pages",
+      "api_availability": "No supported feed verified",
+      "authentication": "No account for tested page",
+      "historical_coverage": "Per instrument, unverified",
+      "update_frequency": "Intraday/event-driven",
+      "units": "Market columns label units. Confirm rial/toman, coin and gram per symbol.",
+      "reliability_considerations": "Commercial aggregator, need time, side, regime and independent sources",
+      "known_restrictions": "Public profile and terms reachable. API integration needs permission.",
+      "license_and_usage": "Official terms restrict copying or use of price/data without authorization. No adapter.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "tgju",
+      "probe_http": "200",
+      "references": [
+        "https://www.tgju.org/terms"
+      ],
+      "role": "domestic_indicative_rights_pending"
+    },
+    {
+      "source_id": "bonbast",
+      "name": "Bonbast",
+      "url": "https://www.bonbast.com/",
+      "categories": [
+        "open-market FX",
+        "gold"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Public indicative tables and archive UI",
+      "api_availability": "Vendor paid API per FAQ",
+      "authentication": "None for HTML, API plan requires vendor entitlement",
+      "historical_coverage": "Archive offered; first historical date unverified",
+      "update_frequency": "Intraday display; exact lag unverified",
+      "units": "TOMAN per foreign currency; read buy/sell columns",
+      "reliability_considerations": "Commercial quotes, no fillability or size evidence",
+      "known_restrictions": "Exclude paid API from mandatory architecture",
+      "license_and_usage": "Restricted website/API data use and commercial API offered. No collection or redistribution via a Bonbast adapter.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "bonbast",
+      "probe_http": "200",
+      "references": [
+        "https://www.bonbast.com/faq",
+        "https://www.bonbast.com/disclaimer"
+      ],
+      "role": "domestic_indicative_rights_pending"
+    },
+    {
+      "source_id": "nobitex",
+      "name": "Nobitex market API documentation",
+      "url": "https://apiv2.nobitex.ir/v2/trades/USDTIRT",
+      "categories": [
+        "crypto",
+        "market status",
+        "order book"
+      ],
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "access_method": "Documented unauthenticated public GETs for trades and orderbook",
+      "api_availability": "Order book and actual completed trades verified",
+      "authentication": "None on implemented routes",
+      "historical_coverage": "Recent public trades, candles documented but not verified in this adapter",
+      "update_frequency": "Order book near real time when operating",
+      "units": "IRR per USDT for USDTIRT",
+      "reliability_considerations": "Venue-specific source, availability changes during halts",
+      "known_restrictions": "No trade permissions. Data reuse, designations, terms and regional eligibility reviewed separately before production.",
+      "license_and_usage": "API documentation repo licensing is distinct from market-data terms",
+      "verification_status": "LIVE_INTEGRATION_VERIFIED",
+      "probe_id": "initial-nobi_trades",
+      "probe_http": "200",
+      "references": [
+        "https://github.com/nobitex/docs-api",
+        "https://apiv2.nobitex.ir/v3/orderbook/USDTIRT",
+        "https://ofac.treasury.gov/recent-actions/20261104"
+      ],
+      "role": "domestic_direct_market"
+    },
+    {
+      "source_id": "wallex",
+      "name": "Wallex market API documentation",
+      "url": "https://api.wallex.ir/v1/trades?symbol=USDTTMN",
+      "categories": [
+        "crypto",
+        "order book",
+        "market status"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Documented public depth and trade HTTPS routes",
+      "api_availability": "Live trade and depth validated",
+      "authentication": "None for implemented endpoints",
+      "historical_coverage": "Recent trade snapshot only",
+      "update_frequency": "Intraday when operating, unverified",
+      "units": "TOMAN per USDT",
+      "reliability_considerations": "Single-venue, exchange halt and transfers separate",
+      "known_restrictions": "Publisher depth lacks an event clock. Production rights/geography pending.",
+      "license_and_usage": "Reuse and API entitlement unconfirmed",
+      "verification_status": "LIVE_INTEGRATION_VERIFIED",
+      "probe_id": "initial-wallex_trades",
+      "probe_http": "200",
+      "references": [
+        "https://api-docs.wallex.ir/",
+        "https://api.wallex.ir/v1/depth?symbol=USDTTMN",
+        "https://ofac.treasury.gov/recent-actions/20260602"
+      ],
+      "role": "domestic_direct_market"
+    },
+    {
+      "source_id": "codal",
+      "name": "CODAL",
+      "url": "https://www.codal.ir/",
+      "categories": [
+        "issuer disclosures",
+        "financial reports"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Publisher disclosures and attached statements",
+      "api_availability": "No sanctioned API integration verified",
+      "authentication": "Unknown beyond public documents",
+      "historical_coverage": "Issuer-specific reports; archive years unverified",
+      "update_frequency": "Event-driven and statutory period filings",
+      "units": "IRR with scale per filing, shares, dates",
+      "reliability_considerations": "Primary filings with amendments and issuer-level errors",
+      "known_restrictions": "HTTP 503 from runtime; HTML and PDF formats require separate verification",
+      "license_and_usage": "Cite and use permitted report extracts only after rights review",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "codal",
+      "probe_http": "503",
+      "references": []
+    },
+    {
+      "source_id": "tsetmc",
+      "name": "Tehran Securities Exchange Technology Management",
+      "url": "https://www.tsetmc.com/",
+      "categories": [
+        "equities",
+        "volume",
+        "trading status"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Official portal and market pages",
+      "api_availability": "No supported API route tested",
+      "authentication": "Unknown",
+      "historical_coverage": "Symbol-specific, unverified",
+      "update_frequency": "Trading session, exchange calendar",
+      "units": "IRR, shares, indices, volumes",
+      "reliability_considerations": "Primary market infrastructure; adjusted vs unadjusted must remain separate",
+      "known_restrictions": "HTTP 403 from runtime, no fallback routed around it",
+      "license_and_usage": "Vendor permissions and redistribution terms unconfirmed",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "tsetmc",
+      "probe_http": "403",
+      "references": []
+    },
+    {
+      "source_id": "majlis-research",
+      "name": "Iran Parliament Research Center",
+      "url": "https://rc.majlis.ir/",
+      "categories": [
+        "law",
+        "budget",
+        "policy",
+        "research"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Publisher web publications and PDFs",
+      "api_availability": "No supported API verified",
+      "authentication": "Unknown for origin",
+      "historical_coverage": "Report-dependent; edition and approval status matter",
+      "update_frequency": "Event-driven",
+      "units": "As declared in original tables",
+      "reliability_considerations": "Separate proposals, committee changes, enacted law and actual execution",
+      "known_restrictions": "HTTP 503 from runtime on the tested URL",
+      "license_and_usage": "Rights unverified, cite public references only",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "majlis",
+      "probe_http": "503",
+      "references": []
+    },
+    {
+      "source_id": "planning-budget-org",
+      "name": "Iran Plan and Budget Organization",
+      "url": "https://www.mporg.ir/",
+      "categories": [
+        "budget",
+        "planning",
+        "government execution"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Official publisher HTML or PDF candidate",
+      "api_availability": "No public API verified",
+      "authentication": "Unknown",
+      "historical_coverage": "Budget cycle and document availability unverified",
+      "update_frequency": "Annual and event-driven",
+      "units": "IRR scaled by published table",
+      "reliability_considerations": "Primary administrative source if retrieved, appropriation and expenditure differ",
+      "known_restrictions": "HTTP 503 from runtime",
+      "license_and_usage": "No automated or republication permission established",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "probe_id": "pbo",
+      "probe_http": "503",
+      "references": []
+    },
+    {
+      "source_id": "imf-weo",
+      "name": "IMF World Economic Outlook",
+      "url": "https://data.imf.org/en/datasets/IMF.RES%3AWEO",
+      "categories": [
+        "GDP",
+        "CPI",
+        "trade",
+        "fiscal",
+        "forecasts"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Official WEO portal, vintage metadata and available downloads",
+      "api_availability": "IMF data access routes exist. WEO API and download not tested in project.",
+      "authentication": "Public landing page",
+      "historical_coverage": "Multi-vintage, variable and country dependent; verify per series",
+      "update_frequency": "Regular April and September/October publications",
+      "units": "Series-specific units and local fiscal/calendar years",
+      "reliability_considerations": "Distinguish staff estimates from observations and pin WEO vintage. Comparability notes are dataset-specific.",
+      "known_restrictions": "Higher-frequency or regional data require other datasets",
+      "license_and_usage": "IMF published usage terms and third-party notices apply",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "imf",
+      "probe_http": "200",
+      "references": [
+        "https://www.imf.org/en/publications/sprolls/world-economic-outlook-databases",
+        "https://www.imf.org/en/About/copyright-and-usage"
+      ],
+      "role": "secondary_comparative"
+    },
+    {
+      "source_id": "worldbank-wdi",
+      "name": "World Bank World Development Indicators",
+      "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2025&per_page=100",
+      "categories": [
+        "CPI",
+        "macro",
+        "development"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Indicators API v2 HTTPS JSON",
+      "api_availability": "Public verified IRN annual CPI inflation endpoint",
+      "authentication": "No API key for verified endpoint",
+      "historical_coverage": "Live 2020 to 2025, six years validated. Broader years untested.",
+      "update_frequency": "Annual observations with irregular database revisions",
+      "units": "Percent per year for FP.CPI.TOTL.ZG",
+      "reliability_considerations": "Current vintage, input does not carry historical availability timestamps; quantify revision leakage before modeling",
+      "known_restrictions": "Bound query pages and request rate. Explicit legacy command and comparative scope only under D-019.",
+      "license_and_usage": "Indicator CC BY 4.0. Credit World Bank: World Development Indicators: IMF International Financial Statistics. World Bank dataset terms and source notices apply.",
+      "verification_status": "LIVE_INTEGRATION_VERIFIED",
+      "probe_id": "wdi",
+      "probe_http": "200",
+      "references": [
+        "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IR",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+        "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets"
+      ],
+      "role": "secondary_comparative"
+    },
+    {
+      "source_id": "us-ofac",
+      "name": "U.S. Treasury Office of Foreign Assets Control",
+      "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions",
+      "categories": [
+        "sanctions",
+        "legal chronology",
+        "designations"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Iran sanctions program pages and official releases",
+      "api_availability": "Sanctions List Service available; program HTML read verified, machine feed not run",
+      "authentication": "Public program page",
+      "historical_coverage": "Dated program records and recent actions",
+      "update_frequency": "Event-driven",
+      "units": "Legal names, aliases, dates and authorities",
+      "reliability_considerations": "Primary US authority. Scope and effective date require legal review.",
+      "known_restrictions": "Vendor and jurisdiction restrictions require separate analysis",
+      "license_and_usage": "Public official statements, third-party rights still possible; cite exact action",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "ofac",
+      "probe_http": "200",
+      "references": [
+        "https://ofac.treasury.gov/sanctions-list-service",
+        "https://ofac.treasury.gov/recent-actions/20261104"
+      ]
+    },
+    {
+      "source_id": "us-eia",
+      "name": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/international/analysis/country/IRN",
+      "categories": [
+        "oil",
+        "gas",
+        "energy",
+        "country analysis"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Country landing page and Open Data catalog",
+      "api_availability": "API v2 documented, no keyed API call",
+      "authentication": "Website public, API key needed",
+      "historical_coverage": "Indicator-dependent",
+      "update_frequency": "Reports with revisions and regular series cadence by metric",
+      "units": "barrels/day, bbl, Btu, various by series",
+      "reliability_considerations": "Public government statistics with modeled estimates and exceptions",
+      "known_restrictions": "Check source coverage and API rate before collecting",
+      "license_and_usage": "Check site and series attribution, third-party rights and API terms",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "eia",
+      "probe_http": "200",
+      "references": [
+        "https://www.eia.gov/opendata/"
+      ]
+    },
+    {
+      "source_id": "opec-asb",
+      "name": "OPEC Annual Statistical Bulletin",
+      "url": "https://publications.opec.org/asb",
+      "categories": [
+        "oil",
+        "gas",
+        "production",
+        "reserves",
+        "trade"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Publisher HTML reports and publication downloads",
+      "api_availability": "No supported programmatic endpoint verified",
+      "authentication": "Public publication page",
+      "historical_coverage": "Editions by year; series coverage by table",
+      "update_frequency": "Annual",
+      "units": "By table, commonly thousand bbl/day and reserve units",
+      "reliability_considerations": "Member reporting and methodologies differ across series",
+      "known_restrictions": "PDF and historical numeric extraction untested",
+      "license_and_usage": "Use citations, review OPEC publication terms before redistribution",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "opec",
+      "probe_http": "200",
+      "references": []
+    },
+    {
+      "source_id": "irna",
+      "name": "IRNA",
+      "url": "https://www.irna.ir/",
+      "categories": [
+        "government announcements",
+        "politics",
+        "economy",
+        "news"
+      ],
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "access_method": "Public HTML news and official quotations",
+      "api_availability": "No API or RSS integration validated",
+      "authentication": "None for tested landing page",
+      "historical_coverage": "Archives; depth unverified",
+      "update_frequency": "Event-driven",
+      "units": "Text and attributed units",
+      "reliability_considerations": "State news agency. Seek independent sources for material claims and preserve edit dates.",
+      "known_restrictions": "Terms, automation limits and archives unverified",
+      "license_and_usage": "Cite publisher and link; do not archive full articles publicly",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "irna",
+      "probe_http": "200",
+      "references": []
+    },
+    {
+      "source_id": "academic-sid",
+      "name": "Scientific Information Database",
+      "url": "https://www.sid.ir/",
+      "categories": [
+        "academic papers",
+        "Iranian economics"
+      ],
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "access_method": "Landing page and bibliographic discovery",
+      "api_availability": "No API verified",
+      "authentication": "Public page, per-paper access can vary",
+      "historical_coverage": "Journal dependent; unverified",
+      "update_frequency": "By journal and index update",
+      "units": "DOI, bibliographic metadata and study-specific units",
+      "reliability_considerations": "Grade peer review, design, data access and publication version",
+      "known_restrictions": "HTTP 200 by runtime but web rendering was minimal; actual catalogue search untested",
+      "license_and_usage": "Article terms vary; metadata links only until checked",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "sid",
+      "probe_http": "200",
+      "references": []
+    },
+    {
+      "source_id": "crossref-works",
+      "name": "Crossref Works metadata",
+      "url": "https://api.crossref.org/works?query=Iran%20economy&rows=1",
+      "categories": [
+        "academic research",
+        "DOI",
+        "metadata"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Public query API",
+      "api_availability": "HTTP JSON smoke test only",
+      "authentication": "No key for public works approach",
+      "historical_coverage": "Deposited items, dates vary",
+      "update_frequency": "Continuous deposits and edits",
+      "units": "DOI, author, publisher, publication dates",
+      "reliability_considerations": "Bibliographic evidence only, not proof of research validity",
+      "known_restrictions": "Use compliant rate and polite pool guidance; abstracts can carry publisher rights",
+      "license_and_usage": "Review metadata portion and abstract terms before export",
+      "verification_status": "ENDPOINT_HTTP_VERIFIED",
+      "probe_id": "crossref",
+      "probe_http": "200",
+      "references": [
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+      ]
+    },
+    {
+      "source_id": "nobitex-announcements",
+      "name": "Nobitex public announcements",
+      "url": "https://t.me/s/NobitexMarket",
+      "categories": [
+        "market status",
+        "Tether suspension"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public Telegram preview and publisher post URL",
+      "api_availability": "Telegram API has account/membership scope; no history integration",
+      "authentication": "Preview retrieved through indexed research surface; direct runtime received HTTP 403",
+      "historical_coverage": "Available public posts, edits may remove facts",
+      "update_frequency": "Event-driven",
+      "units": "Text and timestamp",
+      "reliability_considerations": "First-party notice for venue scope and claimed motivation",
+      "known_restrictions": "No routine scraping, preservation rules and platform access unknown",
+      "license_and_usage": "Citations and summaries, no bulk reproduction",
+      "verification_status": "WEB_PREVIEW_ONLY",
+      "probe_id": "nobitex-channel",
+      "probe_http": "403",
+      "references": [
+        "https://t.me/nobitexmarket/3545",
+        "https://core.telegram.org/bots/api"
+      ]
+    },
+    {
+      "source_id": "wallex-announcements",
+      "name": "Wallex public announcements",
+      "url": "https://t.me/wallexchange/4964",
+      "categories": [
+        "market status",
+        "Tether suspension"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public Telegram preview of venue notice",
+      "api_availability": "No history integration",
+      "authentication": "Direct runtime HTTP 403",
+      "historical_coverage": "Available public posts, not a full archive",
+      "update_frequency": "Event-driven",
+      "units": "Text and timestamp",
+      "reliability_considerations": "Venue primary notice, no assurance platform status remains current",
+      "known_restrictions": "Use venue-controlled identifiers and verify editorial time",
+      "license_and_usage": "Citations and summaries, no bulk reproduction",
+      "verification_status": "WEB_PREVIEW_ONLY",
+      "probe_id": "wallex-channel",
+      "probe_http": "403",
+      "references": [
+        "https://t.me/s/wallexchange/4964"
+      ]
+    },
+    {
+      "source_id": "tabdeal-announcements",
+      "name": "Tabdeal public announcements",
+      "url": "https://t.me/s/tabdealplatform?before=10338",
+      "categories": [
+        "market status",
+        "Tether suspension"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public Telegram preview, dated historic window",
+      "api_availability": "No history integration",
+      "authentication": "Direct runtime HTTP 403",
+      "historical_coverage": "Available publisher archive",
+      "update_frequency": "Event-driven",
+      "units": "Text and timestamp",
+      "reliability_considerations": "Venue-specified planned window, actual opening untested",
+      "known_restrictions": "Do not infer programmatic accessibility from indexed results",
+      "license_and_usage": "Citations and summaries, no bulk reproduction",
+      "verification_status": "WEB_PREVIEW_ONLY",
+      "probe_id": "tabdeal-channel",
+      "probe_http": "403",
+      "references": []
+    },
+    {
+      "source_id": "central-bank-uae",
+      "name": "Central Bank of the United Arab Emirates",
+      "url": "https://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrencyDate?dateTime=2026-11-27",
+      "categories": [
+        "exchange rates",
+        "AED reference"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Dated official exchange rate VAT table",
+      "api_availability": "HTML returned on date route. No programmatic integration.",
+      "authentication": "None for tested page",
+      "historical_coverage": "Dated series; earliest date unverified",
+      "update_frequency": "Dated reference, check publication calendar",
+      "units": "AED per foreign currency",
+      "reliability_considerations": "Official VAT reference, not a Tether or Iranian AED execution quote",
+      "known_restrictions": "Vendor time and reference type must be aligned with market leg",
+      "license_and_usage": "Single attributed fact documented, bulk reuse unverified",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "cbuae",
+      "probe_http": "200",
+      "references": []
+    },
+    {
+      "source_id": "coinbase-usdt-usd",
+      "name": "Coinbase Exchange USDT/USD ticker",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/ticker",
+      "categories": [
+        "crypto",
+        "USDT USD",
+        "reference"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Public ticker HTTPS JSON",
+      "api_availability": "Live 200 JSON includes trade time, bid, ask, price and volume",
+      "authentication": "No key on tested public endpoint",
+      "historical_coverage": "Ticker only; history and rate limits not tested",
+      "update_frequency": "Latest trade snapshot plus best bid/ask",
+      "units": "USD per USDT, trade size in base",
+      "reliability_considerations": "Trade time can differ from collection timestamp or quote sides; one venue only",
+      "known_restrictions": "Check venue terms, redistribution, region and access eligibility",
+      "license_and_usage": "Internal shape test only, no quote redistribution",
+      "verification_status": "PAYLOAD_SMOKE_VERIFIED",
+      "probe_id": "coinbase",
+      "probe_http": "200",
+      "references": [
+        "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker"
+      ]
+    },
+    {
+      "source_id": "lbma-gold",
+      "name": "LBMA / ICE Benchmark Administration Gold Price",
+      "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+      "categories": [
+        "gold",
+        "USD",
+        "valuation diagnostic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "access_method": "Official FAQ and licensed market data distribution",
+      "api_availability": "No free programmatic integration demonstrated",
+      "authentication": "Website FAQ public; historical tables require portal entitlement and appropriate licence",
+      "historical_coverage": "Licensed historical tables",
+      "update_frequency": "Twice on eligible London auction days, delayed public availability",
+      "units": "USD per troy ounce",
+      "reliability_considerations": "London benchmark, not Iranian cash gold or jewelry quote",
+      "known_restrictions": "Check license for valuation uses, pricing, history and distribution",
+      "license_and_usage": "Do not ingest or redistribute without verified terms; cite methodology",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "probe_id": "lbma",
+      "probe_http": "200",
+      "references": []
+    },
+    {
+      "source_id": "mehr-sci-cpi",
+      "name": "Mehr News Agency quoting SCI",
+      "categories": [
+        "CPI",
+        "inflation"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Parse fixed publisher-article layout on explicit opt-in",
+      "api_availability": "Official article, six facts parsed",
+      "authentication": "None",
+      "historical_coverage": "Mehr 1405 live verification",
+      "update_frequency": "Event-driven",
+      "units": "CPI index and percent",
+      "reliability_considerations": "Iranian secondary publisher. Shares SCI upstream. Original base/clock unknown.",
+      "known_restrictions": "No bulk mirroring. Publication only supplements original SCI source.",
+      "license_and_usage": "Numeric facts and date cited. Article copyright retained.",
+      "verification_status": "LIVE_REPUBLICATION_VERIFIED",
+      "references": [
+        "https://www.mehrnews.com/x3dstm"
+      ],
+      "role": "domestic_republication",
+      "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+      "probe_id": "initial-mehr",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "nerkhara",
+      "name": "NerkhAra",
+      "categories": [
+        "FX",
+        "gold",
+        "coins"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public documented latest endpoint",
+      "api_availability": "11 latest endpoints verified",
+      "authentication": "None",
+      "historical_coverage": "History advertised, latest only currently",
+      "update_frequency": "Vendor builds around 10-minute intervals",
+      "units": "IRT per exchange or physical unit",
+      "reliability_considerations": "Indicative market estimate. Some FX uses derived references. No execution evidence.",
+      "known_restrictions": "Upstream terms must be confirmed for broader applications and input dependency must be surfaced.",
+      "license_and_usage": "Provider terms permit use with attribution, link and publisher time. Underlying rights pending.",
+      "verification_status": "LIVE_INDICATIVE_INTEGRATION_VERIFIED",
+      "references": [
+        "https://nerkhara.com/en/api/",
+        "https://nerkhara.com/en/methodology/"
+      ],
+      "role": "domestic_indicative_estimate",
+      "url": "https://nerkhara.com/api/v1/latest/usd.json",
+      "probe_id": "nerkhara-usd",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "tabdeal",
+      "name": "Tabdeal public spot feeds",
+      "categories": [
+        "crypto",
+        "USDT"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Documented public GET trade and depth",
+      "api_availability": "Live parsed official public routes",
+      "authentication": "None",
+      "historical_coverage": "Recent trades only",
+      "update_frequency": "Near market time",
+      "units": "TOMAN per USDT",
+      "reliability_considerations": "Book time unknown. Positive-volume dated executions distinguish activity from a cached display.",
+      "known_restrictions": "Terms/redistribution review for production. No account or execution permission.",
+      "license_and_usage": "Public API route documented, redistribution rights unconfirmed.",
+      "verification_status": "LIVE_INTEGRATION_VERIFIED",
+      "references": [
+        "https://docs.tabdeal.org/",
+        "https://api1.tabdeal.org/r/api/v1/depth?symbol=USDTIRT"
+      ],
+      "role": "domestic_direct_market",
+      "url": "https://api1.tabdeal.org/r/api/v1/trades?symbol=USDTIRT",
+      "probe_id": "tabdeal-official",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "bitpin",
+      "name": "Bitpin public site data",
+      "categories": [
+        "crypto",
+        "USDT"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public frontend JSON",
+      "api_availability": "Matched trades and book response probes only",
+      "authentication": "None in probe",
+      "historical_coverage": "Unverified",
+      "update_frequency": "Per feed",
+      "units": "USDT and IRT shown by market. Normalized production denomination pending.",
+      "reliability_considerations": "A transport probe shows that the response was accessible. No operational parser under review.",
+      "known_restrictions": "Supported docs and terms on exact routed feeds and provider eligibility pending.",
+      "license_and_usage": "No reuse permission confirmed.",
+      "verification_status": "PAYLOAD_SMOKE_VERIFIED",
+      "references": [
+        "https://api.bitpin.ir/api/v1/mth/orderbook/USDT_IRT/",
+        "https://ofac.treasury.gov/recent-actions/20260602"
+      ],
+      "role": "domestic_market_candidate",
+      "url": "https://api.bitpin.ir/api/v1/mth/matches/USDT_IRT/",
+      "probe_id": "bitpin-trades",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "iran-mercantile-exchange",
+      "name": "Iran Mercantile Exchange",
+      "categories": [
+        "gold certificates",
+        "exchange data"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Publisher portal or candidate official endpoint",
+      "api_availability": "No allowed live data parsed",
+      "authentication": "Unverified",
+      "historical_coverage": "Unverified",
+      "update_frequency": "Per publisher instrument",
+      "units": "Verify lot, unit, settlement and regime",
+      "reliability_considerations": "Official exchange or administered measure only",
+      "known_restrictions": "Runtime did not get usable publisher data",
+      "license_and_usage": "Terms unknown",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "references": [],
+      "role": "domestic_primary_candidate",
+      "url": "https://dataapi.ime.co.ir/api/CDC/CDCContracts",
+      "probe_id": "ime-contracts",
+      "probe_http": "503"
+    },
+    {
+      "source_id": "iran-exchange-center",
+      "name": "Iran Exchange Center",
+      "categories": [
+        "currency",
+        "negotiated rates",
+        "gold"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Publisher portal or candidate official endpoint",
+      "api_availability": "No allowed live data parsed",
+      "authentication": "Unverified",
+      "historical_coverage": "Unverified",
+      "update_frequency": "Per publisher instrument",
+      "units": "Verify lot, unit, settlement and regime",
+      "reliability_considerations": "Official exchange or administered measure only",
+      "known_restrictions": "Runtime did not get usable publisher data",
+      "license_and_usage": "Terms unknown",
+      "verification_status": "BLOCKED_FROM_RUNTIME",
+      "references": [],
+      "role": "domestic_primary_candidate",
+      "url": "https://www.ice.ir/",
+      "probe_id": "ice-iran",
+      "probe_http": "403"
+    },
+    {
+      "source_id": "torob",
+      "name": "Torob",
+      "categories": [
+        "consumer listings"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public landing page only",
+      "api_availability": "No permitted feed verified",
+      "authentication": "Public webpage probe",
+      "historical_coverage": "Catalog history unverified",
+      "update_frequency": "Publisher-specific",
+      "units": "Requires native denomination, price per package/variant",
+      "reliability_considerations": "Listed or advertised amounts only. Shipment, query selection, quality and availability matter.",
+      "known_restrictions": "Collection terms and privacy controls pending.",
+      "license_and_usage": "No redistribution right verified.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "references": [],
+      "role": "consumer_basket_candidate",
+      "url": "https://torob.com/",
+      "probe_id": "torob-public",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "digikala",
+      "name": "Digikala",
+      "categories": [
+        "consumer listings"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public landing page only",
+      "api_availability": "No permitted feed verified",
+      "authentication": "Public webpage probe",
+      "historical_coverage": "Catalog history unverified",
+      "update_frequency": "Publisher-specific",
+      "units": "Requires native denomination, price per package/variant",
+      "reliability_considerations": "Listed or advertised amounts only. Shipment, query selection, quality and availability matter.",
+      "known_restrictions": "Collection terms and privacy controls pending.",
+      "license_and_usage": "No redistribution right verified.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "references": [],
+      "role": "consumer_basket_candidate",
+      "url": "https://www.digikala.com/",
+      "probe_id": "digikala-public",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "divar",
+      "name": "Divar",
+      "categories": [
+        "consumer listings"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public landing page only",
+      "api_availability": "No permitted feed verified",
+      "authentication": "Public webpage probe",
+      "historical_coverage": "Catalog history unverified",
+      "update_frequency": "Publisher-specific",
+      "units": "Requires native denomination, price per package/variant",
+      "reliability_considerations": "Listed or advertised amounts only. Shipment, query selection, quality and availability matter.",
+      "known_restrictions": "Collection terms and privacy controls pending.",
+      "license_and_usage": "No redistribution right verified.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "references": [],
+      "role": "consumer_basket_candidate",
+      "url": "https://divar.ir/",
+      "probe_id": "divar-public",
+      "probe_http": "200"
+    },
+    {
+      "source_id": "bama",
+      "name": "Bama",
+      "categories": [
+        "consumer listings"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "access_method": "Public landing page only",
+      "api_availability": "No permitted feed verified",
+      "authentication": "Public webpage probe",
+      "historical_coverage": "Catalog history unverified",
+      "update_frequency": "Publisher-specific",
+      "units": "Requires native denomination, price per package/variant",
+      "reliability_considerations": "Listed or advertised amounts only. Shipment, query selection, quality and availability matter.",
+      "known_restrictions": "Collection terms and privacy controls pending.",
+      "license_and_usage": "No redistribution right verified.",
+      "verification_status": "PUBLIC_PAGE_VERIFIED",
+      "references": [],
+      "role": "consumer_basket_candidate",
+      "url": "https://bama.ir/",
+      "probe_id": "bama-public",
+      "probe_http": "200"
+    }
+  ],
+  "phase01_notes": "D-019: domestic originals preferred. WDI/IMF comparative. See source roles, evidence and actual acquisition mode.",
+  "phase02_history": {
+    "last_capture_date": "2026-11-29",
+    "evidence": "evidence/phase02/history_live.json",
+    "retained_series_families": [
+      "NerkhAra",
+      "Wallex",
+      "EIA Europe Brent via FRED",
+      "World Bank Pink Sheet"
+    ],
+    "domestic_inflation": "Direct SCI 503. Mehr remains a separate verified republication."
+  }
+}

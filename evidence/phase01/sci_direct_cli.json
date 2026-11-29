@@ -1,0 +1,13 @@
+{
+  "source": "statistical-center-iran",
+  "checked_at": "2026-11-29T09:44:52.387311+00:00",
+  "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+  "scope": "Authorized public direct HTTPS route only. Manifest has placeholders for provenance until real review. No alternate source is attempted.",
+  "exit_code": 2,
+  "output": {
+    "status": "failed",
+    "category": "retrieval_error",
+    "message": "HTTP 503; attempts exhausted"
+  },
+  "db_created": false
+}

@@ -1,0 +1,51 @@
+requirement_id,owner_decision,requirement,target,milestone,owner,verification,status
+R-001,D-001,Autonomous economic intelligence platform,"Demonstrate an unattended, bounded research-to-publication run",Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-002,D-002,Zero mandatory subscription and API costs,Verify billed spend stays zero on measured workload,Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-003,D-003,Laptop used only as an optional computing resource,Disable laptop compute during deployed acceptance,Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-004,D-004,GitHub-first development,"Audit public code, issues and reviewed changes in one GitHub repo",Production,Project owner / Engineering,T-CHANGE,CONFIRMED
+R-005,D-005,Full operational independence from the laptop,"Complete laptop-off deployment, backup and recovery drills",Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-006,D-006,Comprehensive Iranian economics,Cover the domain inventory and support cross-domain evidence,Production,Project owner / Engineering,T-DATA,CONFIRMED
+R-007,D-007,Autonomous scientific research and learning,Run unattended hypothesis cycles with durable negative evidence,Production,Project owner / Engineering,T-SCI,CONFIRMED
+R-008,D-008,Autonomous internet intelligence and OSINT,Ingest approved public sources with attribution and permissions,Production,Project owner / Engineering,T-DATA,CONFIRMED
+R-009,D-009,Adaptive evidence-based decision engine,Record dated evidence and policy/model change effects,Production,Project owner / Engineering,T-ADVICE,CONFIRMED
+R-010,D-010,Unified economic intelligence web platform,Verify one responsive application with approved Persian/English areas,Production,Project owner / Engineering,T-UI,CONFIRMED
+R-011,D-011,Autonomous software improvement with owner approval,Demonstrate proposed PR and protected deployment,Production,Project owner / Engineering,T-CHANGE,CONFIRMED
+R-012,D-012,One public repository and minimum external dependencies,"Public visibility superseded by D-023; topology and dependency goals retained",Production,Project owner / Engineering,T-CHANGE,SUPERSEDED
+R-013,D-013,Intelligent management of free computational resources,"Measure workload budgets, hard stop on exhaustion and degraded output",Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-014,D-014,Open-source product with private owner capabilities,Verify open-source license and private authorization boundaries,Production,Project owner / Engineering,T-PRIVATE,CONFIRMED
+R-015,D-015,"Production-grade, evidence-based final acceptance",Owner signs measured acceptance evidence and release criteria,Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-016,D-016,Authorized project account provisioning,"Audit ownership, provider eligibility and zero-cost plan",Production,Project owner / Engineering,T-OPS,CONFIRMED
+R-017,D-017,Full engineering authority within owner requirements,Review changes against approved constraints and release authority,Production,Project owner / Engineering,T-CHANGE,CONFIRMED
+R-018,D-018,Official product identity: iran'eka'i,"Exact display name, slug and tagline at named entry points",Phase 0,Project owner / Engineering,T-ID,CONFIRMED
+R-019,,Public baseline and source registry,"Track scope, rights, access and evidence separately",Phase 0,Engineering,T-DATA,CONFIRMED
+R-020,,Market observation semantics,"All required identity, units, venue, time, state, freshness and verification fields",Phase 0,Engineering,T-SCHEMA,CONFIRMED
+R-021,,Forecast integrity and reconciliation,"Keep cutoff, vintages, horizons, versions, uncertainty, revisions, failures and outcomes",Phase 0 contracts; production enforcement,Engineering,T-SCHEMA / T-SCI,CONFIRMED
+R-022,,Minimal deterministic economic math,"Rial, cross-rate, return, inflation, risk, data time and error metrics",Phase 0,Engineering,T-UTIL,CONFIRMED
+R-023,,USDT indicative valuation,"Reject unusable quotes, keep provenance and report non-executable indicative bands",Phase 0,Engineering,T-USDT,CONFIRMED
+R-024,,Public vertical data path,"Live WDI or evidenced blocker, retry and persisted evidence",Phase 0,Engineering,T-PIPE / T-LIVE,CONFIRMED
+R-025,,No financial transaction execution,"Audit source, future permissions and advice outputs for absence of trading routes",All phases,Engineering,T-ADVICE,CONFIRMED
+R-026,,Untrusted input and least privilege,Test blocked URL/redirect and prevent arbitrary tool actions from source text,Phase 0 collector; future agents,Engineering,T-PIPE / T-PRIVATE,CONFIRMED
+R-027,,Handover and verification artifact,Deliver one clean ZIP with reusable project and actual evidence,Phase 0,Engineering,T-PACK,CONFIRMED
+R-028,,Private and bilingual unified UI,"Assistant, markets, intelligence, research, forecast lab, timeline, knowledge, portfolio, alerts, forecast performance, system monitor, owner admin",Production desktop/mobile and RTL,Engineering,T-UI / T-PRIVATE,CONFIRMED
+R-029,,Proposed pilot SLO,"At least 29 of 30 daily successes over 30 days, zero billed spend",Pilot,Engineering,T-OPS,PROPOSED
+R-030,,Geography eligibility and private inference,Provider approval plus target-region and private-path smoke tests,Pilot,Engineering,T-OPS / T-PRIVATE,OPEN
+R-031,,Annual data availability rule,Annual period lag is coarse and is never a release date,Phase 0 WDI,Engineering,T-PIPE,ASSUMPTION
+R-032,,Scientific candidate promotion,"Rolling-origin comparisons, locked holdout, uncertainty calibration, provenance and all scores",Production,Engineering,T-SCI,CONFIRMED
+R-033,,Owner deployment approval,Dry-run automatic proposal and verify no unauthorized merge or deploy,Production,Engineering,T-CHANGE,CONFIRMED
+R-034,,Source and provider restrictions,"Verify terms, region and source permissions and halt at quotas",All phases,Engineering,T-DATA / T-OPS,CONFIRMED
+R-035,D-019,Iranian domestic economic data must primarily originate from Iranian sources.,Policy rejects foreign substitution and prioritizes direct domestic primary sources,Phase 0.1 and production,Project owner / Engineering,T-IRAN-POLICY,CONFIRMED
+R-036,,"Domestic CPI preserves fiscal period, release metadata and base series",Verify SCI manifest binding and clearly labeled Iranian republication,Phase 0.1,Engineering,T-IRAN-CPI,CONFIRMED
+R-037,,"Domestic market quotes preserve venue, regime, native denomination and temporal evidence","Verify normalized series, direct trade or estimate classification and applicable stale states",Phase 0.1,Engineering,T-IRAN-MARKET,CONFIRMED
+R-038,,Persian economic normalization and Solar Hijri processing,"Verify digit, calendar, Tehran timezone and precise numeric regression cases",Phase 0.1,Engineering,T-IRAN-CALENDAR,CONFIRMED
+R-039,,Historical Iranian and external source ingestion,"Report verified coverage, native unit and source permission",Phase 0.2,Engineering,T-HISTORY,CONFIRMED
+R-040,,Temporal and auditable economic memory,Versions are reconstructable at explicit cutoffs,Phase 0.2,Engineering,T-MEMORY,CONFIRMED
+R-041,,Dated economic event database,"Separate announcement, planned, actual and contradictory evidence",Phase 0.2,Engineering,T-EVENTS,CONFIRMED
+R-042,,Quantitative baselines and associations,"Measure aligned sample, uncertainty and limitations",Phase 0.2,Engineering,T-ANALYSIS,CONFIRMED
+R-043,,Incremental quota-aware scheduling,Recover from retrieval errors with persistent cursors and leases,Phase 0.2,Engineering,T-SCHED,CONFIRMED
+R-044,,Original and comparative CPI remain separated,Verify CPI import metadata and report original-source access limitation,Phase 0.2,Engineering,T-CPI-BRIDGE,CONFIRMED
+R-045,D-020,Authorized project-scoped Windows and browser operations.,Confirm execution surface and record project operations,Delivery,Engineering,T-ENV,CONFIRMED
+R-046,D-021,Authorized dedicated project account provisioning with unique credentials.,Use authorized sign-in and isolate credential storage,Production,Project owner / Engineering,T-OPS / T-PRIVATE,CONFIRMED
+R-047,D-022,Authorized Windscribe connection diagnostics within provider rules.,Log routing observation and restore any changed state,Production,Project owner / Engineering,T-ENV,CONFIRMED
+R-048,D-023,Keep the GitHub repository and deployment private for now.,Verify repository PRIVATE and no unauthenticated hosted dashboard,Delivery,Project owner / Engineering,T-VISIBILITY,CONFIRMED
+R-049,,Minimum seven-day production observation,Record runtime origin checks cost and failures independently of the laptop,Production,Engineering,T-OBSERVE,CONFIRMED
+R-050,,Operating procedures and recovery controls,Restore a validated backup with provenance and record the result,Production,Engineering,T-RESTORE,CONFIRMED

@@ -1,0 +1,32 @@
+[
+  {
+    "host": "amar.org.ir",
+    "checked_at": "2026-11-29T10:52:59.828230+00:00",
+    "dns_addresses": 1,
+    "tls": "SSLEOFError"
+  },
+  {
+    "host": "api.worldbank.org",
+    "checked_at": "2026-11-29T10:52:59.829230+00:00",
+    "dns_addresses": 2,
+    "tls": "TLSv1.3"
+  },
+  {
+    "host": "nerkhara.com",
+    "checked_at": "2026-11-29T10:52:59.829230+00:00",
+    "dns_addresses": 2,
+    "tls": "TLSv1.3"
+  },
+  {
+    "host": "api.wallex.ir",
+    "checked_at": "2026-11-29T10:52:59.830234+00:00",
+    "dns_addresses": 1,
+    "tls": "TLSv1.3"
+  },
+  {
+    "host": "api.crossref.org",
+    "checked_at": "2026-11-29T10:52:59.830993+00:00",
+    "dns_addresses": 4,
+    "tls": "TLSv1.3"
+  }
+]

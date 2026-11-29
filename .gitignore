@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+*.sqlite*
+.env
+!.env.example
+.wrangler/
+/deploy/worker-dry-run/
+*.log
+*.zip
+*.gguf
+*.local.md

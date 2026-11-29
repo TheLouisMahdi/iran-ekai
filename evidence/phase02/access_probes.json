@@ -1,0 +1,137 @@
+{
+  "usd": {
+    "url": "https://nerkhara.com/api/v1/history/usd.json",
+    "checked_at": "2026-11-29T09:53:14.024031+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 87906,
+    "sha256": "79c7b8f435a498e931036167f081e7258bc8336a0ba60bf8dbabfc25272fe57b",
+    "error": ""
+  },
+  "aed": {
+    "url": "https://nerkhara.com/api/v1/history/aed.json",
+    "checked_at": "2026-11-29T09:53:13.940849+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 3027,
+    "sha256": "cfd66351091fc50c00704027ee5a3a8bbb45af8265db6f74e1f54b4e720c5c79",
+    "error": ""
+  },
+  "gold-18k": {
+    "url": "https://nerkhara.com/api/v1/history/gold-18k.json",
+    "checked_at": "2026-11-29T09:53:14.018578+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 92703,
+    "sha256": "e72cf31e9e63c53fa4c8ca0c7f25273b594d5f47afbb30b1f8332b435cc017d0",
+    "error": ""
+  },
+  "coin-emami": {
+    "url": "https://nerkhara.com/api/v1/history/coin-emami.json",
+    "checked_at": "2026-11-29T09:53:14.014943+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 96224,
+    "sha256": "5b467546e9c89cfad631a16b15a654c4b81077d8715a3ddf7e06bd3f278bff5b",
+    "error": ""
+  },
+  "usdt": {
+    "url": "https://nerkhara.com/api/v1/history/usdt.json",
+    "checked_at": "2026-11-29T09:53:14.003012+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 83477,
+    "sha256": "fa6b756ac6fccab0ec8c2ed0b790f663e83baa3461af64eb36fa476dc6e85d3d",
+    "error": ""
+  },
+  "brent-spot": {
+    "url": "https://nerkhara.com/api/v1/history/brent-spot.json",
+    "checked_at": "2026-11-29T09:53:14.018537+00:00",
+    "response": "200\tapplication/json; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 54590,
+    "sha256": "ede1f0c039f354fdf1e1e6c460421e582a3dacef7a755ea45e15ffd4edec4df6",
+    "error": ""
+  },
+  "nobitex-candles": {
+    "url": "https://apiv2.nobitex.ir/market/udf/history?symbol=USDTIRT&resolution=D&from=1795305600&to=1795824000",
+    "checked_at": "2026-11-29T09:53:16.930830+00:00",
+    "response": "403\ttext/html",
+    "exit_code": 0,
+    "bytes": 10876,
+    "sha256": "06776a35c98bb1d479259fda2c9f4a8fd1fc7e5ad1b416898ca5b6181c607de2",
+    "error": ""
+  },
+  "wallex-candles": {
+    "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1795305600&to=1795824000",
+    "checked_at": "2026-11-29T09:53:17.425960+00:00",
+    "response": "200\tapplication/json",
+    "exit_code": 0,
+    "bytes": 505,
+    "sha256": "88b78dc2216eee7056aabb3479c83c39f9a69ed3e95990dea43551f78ed0d86a",
+    "error": ""
+  },
+  "tabdeal-candles": {
+    "url": "https://api1.tabdeal.org/r/api/v1/klines?symbol=USDTIRT&interval=1d&startTime=1795305600000&endTime=1795824000000&limit=8",
+    "checked_at": "2026-11-29T09:53:17.191550+00:00",
+    "response": "404\ttext/html; charset=utf-8",
+    "exit_code": 0,
+    "bytes": 179,
+    "sha256": "5547992afdadb59737c5c0feb1a35dff294cd27145bf290c031737ecf8a2577d",
+    "error": ""
+  },
+  "brent-eia": {
+    "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
+    "checked_at": "2026-11-29T09:53:17.766548+00:00",
+    "response": "200\tapplication/vnd.ms-excel",
+    "exit_code": 0,
+    "bytes": 453632,
+    "sha256": "82ef9d6f48fbcce031f168a61c235e9b6cf5ce57c07a8f7bd201a30d7d85c0fb",
+    "error": ""
+  },
+  "brent-fred": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+    "checked_at": "2026-11-29T09:53:18.612972+00:00",
+    "response": "200\tapplication/csv",
+    "exit_code": 0,
+    "bytes": 170618,
+    "sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf",
+    "error": ""
+  },
+  "worldbank-pink": {
+    "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
+    "checked_at": "2026-11-29T09:53:16.823289+00:00",
+    "response": "200\tapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "exit_code": 0,
+    "bytes": 765246,
+    "sha256": "bd89b83eeceadaecb803018c104f76b316d2df3fae28ef7afde48021100c7e11",
+    "error": ""
+  },
+  "sci-file": {
+    "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "checked_at": "2026-11-29T09:53:20.760871+00:00",
+    "response": "503\ttext/plain",
+    "exit_code": 0,
+    "bytes": 98,
+    "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+    "error": ""
+  },
+  "sci-release": {
+    "url": "https://amar.org.ir/statistical-information/statid/58298",
+    "checked_at": "2026-11-29T09:53:20.753747+00:00",
+    "response": "503\ttext/plain",
+    "exit_code": 0,
+    "bytes": 98,
+    "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+    "error": ""
+  },
+  "sci-national": {
+    "url": "https://amar.org.ir/statistical-information/statid/28579",
+    "checked_at": "2026-11-29T09:53:20.753337+00:00",
+    "response": "503\ttext/plain",
+    "exit_code": 0,
+    "bytes": 98,
+    "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+    "error": ""
+  }
+}

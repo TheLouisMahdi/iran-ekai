@@ -1,0 +1,15 @@
+{
+  "format": "pdf",
+  "official_url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+  "file_sha256": "REPLACE_WITH_REVIEWED_OFFICIAL_FILE_SHA256",
+  "base_year_jalali": null,
+  "methodology_id": "sci_cpi_example",
+  "methodology": "Replace with the documented publisher methodology and scope",
+  "publication_date_persian": "REPLACE_WITH_ORIGINAL_SOLAR_HIJRI_DATE",
+  "publication_timestamp": null,
+  "source_evidence": "Original catalog URL or authorized copy provenance, reviewer and locator",
+  "data_rights": "Replace with the applicable and reviewed usage rights",
+  "rows": [
+    {"period": "1405-07", "metric": "index", "group": "all_items", "region": "IRN", "page": 1, "label": "REPLACE_WITH_EXACT_PDF_ROW_LABEL", "column": 1}
+  ]
+}

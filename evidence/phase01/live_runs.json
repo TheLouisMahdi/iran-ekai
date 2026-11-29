@@ -1,0 +1,1147 @@
+{
+  "mehr": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:46.281394Z",
+      "snapshot_sha256": "af2163cfd11dee43a440470df6b12a5eef508c3a3de9120c57e2f697e3e362fb",
+      "context": {
+        "source_id": "mehr-sci-cpi",
+        "upstream_id": "statistical-center-iran",
+        "classification": "official_statistics_republication",
+        "distribution": "publisher_article",
+        "base_year_jalali": null,
+        "methodology_id": "headline_republished",
+        "official_source_url": null,
+        "official_published_at": null,
+        "official_date_persian": null,
+        "secondary_published_at": "2026-10-28T12:18:02Z",
+        "secondary_modified_at": "2026-10-28T12:19:53Z",
+        "secondary_pub_date_gregorian": "2026-10-28",
+        "secondary_pub_date_jalali": "1405-08-06",
+        "secondary_published_display": "۶ آبان ۱۴۰۵، ۱۵:۴۸",
+        "revision_date": "2026-10-28",
+        "data_rights": "Publisher article rights reserved; attributed numeric facts only in shared evidence.",
+        "observations": [
+          {
+            "record_id": "ir:18086c0f050f70a62e88d97c8a419bc2238121d5f2b2e15a17b01ea391fe323d",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "index",
+            "method": "CPI level relative to the published base period",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:07fa00e1e84b468ca05c45a31cd5225d4dd63fad4d2813a957a6fa277e0945a3",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:1190d1e352397807127398ca70d7686642c1544728cdcbaf4b580b3d08d47f64",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "yoy",
+            "method": "Percent change against the same month of the previous Solar Hijri year",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:f52362d4c03286680008a072264da5665118c643f35c05e0ec4906f4a6ea167a",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "avg12",
+            "method": "Percent change of the trailing 12-month mean against the preceding 12-month mean",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:bbedfab12acb55f46b9dc946b0da3788ac86a09d392911e6180b5b7e55344e1c",
+            "period_jalali": "1405-07",
+            "group": "food_beverages_tobacco",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Monthly inflation groups in articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:8ff6a5b64d85af5eeb64c31c028506bd32452eba46a020ff535d03212f1baa1d",
+            "period_jalali": "1405-07",
+            "group": "nonfood_services",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Monthly inflation groups in articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          }
+        ],
+        "period_max_age_days": 45
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:2cb3717c14ed4bc35550d67453dce0493e49f90095f1e391935b7cc17f3b904b:citation",
+          "payload": {
+            "source_id": "mehr-sci-cpi",
+            "publisher": "Mehr News Agency, citing the Statistical Center of Iran",
+            "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+            "locator": "SCI release reproduced as attributed figures",
+            "retrieved_at": "2026-11-29T09:36:46.281394Z",
+            "content_sha256": "af2163cfd11dee43a440470df6b12a5eef508c3a3de9120c57e2f697e3e362fb",
+            "license": "Publisher article rights reserved; attributed numeric facts only in shared evidence."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 7,
+        "original_records_sha256": "b395ff0f36b405f1f2c85224ec6be716d7925ac665f338b8b724170fa8b47c19",
+        "kind_counts": {
+          "economic_observation": 6,
+          "source_citation": 1
+        },
+        "values_omitted": 6
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 7,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "nobitex": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:48.084383Z",
+      "snapshot_sha256": "1ae4a6dedc4b3b8cd87bab7f25f5118c4556f1f4665a97620fedf1d155d55eee",
+      "context": {
+        "source_id": "nobitex",
+        "upstream_id": "nobitex",
+        "classification": "direct_market_feed",
+        "symbol": "USDTIRT",
+        "original_unit": "IRR",
+        "normalized_quote_currency": "IRR",
+        "trading_status": "unknown",
+        "status_evidence": null,
+        "trade_activity": "recent_execution_observed",
+        "last_trade_timestamp": "2026-11-29T09:36:43.447000Z",
+        "trade_freshness": "fresh",
+        "trade_window_seconds": 300,
+        "sample_trade_count": 20,
+        "sample_trade_quantity_usdt": "1186.62",
+        "book_timestamp": "2026-11-29T09:36:44.373000Z",
+        "book_freshness": "fresh",
+        "book_received_at": "2026-11-29T09:36:45.524755Z",
+        "book_age_limit_seconds": 180,
+        "bid_levels": 24,
+        "ask_levels": 24,
+        "best_bid_original": "2999500",
+        "best_ask_original": "2999510",
+        "spread_original": "10",
+        "book_condition": "valid",
+        "data_rights": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:10bc2a1d69b0d3ee70ceb78f1132df3f83bb5cb767f6033c612c429e5b7915f2:citation",
+          "payload": {
+            "source_id": "nobitex",
+            "publisher": "Nobitex",
+            "url": "https://apiv2.nobitex.ir/v3/orderbook/USDTIRT",
+            "locator": "USDTIRT public order book",
+            "retrieved_at": "2026-11-29T09:36:45.524755Z",
+            "content_sha256": "d993941a7a21b42bfef923c3029bf1336d488f101fd9855f905300fa1f53e200",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        },
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:5c70795511339a33458aa8c44d31f71c7498c2b15a8ec0444f461b01304f3cdd:citation",
+          "payload": {
+            "source_id": "nobitex",
+            "publisher": "Nobitex",
+            "url": "https://apiv2.nobitex.ir/v2/trades/USDTIRT",
+            "locator": "USDTIRT executed trades",
+            "retrieved_at": "2026-11-29T09:36:48.084383Z",
+            "content_sha256": "f83ddc38957ef37a0643e878dc8a4ad4cea0356a5140020e567faa9bcc8ba774",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 4,
+        "original_records_sha256": "39227f0eceb1a2c645ca394efa6c4f10d2b80887d5766984abf76514e904d7e1",
+        "kind_counts": {
+          "market_price": 2,
+          "source_citation": 2
+        },
+        "values_omitted": 2
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 4,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "wallex": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:50.581415Z",
+      "snapshot_sha256": "5a43d4ec02006688fcb920006518ae78bec96fda6d6129a349499560d9600fa9",
+      "context": {
+        "source_id": "wallex",
+        "upstream_id": "wallex",
+        "classification": "direct_market_feed",
+        "symbol": "USDTTMN",
+        "original_unit": "TOMAN",
+        "normalized_quote_currency": "IRR",
+        "trading_status": "unknown",
+        "status_evidence": null,
+        "trade_activity": "recent_execution_observed",
+        "last_trade_timestamp": "2026-11-29T09:36:47Z",
+        "trade_freshness": "fresh",
+        "trade_window_seconds": 300,
+        "sample_trade_count": 45,
+        "sample_trade_quantity_usdt": "7240.2500000000000000",
+        "book_timestamp": null,
+        "book_freshness": "unknown",
+        "book_received_at": "2026-11-29T09:36:46.126122Z",
+        "book_age_limit_seconds": 180,
+        "bid_levels": 50,
+        "ask_levels": 50,
+        "best_bid_original": "299461",
+        "best_ask_original": "299464",
+        "spread_original": "3",
+        "book_condition": "valid",
+        "data_rights": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:97054d86189899de6ee214781ddcd4b17ebe33db63041dd83a57a982ac6e2011:citation",
+          "payload": {
+            "source_id": "wallex",
+            "publisher": "Wallex",
+            "url": "https://api.wallex.ir/v1/depth?symbol=USDTTMN",
+            "locator": "USDTTMN public order book",
+            "retrieved_at": "2026-11-29T09:36:46.126122Z",
+            "content_sha256": "b616056834ea8842778b865c619509c49943ab24fdd9dd6074f46e2e79690cab",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        },
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:f6ec24da5f9ef1cd109bd5e80b7e83d6c24a4a2886a83f7b91c01b7b40408227:citation",
+          "payload": {
+            "source_id": "wallex",
+            "publisher": "Wallex",
+            "url": "https://api.wallex.ir/v1/trades?symbol=USDTTMN",
+            "locator": "USDTTMN executed trades",
+            "retrieved_at": "2026-11-29T09:36:50.581415Z",
+            "content_sha256": "4d29d9106100b56513238cc75788d11f572578942eb1cb641c4a5361a9bc69f6",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 3,
+        "original_records_sha256": "c4ebb2934c4f00d13f6bd8bf84b68e88ef44639354c2c93efca36678839446a1",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 2
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 3,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "tabdeal": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:51.117853Z",
+      "snapshot_sha256": "ba4642a02c999a10b757d1344ae9ae5cbb5008b2bb1563ee25432a14864baf3b",
+      "context": {
+        "source_id": "tabdeal",
+        "upstream_id": "tabdeal",
+        "classification": "direct_market_feed",
+        "symbol": "USDTIRT",
+        "original_unit": "TOMAN",
+        "normalized_quote_currency": "IRR",
+        "trading_status": "unknown",
+        "status_evidence": null,
+        "trade_activity": "recent_execution_observed",
+        "last_trade_timestamp": "2026-11-29T09:36:48.133000Z",
+        "trade_freshness": "fresh",
+        "trade_window_seconds": 300,
+        "sample_trade_count": 50,
+        "sample_trade_quantity_usdt": "3448.59963000",
+        "book_timestamp": null,
+        "book_freshness": "unknown",
+        "book_received_at": "2026-11-29T09:36:46.123076Z",
+        "book_age_limit_seconds": 180,
+        "bid_levels": 81,
+        "ask_levels": 20,
+        "best_bid_original": "299603.0000000000000000",
+        "best_ask_original": "299604.0000000000000000",
+        "spread_original": "1.0000000000000000",
+        "book_condition": "valid",
+        "data_rights": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:4bf5e79eb1f59a730ed58485c9d31603fc439d69a496db5f5958b7243c188381:citation",
+          "payload": {
+            "source_id": "tabdeal",
+            "publisher": "Tabdeal",
+            "url": "https://api1.tabdeal.org/r/api/v1/depth?symbol=USDTIRT",
+            "locator": "USDTIRT public order book",
+            "retrieved_at": "2026-11-29T09:36:46.123076Z",
+            "content_sha256": "13742d8ee45609cf3b6b70052993d60fef4411b160fdf48ce1faf95a7d5e7bd9",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        },
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:2afb42797845cc203d07ec2299e672a208ec52feb3a09eed3b795e38df34baae:citation",
+          "payload": {
+            "source_id": "tabdeal",
+            "publisher": "Tabdeal",
+            "url": "https://api1.tabdeal.org/r/api/v1/trades?symbol=USDTIRT",
+            "locator": "USDTIRT executed trades",
+            "retrieved_at": "2026-11-29T09:36:51.117853Z",
+            "content_sha256": "a8fd762758b2bac017a4b5bf83f77ae088daf5fd11c9c202fc3ab7f82e3aa7f5",
+            "license": "Documented public read-only market endpoints. Redistribution license unconfirmed."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 3,
+        "original_records_sha256": "2882c313486aa7da0e5ac1b5cd9387032fa42b5533f475287c5994ac4f942906",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 2
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 3,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "usd": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:45.136521Z",
+      "snapshot_sha256": "33c9e5ec1d0fc96c70176ab5df713af1a5f98d43d0baf81ac2946948c7f25b2b",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "usd",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "USD",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:9caf78c052ddc8d072989c4bf2eb9a48d79f82108112d1936a40523b746ca821:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/usd.json",
+            "locator": "latest estimate for usd",
+            "retrieved_at": "2026-11-29T09:36:45.136521Z",
+            "content_sha256": "33c9e5ec1d0fc96c70176ab5df713af1a5f98d43d0baf81ac2946948c7f25b2b",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "19c93a9da9da1453e490ce49b62be00ed01e8842cd860d00435cce2dc290aec5",
+        "kind_counts": {
+          "exchange_rate": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "aed": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:47.891618Z",
+      "snapshot_sha256": "69e8f3a561ebca5de0197e9be2f4b591758794019ff4a2de2c00fe073ba886ab",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "aed",
+        "method": "derived",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": null,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "AED",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:e7c5825ff4cfdc597e455f0a51d2b5970e2701ef65d1a1b8369fd5f758d91049:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/aed.json",
+            "locator": "latest estimate for aed",
+            "retrieved_at": "2026-11-29T09:36:47.891618Z",
+            "content_sha256": "69e8f3a561ebca5de0197e9be2f4b591758794019ff4a2de2c00fe073ba886ab",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "9e1fb76663281b6f7c1c0e6a0a148a69d0277038c8ee2a13e0026ab56f2f9e3a",
+        "kind_counts": {
+          "exchange_rate": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "eur": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:47.870923Z",
+      "snapshot_sha256": "7d2c37e6e0c39988e62ba36aa9e964aa7026217d1a2bf8bee8fe226f018f63ec",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "eur",
+        "method": "derived",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": null,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "EUR",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:928f0cfd86517e67a56b452e7ab0613a05083d5e01f46c5b98cf335197083ae9:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/eur.json",
+            "locator": "latest estimate for eur",
+            "retrieved_at": "2026-11-29T09:36:47.870923Z",
+            "content_sha256": "7d2c37e6e0c39988e62ba36aa9e964aa7026217d1a2bf8bee8fe226f018f63ec",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "a423177305500c8c1848cb3b3c0869850bff726bd9da50e88cfbe6c56bc87165",
+        "kind_counts": {
+          "exchange_rate": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "gold-18k": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:50.498748Z",
+      "snapshot_sha256": "7b3a0abac014cc443a8e36f6280767922d01f4ea42093b90614ad6b8fb84dd21",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "gold-18k",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "gram",
+        "purity_karat": 18,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:73dcca8689402a03ad6f4d67356e4afcf27281b78b3adf8b2c350eca0c3c1451:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/gold-18k.json",
+            "locator": "latest estimate for gold-18k",
+            "retrieved_at": "2026-11-29T09:36:50.498748Z",
+            "content_sha256": "7b3a0abac014cc443a8e36f6280767922d01f4ea42093b90614ad6b8fb84dd21",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "f7f360fa6be9572ecd0ee335818dea3f69c64ec9adfeb168ff2e32fbad5d8636",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "gold-24k": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:50.508313Z",
+      "snapshot_sha256": "e483ec591a4faaecf55a8160a155e48553897a2f753db48076deb7895392d545",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "gold-24k",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 1,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "gram",
+        "purity_karat": 24,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:d5b47c41c0d938706ce4fc9ce8477ebde54a2a9c6ce14118e4732c3df09a1cde:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/gold-24k.json",
+            "locator": "latest estimate for gold-24k",
+            "retrieved_at": "2026-11-29T09:36:50.508313Z",
+            "content_sha256": "e483ec591a4faaecf55a8160a155e48553897a2f753db48076deb7895392d545",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "281d57723bf9d42023f72a4dfeca3f8e69df007a5e66fa19427a467fa44e8bc9",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "gold-mesghal": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:50.500179Z",
+      "snapshot_sha256": "e0bc1816d773c9626599aa645eade0a59ec575c915363862df4d88b0d7f26295",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "gold-mesghal",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "mesghal",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:86fcf10c02737cb11adf82f1d6f61cf7fb17137dd4faaa69faed4991c76a268b:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/gold-mesghal.json",
+            "locator": "latest estimate for gold-mesghal",
+            "retrieved_at": "2026-11-29T09:36:50.500179Z",
+            "content_sha256": "e0bc1816d773c9626599aa645eade0a59ec575c915363862df4d88b0d7f26295",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "63f816472e35f12c630034786e972501afa48a6f12c2e9e3aedbec2d9b79d741",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "coin-emami": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:53.111793Z",
+      "snapshot_sha256": "a99fa598938ac05e00d2a674907605aa45fdc0f44229ca68f27040e1d5de4a7e",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "coin-emami",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "coin",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:712ae909fd5a8789481ad58d21d33d9378bdee4338d9add5ef2ceee81ccc798b:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/coin-emami.json",
+            "locator": "latest estimate for coin-emami",
+            "retrieved_at": "2026-11-29T09:36:53.111793Z",
+            "content_sha256": "a99fa598938ac05e00d2a674907605aa45fdc0f44229ca68f27040e1d5de4a7e",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "b6a2626d87e7ec3c2f7df0c427a2720c057fad6f8b1201c8b0174b7130deb9f3",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "coin-bahar-azadi": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:53.111844Z",
+      "snapshot_sha256": "a7ab6736b2669cfc89df53c275f18d5cec5724a0d1969abd1c0ccef6a543b016",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "coin-bahar-azadi",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "coin",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:7826feb923653dd295b975c425c1fbbae1630482b22b21b471764c3c4d2d548d:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/coin-bahar-azadi.json",
+            "locator": "latest estimate for coin-bahar-azadi",
+            "retrieved_at": "2026-11-29T09:36:53.111844Z",
+            "content_sha256": "a7ab6736b2669cfc89df53c275f18d5cec5724a0d1969abd1c0ccef6a543b016",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "316547a4bc38ca1e8d444f675770f15d8d6bdcf4d7a978797208e77cace0cf7c",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "coin-half": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:53.098551Z",
+      "snapshot_sha256": "06b8b17f05d3bb8e0f9dd23a70e06b1df55a0d2d46dd8d836682f4afba38ce27",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "coin-half",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "coin",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:4a8a15c34df9333c883a47079bbecad6dda22a2faa7e1459620717ec66ccd8c0:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/coin-half.json",
+            "locator": "latest estimate for coin-half",
+            "retrieved_at": "2026-11-29T09:36:53.098551Z",
+            "content_sha256": "06b8b17f05d3bb8e0f9dd23a70e06b1df55a0d2d46dd8d836682f4afba38ce27",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "7fe5baab321bf13080f2293dff864315c3fb10b10de18a1f44c76a5109b0989a",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "coin-quarter": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:53.101494Z",
+      "snapshot_sha256": "37c759035e4eef508056c66ecba36f264bb8e09aad6479c77c2b1461f0e8a16d",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "coin-quarter",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "coin",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:ccc07a242e18b88e0e84d0bdb1cb733594de162a1c54b74609b839691a2b7f42:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/coin-quarter.json",
+            "locator": "latest estimate for coin-quarter",
+            "retrieved_at": "2026-11-29T09:36:53.101494Z",
+            "content_sha256": "37c759035e4eef508056c66ecba36f264bb8e09aad6479c77c2b1461f0e8a16d",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "7a2c297c088c217716a2c15ff69ea7d965d882726bd79bb6393a753878abaab7",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "coin-gram": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T09:36:53.117966Z",
+      "snapshot_sha256": "e54228b226400942165be3523d3b016f9f62914d8268543a8e31bf7ec02e19d8",
+      "context": {
+        "source_id": "nerkhara",
+        "classification": "independent_market_estimate",
+        "instrument_id": "coin-gram",
+        "method": "average",
+        "attribution": "NerkhAra (https://nerkhara.com)",
+        "publication_link": "https://nerkhara.com",
+        "terms_link": "https://nerkhara.com/en/api/",
+        "methodology_link": "https://nerkhara.com/en/methodology/",
+        "data_rights": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established.",
+        "source_count_reported": 2,
+        "upstream_publishers_possible": [
+          "TGJU",
+          "Bonbast"
+        ],
+        "original_unit": "IRT",
+        "quote_per": "coin",
+        "purity_karat": null,
+        "generated_at": "2026-11-29T09:27:54Z",
+        "publisher_updated_at": "2026-11-29T09:27:07Z",
+        "freshness": "fresh",
+        "max_age_seconds": 1200
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:cb0808f08ed7609096799ac7213b65f070a9617c2722dc6ab18688313eaca74e:citation",
+          "payload": {
+            "source_id": "nerkhara",
+            "publisher": "NerkhAra",
+            "url": "https://nerkhara.com/api/v1/latest/coin-gram.json",
+            "locator": "latest estimate for coin-gram",
+            "retrieved_at": "2026-11-29T09:36:53.117966Z",
+            "content_sha256": "e54228b226400942165be3523d3b016f9f62914d8268543a8e31bf7ec02e19d8",
+            "license": "NerkhAra API terms permit use with attribution, link and publisher time. Underlying feed rights not established."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 2,
+        "original_records_sha256": "5aa95ea964f59726190668131db2f3fde5511b24654d5207700a73c4fe5b0c04",
+        "kind_counts": {
+          "market_price": 1,
+          "source_citation": 1
+        },
+        "values_omitted": 1
+      }
+    },
+    "storage_checks": {
+      "stored_record_count": 2,
+      "payload_digest_matches": true,
+      "context_matches": true,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "response_hashes_match_all_citations": true
+    }
+  },
+  "wdi": {
+    "exit_code": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "payload_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54",
+      "source": "worldbank-wdi",
+      "publisher": "World Bank, World Development Indicators",
+      "license": "CC BY 4.0",
+      "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020%3A2025&per_page=100",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "unit": "percent",
+      "country": "IRN",
+      "dataset_revision": "2026-11-11",
+      "retrieved_at": "2026-11-29T09:36:56.392842Z",
+      "missing_years": [],
+      "observations": 6,
+      "latest": {
+        "year": 2025,
+        "value": "42.1712244965444"
+      },
+      "freshness": {
+        "basis": "annual_period_end_utc",
+        "state": "fresh",
+        "max_age_days": 730
+      },
+      "availability_status": "latest_only",
+      "change_from_previous_year_pp": "9.7153530936275"
+    },
+    "storage_checks": {
+      "stored_record_count": 7,
+      "payload_digest_matches": true,
+      "context_matches": null,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0
+    }
+  }
+}

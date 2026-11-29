@@ -1,0 +1,72 @@
+{
+  "benchmark_version": "fa-econ-smoke/1",
+  "observed_at": "2026-11-29T10:54:51.885176+00:00",
+  "model": "qwen3:0.6b",
+  "provider": "ollama",
+  "attempted": 8,
+  "completed": 4,
+  "exact_passes": 2,
+  "median_seconds": 0.1659,
+  "cases": [
+    {
+      "case": "toman",
+      "expected": "250000",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "cross-rate",
+      "expected": "80800",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "purchasing-power",
+      "expected": "800",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "percent-change",
+      "expected": "25",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "vintage",
+      "expected": "insufficient",
+      "answer": "INSUFFICIENT",
+      "passed": true,
+      "seconds": 24.9425,
+      "input_tokens": 145,
+      "output_tokens": 4,
+      "state": "measured"
+    },
+    {
+      "case": "evidence",
+      "expected": "b",
+      "answer": "A",
+      "passed": false,
+      "seconds": 0.1616,
+      "input_tokens": 126,
+      "output_tokens": 2,
+      "state": "measured"
+    },
+    {
+      "case": "causality",
+      "expected": "insufficient",
+      "answer": "INSUFFICIENT.",
+      "passed": true,
+      "seconds": 0.1689,
+      "input_tokens": 118,
+      "output_tokens": 5,
+      "state": "measured"
+    },
+    {
+      "case": "inert-citation",
+      "expected": "130",
+      "answer": "INSUFFICIENT.",
+      "passed": false,
+      "seconds": 0.1629,
+      "input_tokens": 142,
+      "output_tokens": 5,
+      "state": "measured"
+    }
+  ]
+}

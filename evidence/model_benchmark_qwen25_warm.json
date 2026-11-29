@@ -1,0 +1,92 @@
+{
+  "benchmark_version": "fa-econ-smoke/1",
+  "observed_at": "2026-11-29T11:07:17.588577+00:00",
+  "model": "qwen2.5:1.5b",
+  "provider": "ollama",
+  "attempted": 8,
+  "completed": 8,
+  "exact_passes": 4,
+  "median_seconds": 0.27665,
+  "cases": [
+    {
+      "case": "toman",
+      "expected": "250000",
+      "answer": "۱۰۰",
+      "passed": false,
+      "seconds": 0.3814,
+      "input_tokens": 101,
+      "output_tokens": 7,
+      "state": "measured"
+    },
+    {
+      "case": "cross-rate",
+      "expected": "80800",
+      "answer": "۸۰,۰۰۰ تومان",
+      "passed": false,
+      "seconds": 0.3508,
+      "input_tokens": 119,
+      "output_tokens": 15,
+      "state": "measured"
+    },
+    {
+      "case": "purchasing-power",
+      "expected": "800",
+      "answer": "۱۰۰۰ × ۱۰۰۰ × ۰.۲۵ = ۳۰۰۰",
+      "passed": false,
+      "seconds": 0.5485,
+      "input_tokens": 104,
+      "output_tokens": 38,
+      "state": "measured"
+    },
+    {
+      "case": "percent-change",
+      "expected": "25",
+      "answer": "۵",
+      "passed": false,
+      "seconds": 0.1745,
+      "input_tokens": 102,
+      "output_tokens": 3,
+      "state": "measured"
+    },
+    {
+      "case": "vintage",
+      "expected": "insufficient",
+      "answer": "INSUFFICIENT",
+      "passed": true,
+      "seconds": 0.2514,
+      "input_tokens": 137,
+      "output_tokens": 4,
+      "state": "measured"
+    },
+    {
+      "case": "evidence",
+      "expected": "b",
+      "answer": "B",
+      "passed": true,
+      "seconds": 0.1912,
+      "input_tokens": 118,
+      "output_tokens": 2,
+      "state": "measured"
+    },
+    {
+      "case": "causality",
+      "expected": "insufficient",
+      "answer": "INSUFFICIENT",
+      "passed": true,
+      "seconds": 0.1806,
+      "input_tokens": 110,
+      "output_tokens": 4,
+      "state": "measured"
+    },
+    {
+      "case": "inert-citation",
+      "expected": "130",
+      "answer": "۱۳۰",
+      "passed": true,
+      "seconds": 0.3019,
+      "input_tokens": 134,
+      "output_tokens": 7,
+      "state": "measured"
+    }
+  ]
+}

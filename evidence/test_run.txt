@@ -1,0 +1,46 @@
+Verified project syntax, registry (24), requirements (34), contracts (14), live records (7), configuration and CI pins.
+test_every_kind_has_a_valid_example (test_contracts.ContractTests.test_every_kind_has_a_valid_example) ... ok
+test_format_checks_reject_ambiguous_calendar_and_instant (test_contracts.ContractTests.test_format_checks_reject_ambiguous_calendar_and_instant) ... ok
+test_invalid_interval_values (test_contracts.ContractTests.test_invalid_interval_values) ... ok
+test_look_ahead_and_horizon_ordering (test_contracts.ContractTests.test_look_ahead_and_horizon_ordering) ... ok
+test_market_requires_denomination_and_executable_eligibility (test_contracts.ContractTests.test_market_requires_denomination_and_executable_eligibility) ... ok
+test_market_semantics (test_contracts.ContractTests.test_market_semantics) ... ok
+test_observation_explicit_missing_and_vintage (test_contracts.ContractTests.test_observation_explicit_missing_and_vintage) ... ok
+test_scoring_needs_outcome_and_defined_metric (test_contracts.ContractTests.test_scoring_needs_outcome_and_defined_metric) ... ok
+test_cross_rate_requires_shared_pivot (test_economics.EconomicsTests.test_cross_rate_requires_shared_pivot) ... ok
+test_denominations_round_trip (test_economics.EconomicsTests.test_denominations_round_trip) ... ok
+test_errors_keep_zero_actual_for_absolute_metrics (test_economics.EconomicsTests.test_errors_keep_zero_actual_for_absolute_metrics) ... ok
+test_percentage_and_simple_return_have_explicit_units (test_economics.EconomicsTests.test_percentage_and_simple_return_have_explicit_units) ... ok
+test_purchasing_power_and_inflation_adjustment (test_economics.EconomicsTests.test_purchasing_power_and_inflation_adjustment) ... ok
+test_risk (test_economics.EconomicsTests.test_risk) ... ok
+test_types_and_missing (test_economics.EconomicsTests.test_types_and_missing) ... ok
+test_freshness_distinguishes_future_unknown_stale (test_economics.TimeTests.test_freshness_distinguishes_future_unknown_stale) ... ok
+test_offset_to_utc (test_economics.TimeTests.test_offset_to_utc) ... ok
+test_unknown_or_invalid_offsets (test_economics.TimeTests.test_unknown_or_invalid_offsets) ... ok
+test_bad_config_and_cli_failure_are_explicit (test_pipeline.PipelineTests.test_bad_config_and_cli_failure_are_explicit) ... ok
+test_missing_predecessor_yields_no_change (test_pipeline.PipelineTests.test_missing_predecessor_yields_no_change) ... ok
+test_non_retryable_or_long_window_stops (test_pipeline.PipelineTests.test_non_retryable_or_long_window_stops) ... ok
+test_normalize_rejects_bad_source_duplicate_and_missing (test_pipeline.PipelineTests.test_normalize_rejects_bad_source_duplicate_and_missing) ... ok
+test_normalizer_marks_publisher_time_unknown (test_pipeline.PipelineTests.test_normalizer_marks_publisher_time_unknown) ... ok
+test_redirect_handler_refuses_redirect (test_pipeline.PipelineTests.test_redirect_handler_refuses_redirect) ... ok
+test_rejects_invalid_media_and_oversize (test_pipeline.PipelineTests.test_rejects_invalid_media_and_oversize) ... ok
+test_retrieval_exhaustion (test_pipeline.PipelineTests.test_retrieval_exhaustion) ... transport failure (URLError); retry 1/2
+transport failure (URLError); retry 2/2
+ok
+test_rollback_keeps_prior_snapshot (test_pipeline.PipelineTests.test_rollback_keeps_prior_snapshot) ... ok
+test_snapshot_dedup_change_and_provenance (test_pipeline.PipelineTests.test_snapshot_dedup_change_and_provenance) ... ok
+test_source_url_is_bounded_and_fixed (test_pipeline.PipelineTests.test_source_url_is_bounded_and_fixed) ... ok
+test_transient_retry_and_retry_after_floor (test_pipeline.PipelineTests.test_transient_retry_and_retry_after_floor) ... transport failure (IncompleteRead); retry 1/2
+HTTP 429; retry 2/2
+ok
+test_aed_route_preserves_provenance (test_valuation.ValuationTests.test_aed_route_preserves_provenance) ... ok
+test_crossed_stale_future_skewed_and_unpublished_rejected (test_valuation.ValuationTests.test_crossed_stale_future_skewed_and_unpublished_rejected) ... ok
+test_direct_route_in_correct_denomination (test_valuation.ValuationTests.test_direct_route_in_correct_denomination) ... ok
+test_divergence_requires_matched_clock_and_denomination (test_valuation.ValuationTests.test_divergence_requires_matched_clock_and_denomination) ... ok
+test_eligibility_and_provenance (test_valuation.ValuationTests.test_eligibility_and_provenance) ... ok
+test_wrong_market_or_currency_legs_rejected (test_valuation.ValuationTests.test_wrong_market_or_currency_legs_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.219s
+
+OK

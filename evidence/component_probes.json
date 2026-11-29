@@ -1,0 +1,262 @@
+{
+  "ggml-org/llama.cpp": {
+    "api": "https://api.github.com/repos/ggml-org/llama.cpp",
+    "upstream": "https://github.com/ggml-org/llama.cpp",
+    "pushed_at": "2026-11-29T00:27:00Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "v1.1.0"
+  },
+  "mlc-ai/web-llm": {
+    "api": "https://api.github.com/repos/mlc-ai/web-llm",
+    "upstream": "https://github.com/mlc-ai/web-llm",
+    "pushed_at": "2026-11-20T14:21:53Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v0.2.89"
+  },
+  "searxng/searxng": {
+    "api": "https://api.github.com/repos/searxng/searxng",
+    "upstream": "https://github.com/searxng/searxng",
+    "pushed_at": "2026-11-29T07:48:28Z",
+    "archived": false,
+    "spdx": "AGPL-3.0",
+    "latest_release_tag": null
+  },
+  "scrapy/scrapy": {
+    "api": "https://api.github.com/repos/scrapy/scrapy",
+    "upstream": "https://github.com/scrapy/scrapy",
+    "pushed_at": "2026-11-27T13:44:47Z",
+    "archived": false,
+    "spdx": "BSD-3-Clause",
+    "latest_release_tag": "2.20.0"
+  },
+  "microsoft/playwright": {
+    "api": "https://api.github.com/repos/microsoft/playwright",
+    "upstream": "https://github.com/microsoft/playwright",
+    "pushed_at": "2026-11-27T09:20:10Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v1.65.1"
+  },
+  "adbar/trafilatura": {
+    "api": "https://api.github.com/repos/adbar/trafilatura",
+    "upstream": "https://github.com/adbar/trafilatura",
+    "pushed_at": "2026-11-27T14:46:44Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v2.4.0"
+  },
+  "jsvine/pdfplumber": {
+    "api": "https://api.github.com/repos/jsvine/pdfplumber",
+    "upstream": "https://github.com/jsvine/pdfplumber",
+    "pushed_at": "2026-11-21T02:32:23Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "v0.11.11"
+  },
+  "tesseract-ocr/tesseract": {
+    "api": "https://api.github.com/repos/tesseract-ocr/tesseract",
+    "upstream": "https://github.com/tesseract-ocr/tesseract",
+    "pushed_at": "2026-11-26T17:22:14Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "5.5.5"
+  },
+  "dbnomics/dbnomics-python": {
+    "api": "https://api.github.com/repos/dbnomics/dbnomics-python",
+    "error": "Command '['curl', '--silent', '--show-error', '--fail', '--location', '--max-time', '9', 'https://api.github.com/repos/dbnomics/dbnomics-python']' returned non-zero exit status 22."
+  },
+  "nobitex/docs-api": {
+    "api": "https://api.github.com/repos/nobitex/docs-api",
+    "upstream": "https://github.com/nobitex/docs-api",
+    "pushed_at": "2026-05-04T10:47:04Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": null
+  },
+  "LonamiWebs/Telethon": {
+    "api": "https://api.github.com/repos/LonamiWebs/Telethon",
+    "upstream": "https://github.com/LonamiWebs/Telethon",
+    "pushed_at": "2026-02-21T21:11:58Z",
+    "archived": true,
+    "spdx": "MIT",
+    "latest_release_tag": null
+  },
+  "tdlib/td": {
+    "api": "https://api.github.com/repos/tdlib/td",
+    "upstream": "https://github.com/tdlib/td",
+    "pushed_at": "2026-11-28T15:56:16Z",
+    "archived": false,
+    "spdx": "BSL-1.0",
+    "latest_release_tag": null
+  },
+  "deepset-ai/haystack": {
+    "api": "https://api.github.com/repos/deepset-ai/haystack",
+    "upstream": "https://github.com/deepset-ai/haystack",
+    "pushed_at": "2026-11-27T16:04:18Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v3.5.0"
+  },
+  "qdrant/qdrant": {
+    "api": "https://api.github.com/repos/qdrant/qdrant",
+    "upstream": "https://github.com/qdrant/qdrant",
+    "pushed_at": "2026-11-28T15:48:45Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v1.20.2"
+  },
+  "duckdb/duckdb": {
+    "api": "https://api.github.com/repos/duckdb/duckdb",
+    "upstream": "https://github.com/duckdb/duckdb",
+    "pushed_at": "2026-11-29T01:02:52Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "v2.0.1"
+  },
+  "sqlite/sqlite": {
+    "api": "https://api.github.com/repos/sqlite/sqlite",
+    "upstream": "https://github.com/sqlite/sqlite",
+    "pushed_at": "2026-11-29T00:42:17Z",
+    "archived": false,
+    "spdx": "NOASSERTION",
+    "latest_release_tag": null
+  },
+  "timescale/timescaledb": {
+    "api": "https://api.github.com/repos/timescale/timescaledb",
+    "upstream": "https://github.com/timescale/timescaledb",
+    "pushed_at": "2026-11-28T17:15:40Z",
+    "archived": false,
+    "spdx": "NOASSERTION",
+    "latest_release_tag": "2.32.1"
+  },
+  "neo4j/neo4j": {
+    "api": "https://api.github.com/repos/neo4j/neo4j",
+    "upstream": "https://github.com/neo4j/neo4j",
+    "pushed_at": "2026-11-23T18:10:12Z",
+    "archived": false,
+    "spdx": "GPL-3.0",
+    "latest_release_tag": "3.2.0-alpha08"
+  },
+  "statsmodels/statsmodels": {
+    "api": "https://api.github.com/repos/statsmodels/statsmodels",
+    "upstream": "https://github.com/statsmodels/statsmodels",
+    "pushed_at": "2026-11-29T07:51:23Z",
+    "archived": false,
+    "spdx": "BSD-3-Clause",
+    "latest_release_tag": "v0.15.0"
+  },
+  "Nixtla/statsforecast": {
+    "api": "https://api.github.com/repos/Nixtla/statsforecast",
+    "upstream": "https://github.com/Nixtla/statsforecast",
+    "pushed_at": "2026-11-23T21:14:45Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": "v2.1.1"
+  },
+  "sktime/sktime": {
+    "api": "https://api.github.com/repos/sktime/sktime",
+    "upstream": "https://github.com/sktime/sktime",
+    "pushed_at": "2026-11-28T03:21:01Z",
+    "archived": false,
+    "spdx": "BSD-3-Clause",
+    "latest_release_tag": "v1.3.0"
+  },
+  "polakowo/vectorbt": {
+    "api": "https://api.github.com/repos/polakowo/vectorbt",
+    "upstream": "https://github.com/polakowo/vectorbt",
+    "pushed_at": "2026-11-28T12:57:51Z",
+    "archived": false,
+    "spdx": "NOASSERTION",
+    "latest_release_tag": "v1.2.2"
+  },
+  "langchain-ai/langgraph": {
+    "api": "https://api.github.com/repos/langchain-ai/langgraph",
+    "upstream": "https://github.com/langchain-ai/langgraph",
+    "pushed_at": "2026-11-29T00:33:12Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "cli==0.4.44"
+  },
+  "agronholm/apscheduler": {
+    "api": "https://api.github.com/repos/agronholm/apscheduler",
+    "upstream": "https://github.com/agronholm/apscheduler",
+    "pushed_at": "2026-11-21T16:12:44Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "3.11.3"
+  },
+  "authlib/authlib": {
+    "api": "https://api.github.com/repos/authlib/authlib",
+    "upstream": "https://github.com/authlib/authlib",
+    "pushed_at": "2026-11-20T09:55:09Z",
+    "archived": false,
+    "spdx": "BSD-3-Clause",
+    "latest_release_tag": "v1.9.10"
+  },
+  "fastapi/fastapi": {
+    "api": "https://api.github.com/repos/fastapi/fastapi",
+    "upstream": "https://github.com/fastapi/fastapi",
+    "pushed_at": "2026-11-24T11:14:37Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "0.165.0"
+  },
+  "apache/echarts": {
+    "api": "https://api.github.com/repos/apache/echarts",
+    "upstream": "https://github.com/apache/echarts",
+    "pushed_at": "2026-11-25T18:39:25Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": null
+  },
+  "tradingview/lightweight-charts": {
+    "api": "https://api.github.com/repos/tradingview/lightweight-charts",
+    "upstream": "https://github.com/tradingview/lightweight-charts",
+    "pushed_at": "2026-11-27T11:50:27Z",
+    "archived": false,
+    "spdx": "Apache-2.0",
+    "latest_release_tag": null
+  },
+  "vercel/ai": {
+    "api": "https://api.github.com/repos/vercel/ai",
+    "upstream": "https://github.com/vercel/ai",
+    "pushed_at": "2026-11-29T06:58:32Z",
+    "archived": false,
+    "spdx": "NOASSERTION",
+    "latest_release_tag": null
+  },
+  "open-webui/open-webui": {
+    "api": "https://api.github.com/repos/open-webui/open-webui",
+    "upstream": "https://github.com/open-webui/open-webui",
+    "pushed_at": "2026-11-27T16:00:01Z",
+    "archived": false,
+    "spdx": "NOASSERTION",
+    "latest_release_tag": "v0.13.5"
+  },
+  "python-jsonschema/jsonschema": {
+    "api": "https://api.github.com/repos/python-jsonschema/jsonschema",
+    "upstream": "https://github.com/python-jsonschema/jsonschema",
+    "pushed_at": "2026-11-23T18:54:22Z",
+    "archived": false,
+    "spdx": "MIT",
+    "latest_release_tag": "v4.26.0"
+  },
+  "py-pdf/pypdf": {
+    "api": "https://api.github.com/repos/py-pdf/pypdf",
+    "error": "API probe failed"
+  },
+  "actions/setup-python": {
+    "api": "https://api.github.com/repos/actions/setup-python",
+    "error": "API probe failed"
+  },
+  "encode/uvicorn": {
+    "api": "https://api.github.com/repos/encode/uvicorn",
+    "error": "API probe failed"
+  },
+  "rolandshoemaker/rfc3339-validator": {
+    "api": "https://api.github.com/repos/rolandshoemaker/rfc3339-validator",
+    "error": "API probe failed"
+  }
+}

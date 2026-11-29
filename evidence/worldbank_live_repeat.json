@@ -1,0 +1,41 @@
+{
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "snapshots": 1,
+  "collection_runs": 2,
+  "repeat_run": {
+    "status": "persisted",
+    "run_id": 2,
+    "payload_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54",
+    "source": "worldbank-wdi",
+    "publisher": "World Bank, World Development Indicators",
+    "license": "CC BY 4.0",
+    "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020%3A2025&per_page=100",
+    "indicator": "FP.CPI.TOTL.ZG",
+    "unit": "percent",
+    "country": "IRN",
+    "dataset_revision": "2026-11-11",
+    "retrieved_at": "2026-11-29T08:48:15.209834Z",
+    "missing_years": [],
+    "observations": 6,
+    "latest": {
+      "year": 2025,
+      "value": "42.1712244965444"
+    },
+    "freshness": {
+      "basis": "annual_period_end_utc",
+      "state": "fresh",
+      "max_age_days": 730
+    },
+    "availability_status": "latest_only",
+    "change_from_previous_year_pp": "9.7153530936275"
+  },
+  "first_run_stderr": [
+    "INFO collect source=worldbank-wdi indicator=FP.CPI.TOTL.ZG years=2020:2025",
+    "INFO persisted run=1 observations=6 revision=2026-11-11"
+  ],
+  "repeat_run_stderr": [
+    "INFO collect source=worldbank-wdi indicator=FP.CPI.TOTL.ZG years=2020:2025",
+    "INFO persisted run=2 observations=6 revision=2026-11-11"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_version": "fa-econ-smoke/1",
+  "observed_at": "2026-11-29T11:00:11.328907+00:00",
+  "model": "qwen2.5:1.5b",
+  "provider": "ollama",
+  "attempted": 8,
+  "completed": 0,
+  "exact_passes": 0,
+  "median_seconds": null,
+  "cases": [
+    {
+      "case": "toman",
+      "expected": "250000",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "cross-rate",
+      "expected": "80800",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "purchasing-power",
+      "expected": "800",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "percent-change",
+      "expected": "25",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "vintage",
+      "expected": "insufficient",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "evidence",
+      "expected": "b",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "causality",
+      "expected": "insufficient",
+      "state": "inference_unavailable"
+    },
+    {
+      "case": "inert-citation",
+      "expected": "130",
+      "state": "inference_unavailable"
+    }
+  ]
+}

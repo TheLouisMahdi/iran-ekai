@@ -1,0 +1,406 @@
+[
+  {
+    "id": "eu-iran-sanctions-snapback-2025-09-29",
+    "category": "sanction",
+    "title": "EU Council announced reimposed Iran restrictive measures",
+    "language": "en",
+    "time_zone": "Europe/Brussels",
+    "announced_at": null,
+    "announced_date": "2025-09-29",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "USD_IR",
+      "GOLD_IR",
+      "OIL_GLOBAL"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2025/09/29/iran-sanctions-snapback-council-reimposes-restrictive-measures/",
+        "publisher": "Council of the EU",
+        "language": "en",
+        "authority": "international_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Trade and Financial sector sections",
+        "statement": "Council published the reimposition and named banking, energy and precious-metals restrictions."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Announcement verified. Exact effective time of the individual legal instruments was not reconstructed."
+  },
+  {
+    "id": "iran-budget-1405-public-presentation",
+    "category": "budget",
+    "title": "Public presentation of Iran's 1405 budget bill was reported",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2025-12-23",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "BUDGET_IR",
+      "USD_IR",
+      "CPI_IR"
+    ],
+    "verification": "secondary_publication_verified",
+    "supporting": [
+      {
+        "url": "https://www.livedata.ir/news/n/822249.html",
+        "publisher": "LiveData Iranian news republication",
+        "language": "fa",
+        "authority": "iranian_republication",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Dey 2 public session account",
+        "statement": "Report describes the president presenting the budget bill during a public session."
+      },
+      {
+        "url": "https://vista.ir/n/snn/x6qli",
+        "publisher": "SNN via Vista",
+        "language": "fa",
+        "authority": "iranian_republication",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Ceremonial presentation and initial delivery",
+        "statement": "The report distinguishes the public ceremony from an earlier delivery date."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Secondary evidence. Public presentation, initial transmission, passage and enactment are distinct. No budget amount or effective date is adopted."
+  },
+  {
+    "id": "oman-iran-us-consultations-2026-02-06",
+    "category": "negotiation",
+    "title": "Oman reported consultations with Iranian and US delegations",
+    "language": "en",
+    "time_zone": "Asia/Muscat",
+    "announced_at": null,
+    "announced_date": "2026-02-06",
+    "effective_at": null,
+    "effective_date": "2026-02-06",
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "USD_IR",
+      "GOLD_IR",
+      "OIL_GLOBAL"
+    ],
+    "verification": "official_day_verified",
+    "supporting": [
+      {
+        "url": "https://www.fm.gov.om/en/36657/",
+        "publisher": "Oman Foreign Ministry",
+        "language": "en",
+        "authority": "international_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Minister holds consultations",
+        "statement": "The host ministry describes the consultations and the delegates' public remarks."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Meeting day confirmed by host ministry. No precise negotiation clock, deal or policy outcome inferred."
+  },
+  {
+    "id": "tabdeal-usdt-planned-halt-2026-02-28",
+    "category": "usdt_suspension",
+    "title": "Tabdeal scheduled a USDT/TOMAN suspension",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2026-02-28",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": "2026-02-28T21:00:00+03:30",
+    "scheduled_end_at": "2026-03-01T09:00:00+03:30",
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://t.me/tabdealplatform/10328",
+        "publisher": "Tabdeal",
+        "language": "fa",
+        "authority": "iranian_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Official public announcement, preview https://t.me/s/tabdealplatform?before=10338",
+        "statement": "Venue stated a temporary suspension planned from 21:00 to 09:00 Tehran time and attributed the decision to a Central Bank instruction."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "The venue announcement and planned window were observed. No independent matcher stop/resume clock, direct CBI order or causation established."
+  },
+  {
+    "id": "wallex-usdt-planned-halt-2026-02-28",
+    "category": "usdt_suspension",
+    "title": "Wallex scheduled a USDT/TOMAN suspension",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2026-02-28",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": "2026-02-28T21:00:00+03:30",
+    "scheduled_end_at": "2026-03-01T09:00:00+03:30",
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://t.me/wallexchange/4428",
+        "publisher": "Wallex",
+        "language": "fa",
+        "authority": "iranian_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Official public announcement, preview https://t.me/s/WallexChange?before=4450",
+        "statement": "Venue stated a temporary suspension planned from 21:00 to 09:00 Tehran time and attributed the decision to a Central Bank instruction."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "The venue announcement and planned window were observed. No independent matcher stop/resume clock, direct CBI order or causation established."
+  },
+  {
+    "id": "oman-statement-pars-energy-2026-03-18",
+    "category": "regional_conflict",
+    "title": "Oman issued a statement on targeting of South Pars energy facilities",
+    "language": "en",
+    "time_zone": "Asia/Muscat",
+    "announced_at": null,
+    "announced_date": "2026-03-18",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "OIL_GLOBAL",
+      "GAS_GLOBAL",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://www.fm.gov.om/en/39666/",
+        "publisher": "Oman Foreign Ministry",
+        "language": "en",
+        "authority": "international_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "South Pars statement",
+        "statement": "Oman announced its position on reported attacks on energy facilities in Iran."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "This is the official reaction date. Timing of the incident and changes in physical exports were not independently verified."
+  },
+  {
+    "id": "ofac-exchange-designations-2026-06-02",
+    "category": "sanction",
+    "title": "OFAC published June exchange designations",
+    "language": "en",
+    "time_zone": "America/New_York",
+    "announced_at": null,
+    "announced_date": "2026-06-02",
+    "effective_at": null,
+    "effective_date": "2026-06-02",
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "official_day_verified",
+    "supporting": [
+      {
+        "url": "https://ofac.treasury.gov/recent-actions/20260602",
+        "publisher": "U.S. Treasury OFAC",
+        "language": "en",
+        "authority": "international_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Iran-related Designations",
+        "statement": "List changes named Nobitex, Wallex, Bitpin and Ramzinex."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Only the official action day is retained. No transaction or market effect inferred."
+  },
+  {
+    "id": "reported-nightly-usdt-restrictions-2026-10-12",
+    "category": "exchange_restriction",
+    "title": "Iranian publication reported scheduled overnight exchange restrictions",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2026-10-12",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": "2026-10-12T21:00:00+03:30",
+    "scheduled_end_at": null,
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "secondary_publication_verified",
+    "supporting": [
+      {
+        "url": "https://www.tgju.org/news/3935256/",
+        "publisher": "TGJU news",
+        "language": "fa",
+        "authority": "iranian_republication",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Report on 20 Mehr overnight restrictions",
+        "statement": "Publisher reported that exchange notices set new overnight USDT/TOMAN limitations."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Reported window remains distinct from effective matching status. Coverage by venue and regulator source are unresolved."
+  },
+  {
+    "id": "mehr-sci-cpi-publication-2026-10-28",
+    "category": "inflation_release",
+    "title": "Mehr published CPI figures attributed to SCI for Mehr 1405",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": "2026-10-28T12:18:02Z",
+    "announced_date": "2026-10-28",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "CPI_IR",
+      "USD_IR",
+      "GOLD_IR"
+    ],
+    "verification": "secondary_publication_verified",
+    "supporting": [
+      {
+        "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+        "publisher": "Mehr News Agency",
+        "language": "fa",
+        "authority": "iranian_republication",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Article and embedded publication clock",
+        "statement": "Publisher reported headline and two group observations attributed to SCI."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Secondary release clock only. The SCI primary release time and base cannot be inferred from the article."
+  },
+  {
+    "id": "ofac-oil-shipping-alert-2026-11-04",
+    "category": "oil_export",
+    "title": "OFAC published an Iran oil-shipping advisory",
+    "language": "en",
+    "time_zone": "America/New_York",
+    "announced_at": null,
+    "announced_date": "2026-11-04",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "OIL_GLOBAL",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://ofac.treasury.gov/recent-actions/20261104",
+        "publisher": "U.S. Treasury OFAC",
+        "language": "en",
+        "authority": "international_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Iran-related Alert",
+        "statement": "Announcement links an advisory about flag use by the Iranian shadow fleet."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Advisory publication is verified. This is not measured trade volume or the effective date of new transport rules."
+  },
+  {
+    "id": "nobitex-usdt-halt-notice-2026-11-28",
+    "category": "usdt_suspension",
+    "title": "Nobitex announced a temporary pause in its tether market",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2026-11-28",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://t.me/nobitexmarket/3545",
+        "publisher": "Nobitex",
+        "language": "fa",
+        "authority": "iranian_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Official public preview of platform notice",
+        "statement": "The exchange said it had temporarily suspended tether market activity amid volatility."
+      },
+      {
+        "url": "https://cdn.iranintl.com/fa/202611280782",
+        "publisher": "Iran International",
+        "language": "fa",
+        "authority": "independent_reporting",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Dated report on the Nobitex announcement",
+        "statement": "Coverage dates the reported pause to 7 Azar and references a report of the exchange statement."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Reported date is supported at day precision. Actual stop and reopening timestamps are unknown."
+  },
+  {
+    "id": "wallex-usdt-halt-notice-2026-11-28",
+    "category": "usdt_suspension",
+    "title": "Wallex announced a temporary USDT/TOMAN restriction",
+    "language": "fa",
+    "time_zone": "Asia/Tehran",
+    "announced_at": null,
+    "announced_date": "2026-11-28",
+    "effective_at": null,
+    "effective_date": null,
+    "scheduled_effective_at": null,
+    "scheduled_end_at": null,
+    "variables": [
+      "USDT_IR",
+      "USD_IR"
+    ],
+    "verification": "primary_announcement_verified",
+    "supporting": [
+      {
+        "url": "https://t.me/wallexchange/4964",
+        "publisher": "Wallex",
+        "language": "fa",
+        "authority": "iranian_primary",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Publisher channel post 4964",
+        "statement": "Wallex said it introduced a temporary restriction and would announce reopening on its channels."
+      },
+      {
+        "url": "https://www.tgju.org/news/4012276/",
+        "publisher": "TGJU news",
+        "language": "fa",
+        "authority": "iranian_republication",
+        "observed_at": "2026-11-29T10:07:50.153761+00:00",
+        "locator": "Dated multi-venue market report",
+        "statement": "The article includes Wallex among local platforms announcing market restrictions."
+      }
+    ],
+    "contradictory": [],
+    "limitations": "Day supported by published reporting. The announcement does not establish a matching halt or exact reopening clock."
+  }
+]

@@ -1,0 +1,806 @@
+{
+  "scheduler_first_tick": {
+    "exit": 0,
+    "output": {
+      "status": "tick_complete",
+      "attempted": 1,
+      "jobs": [
+        {
+          "series": "wallex.usdt.ohlcv.utc-daily",
+          "rows": 7,
+          "inserted": 7,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-11-22",
+          "last": "2026-11-28",
+          "retrieved_at": "2026-11-29T10:08:47.638935Z",
+          "sha256": "88b78dc2216eee7056aabb3479c83c39f9a69ed3e95990dea43551f78ed0d86a",
+          "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1795305600&to=1795824000",
+          "publisher_state": "ok",
+          "skipped_partial_days": 0,
+          "quarantined_off_grid_timestamps": [],
+          "status": "stored",
+          "job": "wallex-usdt",
+          "request_first": "2026-11-22",
+          "request_last": "2026-11-28",
+          "null_values": 0,
+          "requested_calendar_days": 7,
+          "missing_requested_days": 0,
+          "next_due": "2026-11-30T10:08:47.641452Z",
+          "lease_lost": false
+        }
+      ]
+    },
+    "stderr": [
+      "INFO {\"first\":\"2026-11-22\",\"inserted\":7,\"job\":\"wallex-usdt\",\"last\":\"2026-11-28\",\"lease_lost\":false,\"missing_requested_days\":0,\"next_due\":\"2026-11-30T10:08:47.641452Z\",\"null_values\":0,\"publisher_state\":\"ok\",\"quarantined_off_grid_timestamps\":[],\"request_first\":\"2026-11-22\",\"request_last\":\"2026-11-28\",\"requested_calendar_days\":7,\"retrieved_at\":\"2026-11-29T10:08:47.638935Z\",\"revisions\":0,\"rows\":7,\"series\":\"wallex.usdt.ohlcv.utc-daily\",\"sha256\":\"88b78dc2216eee7056aabb3479c83c39f9a69ed3e95990dea43551f78ed0d86a\",\"skipped_partial_days\":0,\"status\":\"stored\",\"unchanged\":0,\"url\":\"https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1795305600&to=1795824000\"}"
+    ]
+  },
+  "scheduler_second_tick": {
+    "exit": 0,
+    "output": {
+      "status": "tick_complete",
+      "attempted": 0,
+      "jobs": [
+        {
+          "job": "wallex-usdt",
+          "status": "skipped",
+          "reason": "not_due_or_leased"
+        }
+      ]
+    },
+    "stderr": []
+  },
+  "scheduler_health": {
+    "exit": 0,
+    "output": {
+      "as_of": "2026-11-29T10:08:48.046555Z",
+      "jobs": [
+        {
+          "job": "wallex-usdt",
+          "next_due": "2026-11-30T10:08:47.641452Z",
+          "last_success": "2026-11-29T10:08:47.641452Z",
+          "last_attempt": "2026-11-29T10:08:43.313438Z",
+          "lease_until": null,
+          "cursor": "2026-11-28",
+          "last_period": "2026-11-28",
+          "failures": 0,
+          "result": {
+            "first": "2026-11-22",
+            "inserted": 7,
+            "job": "wallex-usdt",
+            "last": "2026-11-28",
+            "missing_requested_days": 0,
+            "null_values": 0,
+            "publisher_state": "ok",
+            "quarantined_off_grid_timestamps": [],
+            "request_first": "2026-11-22",
+            "request_last": "2026-11-28",
+            "requested_calendar_days": 7,
+            "retrieved_at": "2026-11-29T10:08:47.638935Z",
+            "revisions": 0,
+            "rows": 7,
+            "series": "wallex.usdt.ohlcv.utc-daily",
+            "sha256": "88b78dc2216eee7056aabb3479c83c39f9a69ed3e95990dea43551f78ed0d86a",
+            "skipped_partial_days": 0,
+            "status": "stored",
+            "unchanged": 0,
+            "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=D&from=1795305600&to=1795824000"
+          },
+          "calendar_age_days": 1,
+          "freshness": "fresh"
+        }
+      ]
+    },
+    "stderr": []
+  },
+  "mehr_live": {
+    "exit": 0,
+    "output": {
+      "status": "persisted",
+      "run_id": 1,
+      "retrieved_at": "2026-11-29T10:08:47.819362Z",
+      "snapshot_sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+      "context": {
+        "source_id": "mehr-sci-cpi",
+        "upstream_id": "statistical-center-iran",
+        "classification": "official_statistics_republication",
+        "distribution": "publisher_article",
+        "base_year_jalali": null,
+        "methodology_id": "headline_republished",
+        "official_source_url": null,
+        "official_published_at": null,
+        "official_date_persian": null,
+        "secondary_published_at": "2026-10-28T12:18:02Z",
+        "secondary_modified_at": "2026-10-28T12:19:53Z",
+        "secondary_pub_date_gregorian": "2026-10-28",
+        "secondary_pub_date_jalali": "1405-08-06",
+        "secondary_published_display": "۶ آبان ۱۴۰۵، ۱۵:۴۸",
+        "revision_date": "2026-10-28",
+        "data_rights": "Publisher article rights reserved; attributed numeric facts only in shared evidence.",
+        "observations": [
+          {
+            "record_id": "ir:130f41fc5ad71927ecfda49aa19fed78764701acd91960f01bc7d6ec0785ef21",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "index",
+            "method": "CPI level relative to the published base period",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:7997222259bcbea7ad1f169401dd75aaf3dcf2d8f6e8696ebc181a49323ed55e",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:0e220b67d504418b3627245fbcd7654904adcdddd4d1224bc7d5ec00a8f8251a",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "yoy",
+            "method": "Percent change against the same month of the previous Solar Hijri year",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:e4b3ae36e7caa61ea488043364dfe4cc01a9d24309f2f8e537df7311092e7db7",
+            "period_jalali": "1405-07",
+            "group": "all_items",
+            "region": "IRN",
+            "metric": "avg12",
+            "method": "Percent change of the trailing 12-month mean against the preceding 12-month mean",
+            "locator": "Paragraph 1 of articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:a5c9fd2267f3aba532502606c37ff3e40db7f1299ea5977fe5676dde8f8e6bb1",
+            "period_jalali": "1405-07",
+            "group": "food_beverages_tobacco",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Monthly inflation groups in articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          },
+          {
+            "record_id": "ir:7fa9326295bc0f75f102d6a8996e390d6399615bce906f8422a05281d3a7129f",
+            "period_jalali": "1405-07",
+            "group": "nonfood_services",
+            "region": "IRN",
+            "metric": "mom",
+            "method": "Percent change against the prior month",
+            "locator": "Monthly inflation groups in articleBody",
+            "freshness": "fresh",
+            "period_end_age_days": 38
+          }
+        ],
+        "period_max_age_days": 45
+      },
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "source_citation",
+          "id": "ir:c9c04207a988dddf6fbdcdca53d67907f89cd8a3a7646efbcc2b3dc01c6aaed9:citation",
+          "payload": {
+            "source_id": "mehr-sci-cpi",
+            "publisher": "Mehr News Agency, citing the Statistical Center of Iran",
+            "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+            "locator": "SCI release reproduced as attributed figures",
+            "retrieved_at": "2026-11-29T10:08:47.819362Z",
+            "content_sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+            "license": "Publisher article rights reserved; attributed numeric facts only in shared evidence."
+          }
+        }
+      ],
+      "observation_manifest": {
+        "classification": "validated_coverage_metadata",
+        "original_record_count": 7,
+        "original_records_sha256": "93922b1360810b9f2aaa754e80bf931b6805eb9b6c1e296acf35c9d4ef32d4ac",
+        "kind_counts": {
+          "economic_observation": 6,
+          "source_citation": 1
+        },
+        "values_omitted": 6
+      }
+    },
+    "stderr": []
+  },
+  "cpi_import": {
+    "exit": 0,
+    "output": {
+      "status": "stored",
+      "collection_run": 1,
+      "series": [
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.index.all_items.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        },
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.mom.all_items.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        },
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.yoy.all_items.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        },
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.avg12.all_items.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        },
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.mom.food_beverages_tobacco.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        },
+        {
+          "series": "mehr-sci-cpi.sci.cpi.headline_republished.unconfirmed.mom.nonfood_services.IRN.IRN",
+          "rows": 1,
+          "inserted": 1,
+          "revisions": 0,
+          "unchanged": 0,
+          "first": "2026-09-23",
+          "last": "2026-09-23",
+          "retrieved_at": "2026-11-29T10:08:47.819362Z",
+          "sha256": "9ff7eb4d1fc1b1c25a3c49a22952e80b760f9b6b671223ff5b03f766ddfb4297",
+          "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF"
+        }
+      ]
+    },
+    "stderr": []
+  },
+  "offline_eia_import": {
+    "exit": 0,
+    "output": {
+      "series": "eia.brent.daily",
+      "rows": 10310,
+      "inserted": 10310,
+      "revisions": 0,
+      "unchanged": 0,
+      "first": "1987-05-20",
+      "last": "2026-11-24",
+      "retrieved_at": "2026-11-29T09:59:47.547944Z",
+      "sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+      "status": "stored",
+      "acquisition": "attributed_offline_archive"
+    },
+    "stderr": []
+  },
+  "event_reimport": {
+    "exit": 0,
+    "output": {
+      "status": "stored",
+      "events": 12,
+      "inserted": 0,
+      "unchanged": 12
+    },
+    "stderr": []
+  },
+  "usdt_timeline": {
+    "exit": 0,
+    "output": [
+      {
+        "announced_at": null,
+        "announced_date": "2026-02-28",
+        "category": "usdt_suspension",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": null,
+        "id": "tabdeal-usdt-planned-halt-2026-02-28",
+        "language": "fa",
+        "limitations": "The venue announcement and planned window were observed. No independent matcher stop/resume clock, direct CBI order or causation established.",
+        "scheduled_effective_at": "2026-02-28T21:00:00+03:30",
+        "scheduled_end_at": "2026-03-01T09:00:00+03:30",
+        "supporting": [
+          {
+            "authority": "iranian_primary",
+            "language": "fa",
+            "locator": "Official public announcement, preview https://t.me/s/tabdealplatform?before=10338",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "Tabdeal",
+            "statement": "Venue stated a temporary suspension planned from 21:00 to 09:00 Tehran time and attributed the decision to a Central Bank instruction.",
+            "url": "https://t.me/tabdealplatform/10328"
+          }
+        ],
+        "time_zone": "Asia/Tehran",
+        "title": "Tabdeal scheduled a USDT/TOMAN suspension",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "primary_announcement_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-02-28",
+        "timeline_anchor": "announcement"
+      },
+      {
+        "announced_at": null,
+        "announced_date": "2026-02-28",
+        "category": "usdt_suspension",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": null,
+        "id": "wallex-usdt-planned-halt-2026-02-28",
+        "language": "fa",
+        "limitations": "The venue announcement and planned window were observed. No independent matcher stop/resume clock, direct CBI order or causation established.",
+        "scheduled_effective_at": "2026-02-28T21:00:00+03:30",
+        "scheduled_end_at": "2026-03-01T09:00:00+03:30",
+        "supporting": [
+          {
+            "authority": "iranian_primary",
+            "language": "fa",
+            "locator": "Official public announcement, preview https://t.me/s/WallexChange?before=4450",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "Wallex",
+            "statement": "Venue stated a temporary suspension planned from 21:00 to 09:00 Tehran time and attributed the decision to a Central Bank instruction.",
+            "url": "https://t.me/wallexchange/4428"
+          }
+        ],
+        "time_zone": "Asia/Tehran",
+        "title": "Wallex scheduled a USDT/TOMAN suspension",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "primary_announcement_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-02-28",
+        "timeline_anchor": "announcement"
+      },
+      {
+        "announced_at": null,
+        "announced_date": "2026-06-02",
+        "category": "sanction",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": "2026-06-02",
+        "id": "ofac-exchange-designations-2026-06-02",
+        "language": "en",
+        "limitations": "Only the official action day is retained. No transaction or market effect inferred.",
+        "scheduled_effective_at": null,
+        "scheduled_end_at": null,
+        "supporting": [
+          {
+            "authority": "international_primary",
+            "language": "en",
+            "locator": "Iran-related Designations",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "U.S. Treasury OFAC",
+            "statement": "List changes named Nobitex, Wallex, Bitpin and Ramzinex.",
+            "url": "https://ofac.treasury.gov/recent-actions/20260602"
+          }
+        ],
+        "time_zone": "America/New_York",
+        "title": "OFAC published June exchange designations",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "official_day_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-06-02",
+        "timeline_anchor": "effective"
+      },
+      {
+        "announced_at": null,
+        "announced_date": "2026-10-12",
+        "category": "exchange_restriction",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": null,
+        "id": "reported-nightly-usdt-restrictions-2026-10-12",
+        "language": "fa",
+        "limitations": "Reported window remains distinct from effective matching status. Coverage by venue and regulator source are unresolved.",
+        "scheduled_effective_at": "2026-10-12T21:00:00+03:30",
+        "scheduled_end_at": null,
+        "supporting": [
+          {
+            "authority": "iranian_republication",
+            "language": "fa",
+            "locator": "Report on 20 Mehr overnight restrictions",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "TGJU news",
+            "statement": "Publisher reported that exchange notices set new overnight USDT/TOMAN limitations.",
+            "url": "https://www.tgju.org/news/3935256/"
+          }
+        ],
+        "time_zone": "Asia/Tehran",
+        "title": "Iranian publication reported scheduled overnight exchange restrictions",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "secondary_publication_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-10-12",
+        "timeline_anchor": "announcement"
+      },
+      {
+        "announced_at": null,
+        "announced_date": "2026-11-28",
+        "category": "usdt_suspension",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": null,
+        "id": "nobitex-usdt-halt-notice-2026-11-28",
+        "language": "fa",
+        "limitations": "Reported date is supported at day precision. Actual stop and reopening timestamps are unknown.",
+        "scheduled_effective_at": null,
+        "scheduled_end_at": null,
+        "supporting": [
+          {
+            "authority": "iranian_primary",
+            "language": "fa",
+            "locator": "Official public preview of platform notice",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "Nobitex",
+            "statement": "The exchange said it had temporarily suspended tether market activity amid volatility.",
+            "url": "https://t.me/nobitexmarket/3545"
+          },
+          {
+            "authority": "independent_reporting",
+            "language": "fa",
+            "locator": "Dated report on the Nobitex announcement",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "Iran International",
+            "statement": "Coverage dates the reported pause to 7 Azar and references a report of the exchange statement.",
+            "url": "https://cdn.iranintl.com/fa/202611280782"
+          }
+        ],
+        "time_zone": "Asia/Tehran",
+        "title": "Nobitex announced a temporary pause in its tether market",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "primary_announcement_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-11-28",
+        "timeline_anchor": "announcement"
+      },
+      {
+        "announced_at": null,
+        "announced_date": "2026-11-28",
+        "category": "usdt_suspension",
+        "contradictory": [],
+        "effective_at": null,
+        "effective_date": null,
+        "id": "wallex-usdt-halt-notice-2026-11-28",
+        "language": "fa",
+        "limitations": "Day supported by published reporting. The announcement does not establish a matching halt or exact reopening clock.",
+        "scheduled_effective_at": null,
+        "scheduled_end_at": null,
+        "supporting": [
+          {
+            "authority": "iranian_primary",
+            "language": "fa",
+            "locator": "Publisher channel post 4964",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "Wallex",
+            "statement": "Wallex said it introduced a temporary restriction and would announce reopening on its channels.",
+            "url": "https://t.me/wallexchange/4964"
+          },
+          {
+            "authority": "iranian_republication",
+            "language": "fa",
+            "locator": "Dated multi-venue market report",
+            "observed_at": "2026-11-29T10:07:50.153761+00:00",
+            "publisher": "TGJU news",
+            "statement": "The article includes Wallex among local platforms announcing market restrictions.",
+            "url": "https://www.tgju.org/news/4012276/"
+          }
+        ],
+        "time_zone": "Asia/Tehran",
+        "title": "Wallex announced a temporary USDT/TOMAN restriction",
+        "variables": [
+          "USDT_IR",
+          "USD_IR"
+        ],
+        "verification": "primary_announcement_verified",
+        "known_at": "2026-11-29T10:07:50.153761Z",
+        "timeline_date": "2026-11-28",
+        "timeline_anchor": "announcement"
+      }
+    ],
+    "stderr": []
+  },
+  "event_study": {
+    "exit": 0,
+    "output": {
+      "event_date": "2026-02-28",
+      "pre_calendar_days": 30,
+      "post_calendar_days": 6,
+      "baseline_n": 30,
+      "post_n": 7,
+      "baseline_mean": 0.0011730014212802354,
+      "baseline_mean_iid_interval_95": [
+        -0.003999212220312604,
+        0.006345215062873075
+      ],
+      "abnormal": [
+        {
+          "period": "2026-02-28",
+          "residual_return": -0.05027152188460468,
+          "abnormal_return": -0.051444523305884914
+        },
+        {
+          "period": "2026-03-01",
+          "residual_return": 0.030534874730317883,
+          "abnormal_return": 0.029361873309037646
+        },
+        {
+          "period": "2026-03-02",
+          "residual_return": -0.002801459421193071,
+          "abnormal_return": -0.003974460842473306
+        },
+        {
+          "period": "2026-03-03",
+          "residual_return": -0.023712441143633804,
+          "abnormal_return": -0.02488544256491404
+        },
+        {
+          "period": "2026-03-04",
+          "residual_return": 0.007961466749533871,
+          "abnormal_return": 0.006788465328253636
+        },
+        {
+          "period": "2026-03-05",
+          "residual_return": -0.017640784062251436,
+          "abnormal_return": -0.018813785483531673
+        },
+        {
+          "period": "2026-03-06",
+          "residual_return": -0.0035777052473010295,
+          "abnormal_return": -0.004750706668581265
+        }
+      ],
+      "cumulative_abnormal_return_sum": -0.06771858022809392,
+      "uncertainty": "Normal IID interval for pre-event mean with at least 12 observations. No causal treatment interval.",
+      "limitations": "Descriptive association only. Overlapping news, liquidity, revisions and other drivers may confound it.",
+      "status": "descriptive",
+      "event": "wallex-usdt-planned-halt-2026-02-28",
+      "anchor_precision": "scheduled_exact_utc",
+      "as_of": "2026-11-29T10:08:43.804407Z",
+      "baseline_cutoff": "2026-11-29T10:08:43.804407Z",
+      "vintage_mode": "retrospective_as_of",
+      "series": "wallex.usdt.ohlcv.utc-daily",
+      "benchmark_series": null,
+      "calendar_note": "Date-only anchors are civil-date approximations. The event-date return may include pre-announcement moves."
+    },
+    "stderr": []
+  },
+  "strict_replay": {
+    "exit": 0,
+    "output": {
+      "event_date": "2026-02-28",
+      "pre_calendar_days": 30,
+      "post_calendar_days": 6,
+      "baseline_n": 0,
+      "post_n": 7,
+      "baseline_mean": null,
+      "baseline_mean_iid_interval_95": null,
+      "abnormal": [],
+      "cumulative_abnormal_return_sum": null,
+      "uncertainty": "Normal IID interval for pre-event mean with at least 12 observations. No causal treatment interval.",
+      "limitations": "Descriptive association only. Overlapping news, liquidity, revisions and other drivers may confound it.",
+      "status": "insufficient_sample",
+      "event": "wallex-usdt-planned-halt-2026-02-28",
+      "anchor_precision": "scheduled_exact_utc",
+      "as_of": "2026-11-29T10:08:44.123965Z",
+      "baseline_cutoff": "2026-02-28T17:30:00.000000Z",
+      "vintage_mode": "pre_event_replay",
+      "series": "wallex.usdt.ohlcv.utc-daily",
+      "benchmark_series": null,
+      "calendar_note": "Date-only anchors are civil-date approximations. The event-date return may include pre-announcement moves."
+    },
+    "stderr": []
+  },
+  "moves": {
+    "exit": 0,
+    "output": {
+      "moves": [
+        {
+          "period": "2026-11-24",
+          "return": 0.03366083539381992,
+          "preceding_events": []
+        },
+        {
+          "period": "2026-11-25",
+          "return": 0.03325486222262308,
+          "preceding_events": []
+        },
+        {
+          "period": "2026-10-03",
+          "return": 0.02976582749156154,
+          "preceding_events": []
+        },
+        {
+          "period": "2026-11-12",
+          "return": 0.01909540915165466,
+          "preceding_events": [
+            {
+              "id": "ofac-oil-shipping-alert-2026-11-04",
+              "date": "2026-11-04",
+              "anchor": "announcement",
+              "verification": "primary_announcement_verified"
+            }
+          ]
+        }
+      ],
+      "return_sample_n": 58,
+      "positive_return_floor": 0.015,
+      "event_lookback_calendar_days": 10,
+      "limitations": "Descriptive association only. Overlapping news, liquidity, revisions and other drivers may confound it.",
+      "as_of": "2026-11-29T10:08:44.300890Z",
+      "vintage_mode": "retrospective_as_of",
+      "series": "nerkhara.usd.utc-daily"
+    },
+    "stderr": []
+  },
+  "lead_lag": {
+    "exit": 0,
+    "output": {
+      "results": [
+        {
+          "lag_calendar_days": -2,
+          "n": 329,
+          "pearson": -0.0014640671262964675,
+          "iid_interval_95": [
+            -0.10957667717720238,
+            0.10668277885432279
+          ],
+          "baseline": 0.0
+        },
+        {
+          "lag_calendar_days": -1,
+          "n": 330,
+          "pearson": 0.09048240721179845,
+          "iid_interval_95": [
+            -0.01765585690552047,
+            0.1965283053843266
+          ],
+          "baseline": 0.0
+        },
+        {
+          "lag_calendar_days": 0,
+          "n": 331,
+          "pearson": 0.438281136324185,
+          "iid_interval_95": [
+            0.3468674843890434,
+            0.5214463323697528
+          ],
+          "baseline": 0.0
+        },
+        {
+          "lag_calendar_days": 1,
+          "n": 330,
+          "pearson": 0.5356541707725774,
+          "iid_interval_95": [
+            0.4539408398329776,
+            0.6084328688670028
+          ],
+          "baseline": 0.0
+        },
+        {
+          "lag_calendar_days": 2,
+          "n": 329,
+          "pearson": 0.1621252315286869,
+          "iid_interval_95": [
+            0.054958733712545976,
+            0.2655990789043628
+          ],
+          "baseline": 0.0
+        }
+      ],
+      "uncertainty": "Fisher interval is an IID approximation. It ignores serial dependence and multiple lag searches.",
+      "limitations": "Descriptive association only. Overlapping news, liquidity, revisions and other drivers may confound it.",
+      "as_of": "2026-11-29T10:08:44.479828Z",
+      "vintage_mode": "retrospective_as_of",
+      "series": "wallex.usdt.ohlcv.utc-daily",
+      "right_series": "nerkhara.usd.utc-daily"
+    },
+    "stderr": []
+  },
+  "scenario_analogues": {
+    "exit": 0,
+    "output": {
+      "anchor": "2026-11-28",
+      "window": 14,
+      "candidate_count": 1746,
+      "nearest": [
+        {
+          "first": "2025-03-12",
+          "last": "2025-03-25",
+          "distance": 0.08127153854226063,
+          "mean": 0.006777847131973093,
+          "volatility": 0.013121377548700838
+        },
+        {
+          "first": "2025-03-13",
+          "last": "2025-03-26",
+          "distance": 0.08324409982112152,
+          "mean": 0.007115579247664242,
+          "volatility": 0.012975961398252033
+        },
+        {
+          "first": "2026-09-01",
+          "last": "2026-09-14",
+          "distance": 0.1370066645595417,
+          "mean": 0.007198180731059157,
+          "volatility": 0.012576388746586568
+        },
+        {
+          "first": "2025-03-14",
+          "last": "2025-03-27",
+          "distance": 0.13849483377856955,
+          "mean": 0.007368157384514894,
+          "volatility": 0.012805737998788331
+        },
+        {
+          "first": "2026-08-16",
+          "last": "2026-08-29",
+          "distance": 0.1415985561576153,
+          "mean": 0.0068916499794455886,
+          "volatility": 0.012470185679396931
+        }
+      ],
+      "method": "Euclidean distance over mean daily return and volatility, scaled by earlier windows.",
+      "limitations": "No forward outcomes or probabilities. Overlap among candidates and regime shifts can affect ranks.",
+      "status": "descriptive",
+      "as_of": "2026-11-29T10:08:44.660048Z",
+      "vintage_mode": "retrospective_as_of",
+      "series": "nerkhara.usd.utc-daily"
+    },
+    "stderr": []
+  }
+}

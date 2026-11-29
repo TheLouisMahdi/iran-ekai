@@ -1,0 +1,77 @@
+[
+  {
+    "job": "usd",
+    "rows": 3716,
+    "sha256": "f2724ab3802e2fddc8c478e9739094e3e8c31e08070c8ba53efdeefdc88a3df2"
+  },
+  {
+    "job": "aed",
+    "rows": 97,
+    "sha256": "78b71ba3a52f70be79c7a5a110a4440c7ae34fe8af4e9fad193cc65f7d526256"
+  },
+  {
+    "job": "gold-18k",
+    "rows": 3715,
+    "sha256": "d0a6563b2a8017e4e3901b851b6d0cafe27d37445e9675a4bfa7c4ca482587b2"
+  },
+  {
+    "job": "coin-emami",
+    "rows": 3721,
+    "sha256": "139e54d092e75ecf0552c1c685f3d264fb1806e26fdb74d3d1723f227807a95f"
+  },
+  {
+    "job": "usdt",
+    "rows": 3153,
+    "sha256": "e26ddfb2df261b735c899ada6a816f99238258e0a795387b5acf9071783f047d"
+  },
+  {
+    "job": "global-gold",
+    "rows": 802,
+    "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2"
+  },
+  {
+    "job": "pink-brent",
+    "rows": 802,
+    "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 363,
+    "sha256": "78f215a2b503d89afa9a66d8dea693cd401fc623eb144d825055c0f772890b2e"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 349,
+    "sha256": "0199711b8b4fa95e56cf517f53983602e4737d3a320190a02bf2acc9254af743"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 363,
+    "sha256": "65099389ec5d52bac4e65430a322e4f76727b34f4d3ac7d17cb378dc20e79df3"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 365,
+    "sha256": "ab36cecd3349861d2362aab98543360756bfb089862dadcc670263451db9d1fb"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 366,
+    "sha256": "987afcaadb1feb510c14d21e789260aced27e291b3ad43b02b50a865fb3cdfe5"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 365,
+    "sha256": "98a07cbdc27a1f464a4bcaf6d862cab7219e932a192d333a644176bb4e3a61a3"
+  },
+  {
+    "job": "wallex-usdt",
+    "rows": 332,
+    "sha256": "e70ad7e9a9ce69024a737ee5cb6fa5964cd8c37373b640e086420b73ef6df583"
+  },
+  {
+    "job": "eia-brent",
+    "rows": 10310,
+    "sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf"
+  }
+]

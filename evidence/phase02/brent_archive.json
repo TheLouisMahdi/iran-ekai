@@ -1,0 +1,9 @@
+{
+  "sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf",
+  "retrieved_at": "2026-11-29T09:59:47.547944Z",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+  "producer": "U.S. Energy Information Administration",
+  "distributor": "FRED",
+  "dataset": "DCOILBRENTEU",
+  "terms": "https://www.eia.gov/about/copyrights_reuse.php"
+}

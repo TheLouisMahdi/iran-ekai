@@ -1,0 +1,22 @@
+daily_requests_per_host = 8
+max_jobs_per_tick = 3
+retry_seconds = 120
+lease_seconds = 180
+
+[[jobs]]
+source = "usd"
+interval_seconds = 86400
+max_age_days = 3
+
+[[jobs]]
+source = "wallex-usdt"
+interval_seconds = 86400
+max_age_days = 3
+start = "2020-01-01"
+window_days = 365
+backfill_interval_seconds = 300
+
+[[jobs]]
+source = "eia-brent"
+interval_seconds = 86400
+max_age_days = 7

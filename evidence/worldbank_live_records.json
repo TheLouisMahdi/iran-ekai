@@ -1,0 +1,148 @@
+[
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2020",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2020-12-31",
+      "period_start": "2020-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "30.5941390387295"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2021",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2021-12-31",
+      "period_start": "2021-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "43.3890162681514"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2022",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2022-12-31",
+      "period_start": "2022-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "43.4884641742178"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2023",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2023-12-31",
+      "period_start": "2023-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "44.5791857572797"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2024",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2024-12-31",
+      "period_start": "2024-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "32.4558714029169"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:2025",
+    "kind": "economic_observation",
+    "payload": {
+      "availability_status": "latest_only",
+      "available_at": null,
+      "citations": [
+        "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation"
+      ],
+      "geography": "IRN",
+      "metric_id": "FP.CPI.TOTL.ZG",
+      "missing_reason": null,
+      "period_end": "2025-12-31",
+      "period_start": "2025-01-01",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "revision": "2026-11-11",
+      "source_id": "worldbank-wdi",
+      "unit": "percent",
+      "value": "42.1712244965444"
+    },
+    "schema_version": 1
+  },
+  {
+    "id": "wdi:db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54:citation",
+    "kind": "source_citation",
+    "payload": {
+      "content_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54",
+      "license": "CC BY 4.0",
+      "locator": "IRN/FP.CPI.TOTL.ZG, WDI revision 2026-11-11",
+      "publisher": "World Bank, World Development Indicators",
+      "retrieved_at": "2026-11-29T08:48:10.371751Z",
+      "source_id": "worldbank-wdi",
+      "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020%3A2025&per_page=100"
+    },
+    "schema_version": 1
+  }
+]

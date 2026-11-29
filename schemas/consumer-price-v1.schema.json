@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Iranian consumer price observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","id","price_type","price","denomination","quantity","quantity_unit","product_variant_id","quality","geography","seller_stratum","availability","discount","observed_at","retrieved_at","source_id","citation_id"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "price_type": {"enum": ["listing","advertised","completed_transaction","official_aggregate"]},
+    "price": {"$ref": "#/$defs/positiveDecimal"},
+    "denomination": {"enum": ["IRR","TOMAN"]},
+    "quantity": {"$ref": "#/$defs/positiveDecimal"},
+    "quantity_unit": {"type":"string","minLength":1},
+    "product_variant_id": {"type":"string","minLength":1,"maxLength":100},
+    "quality": {"enum":["standard","premium","used","damaged","mixed","unknown"]},
+    "geography": {"type":"string","minLength":1},
+    "seller_stratum": {"type":"string","minLength":1},
+    "availability": {"enum":["in_stock","out_of_stock","limited","unknown"]},
+    "discount": {"enum":["regular","public_discount","conditional","unknown"]},
+    "observed_at": {"type":"string","format":"date-time"},
+    "retrieved_at": {"type":"string","format":"date-time"},
+    "source_id": {"type":"string","minLength":1},
+    "citation_id": {"type":"string","minLength":1},
+    "settlement_evidence_id": {"type":"string","minLength":1},
+    "aggregation_method_id": {"type":"string","minLength":1}
+  },
+  "$defs": {
+    "positiveDecimal": {"type":"string","maxLength":60,"pattern":"^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"}
+  },
+  "allOf": [
+    {"if":{"properties":{"price_type":{"const":"completed_transaction"}}},"then":{"required":["settlement_evidence_id"]}},
+    {"if":{"properties":{"price_type":{"const":"official_aggregate"}}},"then":{"required":["aggregation_method_id"]}}
+  ]
+}

@@ -1,0 +1,14 @@
+# Execution log
+
+## 2026-11-29 · Authoritative baseline
+
+Validated and extracted the supplied Phase 0.2 archive. Input SHA-256 `871233e31e8736377b4e68eb30db9b42a82085203bb2ac8246533e35e76b35e3`. Verified phase contracts, source registry, evidence and 100 original tests in the Windows environment before modifying the retained project.
+
+## 2026-11-29 · Integrated checkpoint
+
+- Added `webapp.py` and packaged browser assets. Edge loaded the SQLite-backed briefing, switched to Persian RTL, and changed the chart to a 30-day window. The 390-pixel viewport showed a single-column card layout without body overflow. The language control, chart change and local browser observations are recorded separately.
+- Added `research_index.py`, `forecast.py`, `forecast_cli.py`, `usdt_review.py`, and a provider-independent inference module. Read-only research was tested on live Crossref. Forecast and USDT outcomes remain evidence-gated.
+- Added the local Worker, rebuildable comparison snapshot, SQLite backup/restore, threat model, dependency data and release procedures. Collected local Windows TLS and source diagnostics. The app inventory showed Edge and Windscribe. The accessible VPN view exposed no reliable connection state.
+- Created one empty GitHub repository, then changed it to private immediately upon the owner's later instruction, before sending project code. The private project branch and the checkpoint archive identify the source commit.
+
+Resume using [current task](CURRENT_TASK.md), [next actions](NEXT_ACTIONS.md) and [recovery](docs/RECOVERY.md). For the exact revision use `git rev-parse HEAD` on the checkpoint branch. The official input is kept separately.

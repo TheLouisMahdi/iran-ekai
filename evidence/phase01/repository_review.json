@@ -1,0 +1,330 @@
+{
+  "checked_on": "2026-11-29",
+  "method": "GitHub metadata and read-only local shallow clone for source inspection. No third-party repo code executed or copied into the product.",
+  "repositories": {
+    "sepehr071/iran-mcp": {
+      "source": "https://github.com/sepehr071/iran-mcp",
+      "head_sha": "168119347f7a987097c88a42728e7c176c610e1b",
+      "head_date": "2026-11-23",
+      "version": null,
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [],
+      "reviewed_paths": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/iran-mcp/blob/168119347f7a987097c88a42728e7c176c610e1b/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/sepehr071/iran-mcp/blob/168119347f7a987097c88a42728e7c176c610e1b/README.md"
+        },
+        {
+          "path": ".mcp.json",
+          "url": "https://github.com/sepehr071/iran-mcp/blob/168119347f7a987097c88a42728e7c176c610e1b/.mcp.json"
+        },
+        {
+          "path": "scripts/banner.py",
+          "url": "https://github.com/sepehr071/iran-mcp/blob/168119347f7a987097c88a42728e7c176c610e1b/scripts/banner.py"
+        },
+        {
+          "path": "scripts/catalog.py",
+          "url": "https://github.com/sepehr071/iran-mcp/blob/168119347f7a987097c88a42728e7c176c610e1b/scripts/catalog.py"
+        }
+      ]
+    },
+    "sepehr071/amar-mcp": {
+      "source": "https://github.com/sepehr071/amar-mcp",
+      "head_sha": "dd62052e82a9c550144e51a2b4f3718b310a53c0",
+      "head_date": "2026-11-18",
+      "version": "0.2.3",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3",
+        "openpyxl>=3.1",
+        "pypdf>=5",
+        "xlrd>=2.0"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/amar_mcp/data.py",
+          "url": "https://github.com/sepehr071/amar-mcp/blob/dd62052e82a9c550144e51a2b4f3718b310a53c0/src/amar_mcp/data.py"
+        },
+        {
+          "path": "src/amar_mcp/http.py",
+          "url": "https://github.com/sepehr071/amar-mcp/blob/dd62052e82a9c550144e51a2b4f3718b310a53c0/src/amar_mcp/http.py"
+        },
+        {
+          "path": "src/amar_mcp/site.py",
+          "url": "https://github.com/sepehr071/amar-mcp/blob/dd62052e82a9c550144e51a2b4f3718b310a53c0/src/amar_mcp/site.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/amar-mcp/blob/dd62052e82a9c550144e51a2b4f3718b310a53c0/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/amar-mcp/blob/dd62052e82a9c550144e51a2b4f3718b310a53c0/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/iran-crypto-mcp": {
+      "source": "https://github.com/sepehr071/iran-crypto-mcp",
+      "head_sha": "3293466f19aec2c2589490bf469c86f383ece952",
+      "head_date": "2026-11-18",
+      "version": "0.5.2",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/iran_crypto_mcp/exchanges.py",
+          "url": "https://github.com/sepehr071/iran-crypto-mcp/blob/3293466f19aec2c2589490bf469c86f383ece952/src/iran_crypto_mcp/exchanges.py"
+        },
+        {
+          "path": "src/iran_crypto_mcp/http.py",
+          "url": "https://github.com/sepehr071/iran-crypto-mcp/blob/3293466f19aec2c2589490bf469c86f383ece952/src/iran_crypto_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/iran-crypto-mcp/blob/3293466f19aec2c2589490bf469c86f383ece952/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/iran-crypto-mcp/blob/3293466f19aec2c2589490bf469c86f383ece952/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/tgju-mcp": {
+      "source": "https://github.com/sepehr071/tgju-mcp",
+      "head_sha": "371a89f73d597337e429d2efa6bd7f3a8b651751",
+      "head_date": "2026-11-18",
+      "version": "0.2.2",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/tgju_mcp/http.py",
+          "url": "https://github.com/sepehr071/tgju-mcp/blob/371a89f73d597337e429d2efa6bd7f3a8b651751/src/tgju_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/tgju-mcp/blob/371a89f73d597337e429d2efa6bd7f3a8b651751/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/tgju-mcp/blob/371a89f73d597337e429d2efa6bd7f3a8b651751/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/tsetmc-mcp": {
+      "source": "https://github.com/sepehr071/tsetmc-mcp",
+      "head_sha": "6fa2b08b71eace91576e678fab9fcd4b7014fba6",
+      "head_date": "2026-11-18",
+      "version": "0.2.2",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/tsetmc_mcp/http.py",
+          "url": "https://github.com/sepehr071/tsetmc-mcp/blob/6fa2b08b71eace91576e678fab9fcd4b7014fba6/src/tsetmc_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/tsetmc-mcp/blob/6fa2b08b71eace91576e678fab9fcd4b7014fba6/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/tsetmc-mcp/blob/6fa2b08b71eace91576e678fab9fcd4b7014fba6/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/codal-mcp": {
+      "source": "https://github.com/sepehr071/codal-mcp",
+      "head_sha": "2d6528abe4a12a4c51beae8648bb91d438f57855",
+      "head_date": "2026-11-18",
+      "version": "0.2.3",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/codal_mcp/http.py",
+          "url": "https://github.com/sepehr071/codal-mcp/blob/2d6528abe4a12a4c51beae8648bb91d438f57855/src/codal_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/codal-mcp/blob/2d6528abe4a12a4c51beae8648bb91d438f57855/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/codal-mcp/blob/2d6528abe4a12a4c51beae8648bb91d438f57855/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/ime-mcp": {
+      "source": "https://github.com/sepehr071/ime-mcp",
+      "head_sha": "eca8b8dac6df8ad88ce1c40fa145e96884390b3b",
+      "head_date": "2026-11-18",
+      "version": "0.2.2",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/ime_mcp/ime.py",
+          "url": "https://github.com/sepehr071/ime-mcp/blob/eca8b8dac6df8ad88ce1c40fa145e96884390b3b/src/ime_mcp/ime.py"
+        },
+        {
+          "path": "src/ime_mcp/http.py",
+          "url": "https://github.com/sepehr071/ime-mcp/blob/eca8b8dac6df8ad88ce1c40fa145e96884390b3b/src/ime_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/ime-mcp/blob/eca8b8dac6df8ad88ce1c40fa145e96884390b3b/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/ime-mcp/blob/eca8b8dac6df8ad88ce1c40fa145e96884390b3b/LICENSE"
+        }
+      ]
+    },
+    "sepehr071/divar-mcp": {
+      "source": "https://github.com/sepehr071/divar-mcp",
+      "head_sha": "5ae8d77b2c5d8e1d841a860f2390440d79306bdc",
+      "head_date": "2026-11-18",
+      "version": "0.3.2",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "dependencies": [
+        "mcp>=2.2,<3",
+        "httpx>=0.27",
+        "httpx-curl-cffi>=0.1.5",
+        "curl-cffi>=0.16.3"
+      ],
+      "reviewed_paths": [
+        {
+          "path": "src/divar_mcp/http.py",
+          "url": "https://github.com/sepehr071/divar-mcp/blob/5ae8d77b2c5d8e1d841a860f2390440d79306bdc/src/divar_mcp/http.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/sepehr071/divar-mcp/blob/5ae8d77b2c5d8e1d841a860f2390440d79306bdc/pyproject.toml"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/sepehr071/divar-mcp/blob/5ae8d77b2c5d8e1d841a860f2390440d79306bdc/LICENSE"
+        }
+      ]
+    },
+    "nobitex/docs-api": {
+      "source": "https://github.com/nobitex/docs-api",
+      "head_sha": "d5330f026fda422f4f7c4ac3b8f1c8e9be3ee681",
+      "head_date": "2026-04-22",
+      "version": null,
+      "license": "Apache-2.0",
+      "dependencies": [],
+      "reviewed_paths": [
+        {
+          "path": "source/includes/_market_data.md",
+          "url": "https://github.com/nobitex/docs-api/blob/d5330f026fda422f4f7c4ac3b8f1c8e9be3ee681/source/includes/_market_data.md"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/nobitex/docs-api/blob/d5330f026fda422f4f7c4ac3b8f1c8e9be3ee681/LICENSE"
+        }
+      ]
+    },
+    "m-ahmadi/exref": {
+      "source": "https://github.com/m-ahmadi/exref",
+      "head_sha": "3eb633ff79dbb93b0dbe7d598143286a18475690",
+      "head_date": "2026-11-24",
+      "version": null,
+      "license": "MIT",
+      "dependencies": [],
+      "reviewed_paths": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/LICENSE"
+        },
+        {
+          "path": "ctrader/ctrader.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/ctrader/ctrader.py"
+        },
+        {
+          "path": "ctrader/json/ctrader.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/ctrader/json/ctrader.py"
+        },
+        {
+          "path": "ctrader/json/get msg ref json files.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/ctrader/json/get msg ref json files.py"
+        },
+        {
+          "path": "math/statistics/autocorrelation.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/math/statistics/autocorrelation.py"
+        },
+        {
+          "path": "math/statistics/distribution.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/math/statistics/distribution.py"
+        },
+        {
+          "path": "math/statistics/fn.py",
+          "url": "https://github.com/m-ahmadi/exref/blob/3eb633ff79dbb93b0dbe7d598143286a18475690/math/statistics/fn.py"
+        }
+      ]
+    },
+    "ARahimiQuant/finpy-tse": {
+      "source": "https://github.com/ARahimiQuant/finpy-tse",
+      "head_sha": "d538894d56a72f4c2cee6c7c7d95e39aa0569d3b",
+      "head_date": "2024-04-24",
+      "version": null,
+      "license": "BSD-3-Clause",
+      "dependencies": [],
+      "reviewed_paths": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/ARahimiQuant/finpy-tse/blob/d538894d56a72f4c2cee6c7c7d95e39aa0569d3b/README.md"
+        },
+        {
+          "path": "setup.py",
+          "url": "https://github.com/ARahimiQuant/finpy-tse/blob/d538894d56a72f4c2cee6c7c7d95e39aa0569d3b/setup.py"
+        },
+        {
+          "path": "finpy_tse/__init__.py",
+          "url": "https://github.com/ARahimiQuant/finpy-tse/blob/d538894d56a72f4c2cee6c7c7d95e39aa0569d3b/finpy_tse/__init__.py"
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/ARahimiQuant/finpy-tse/blob/d538894d56a72f4c2cee6c7c7d95e39aa0569d3b/LICENSE.txt"
+        }
+      ]
+    }
+  }
+}

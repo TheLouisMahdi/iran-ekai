@@ -1,0 +1,146 @@
+{
+  "cbi": {
+    "url": "https://www.cbi.ir/",
+    "result": "200\ttext/html\thttps://www.cbi.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "sci": {
+    "url": "https://amar.org.ir/",
+    "result": "503\ttext/plain\thttps://amar.org.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "tgju": {
+    "url": "https://www.tgju.org/",
+    "result": "200\ttext/html; charset=UTF-8\thttps://www.tgju.org/",
+    "error": "",
+    "exit_code": 0
+  },
+  "bonbast": {
+    "url": "https://www.bonbast.com/",
+    "result": "200\ttext/html; charset=utf-8\thttps://www.bonbast.com/",
+    "error": "",
+    "exit_code": 0
+  },
+  "nobitex": {
+    "url": "https://github.com/nobitex/docs-api",
+    "result": "200\ttext/html; charset=utf-8\thttps://github.com/nobitex/docs-api",
+    "error": "",
+    "exit_code": 0
+  },
+  "wallex": {
+    "url": "https://api-docs.wallex.ir/",
+    "result": "503\ttext/plain\thttps://api-docs.wallex.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "codal": {
+    "url": "https://www.codal.ir/",
+    "result": "503\ttext/plain\thttps://www.codal.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "tsetmc": {
+    "url": "https://www.tsetmc.com/",
+    "result": "403\ttext/html\thttps://www.tsetmc.com/",
+    "error": "",
+    "exit_code": 0
+  },
+  "majlis": {
+    "url": "https://rc.majlis.ir/",
+    "result": "503\ttext/plain\thttps://rc.majlis.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "pbo": {
+    "url": "https://www.mporg.ir/",
+    "result": "503\ttext/plain\thttps://www.mporg.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "imf": {
+    "url": "https://data.imf.org/en/datasets/IMF.RES%3AWEO",
+    "result": "200\ttext/html; charset=utf-8\thttps://data.imf.org/en/datasets/IMF.RES%3AWEO",
+    "error": "",
+    "exit_code": 0
+  },
+  "wdi": {
+    "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2025&per_page=100",
+    "result": "200\tapplication/json;charset=utf-8\thttps://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2025&per_page=100",
+    "error": "",
+    "exit_code": 0
+  },
+  "ofac": {
+    "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions",
+    "result": "200\ttext/html; charset=UTF-8\thttps://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions",
+    "error": "",
+    "exit_code": 0
+  },
+  "eia": {
+    "url": "https://www.eia.gov/international/analysis/country/IRN",
+    "result": "200\ttext/html; charset=UTF-8\thttps://www.eia.gov/international/analysis/country/IRN",
+    "error": "",
+    "exit_code": 0
+  },
+  "opec": {
+    "url": "https://publications.opec.org/asb",
+    "result": "200\ttext/html; charset=UTF-8\thttps://publications.opec.org/asb",
+    "error": "",
+    "exit_code": 0
+  },
+  "irna": {
+    "url": "https://www.irna.ir/",
+    "result": "200\ttext/html\thttps://www.irna.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "sid": {
+    "url": "https://www.sid.ir/",
+    "result": "200\ttext/html\thttps://www.sid.ir/",
+    "error": "",
+    "exit_code": 0
+  },
+  "nobitex-channel": {
+    "url": "https://t.me/s/NobitexMarket",
+    "result": "403\ttext/html; charset=utf-8\thttps://t.me/s/NobitexMarket",
+    "error": "",
+    "exit_code": 0
+  },
+  "wallex-channel": {
+    "url": "https://t.me/wallexchange/4964",
+    "result": "403\ttext/html; charset=utf-8\thttps://t.me/wallexchange/4964",
+    "error": "",
+    "exit_code": 0
+  },
+  "tabdeal-channel": {
+    "url": "https://t.me/s/tabdealplatform?before=10338",
+    "result": "403\ttext/html; charset=utf-8\thttps://t.me/s/tabdealplatform?before=10338",
+    "error": "",
+    "exit_code": 0
+  },
+  "cbuae": {
+    "url": "https://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrencyDate?dateTime=2026-11-27",
+    "result": "200\ttext/html; charset=utf-8\thttps://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrencyDate?dateTime=2026-11-27",
+    "error": "",
+    "exit_code": 0
+  },
+  "coinbase": {
+    "url": "https://api.exchange.coinbase.com/products/USDT-USD/ticker",
+    "result": "200\tapplication/json; charset=utf-8\thttps://api.exchange.coinbase.com/products/USDT-USD/ticker",
+    "error": "",
+    "exit_code": 0
+  },
+  "lbma": {
+    "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+    "result": "200\ttext/html\thttps://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+    "error": "",
+    "exit_code": 0
+  },
+  "crossref": {
+    "url": "https://api.crossref.org/works?query=Iran%20economy&rows=1",
+    "result": "200\tapplication/json\thttps://api.crossref.org/works?query=Iran%20economy&rows=1",
+    "error": "",
+    "exit_code": 0
+  }
+}
