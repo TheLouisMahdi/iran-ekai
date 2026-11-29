@@ -1,4 +1,4 @@
-name = "iran-ekai-public-pilot"
+name = "iran-ekai-archive-pilot"
 main = "worker.mjs"
 compatibility_date = "2026-11-29"
 workers_dev = false

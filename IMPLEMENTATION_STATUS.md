@@ -32,7 +32,7 @@ Status applies only to the named scope and evidence. `VERIFIED` means the claime
 | SYS-05 | Unified application and owner administration | NOT_STARTED | Scope and identity agreed. Access, UI and model integration remain future. |
 | SYS-06 | Scientific learning and experiments | PROPOSED | Hypothesis, findings, forecast, outcome and scoring contracts. Forecast method and test plan only. |
 | SYS-07 | Autonomous engineering proposals | NOT_STARTED | Software improvement and production approval boundaries specified. |
-| CI | GitHub Actions read-only verification | IMPLEMENTED_NOT_VERIFIED | Source references pinned and config reviewed. No hosted workflow run. |
+| CI | GitHub Actions read-only verification | PARTIALLY_IMPLEMENTED | Reproduced hosted Dependabot failure and verified the fix locally. Workflows retain full SHA pins. |
 | SYS-08 | Laptop-independent pilot | BLOCKED | Eligible owner service, tested deployment and SLO/billing evidence pending. Local storage and CLI verified. |
 | R-002/R-005/R-015 | Full zero-cost autonomous production acceptance | BLOCKED | Verify eligibility, quota budgets, targets, privacy, uptime and recovery on an operational pilot first. |
 

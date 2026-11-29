@@ -3,10 +3,10 @@
 ## Operational checkpoint
 
 **CONFIRMED**  
-The local bilingual dashboard, scoped research retrieval, forecast ledger, USDT review, optional owner calculator and SQLite recovery are implemented. D-023 governs private visibility. Original baseline studies and source contracts remain the system of record.
+The local bilingual dashboard, scoped research retrieval, forecast ledger, USDT review, optional owner calculator and SQLite recovery are implemented. D-023 governs private visibility. Original baseline studies and source contracts remain the system of record. The re-extracted baseline passed 100 tests. The updated checkpoint passed 121 Python, four recovery and five Worker tests. Batch forecast evaluation and the archive identity check also passed their local smoke tests.
 
 **OPEN**  
-Production hosting requires an authorized eligible Free account and a verified private access gateway. Laptop-independent uptime, zero billed service cost, current official domestic CPI, calibrated forecasts and all remaining end-to-end product gates remain open. Start with [the acceptance report](FINAL_ACCEPTANCE_REPORT.md).
+The owner-approved Cloudflare account shows Workers Free and Zero Trust Free. The private archive pilot still requires deployment authentication and an independently verified access policy. Full Python hosting and persistence require a separate eligible runtime. Laptop-independent uptime, zero billed service cost, current official domestic CPI, calibrated forecasts and all remaining end-to-end product gates remain open. Start with [the acceptance report](FINAL_ACCEPTANCE_REPORT.md).
 
 ## Phase 0 baseline
 

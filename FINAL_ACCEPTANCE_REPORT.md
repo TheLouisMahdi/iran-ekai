@@ -18,6 +18,10 @@ Date 2026-11-29. Delivery status `LATEST_VERIFIED_CHECKPOINT`. The working proje
 
 The integrated checkpoint passed 119 application and regression tests, four Python recovery tests and four Worker tests. A protected HTTP smoke check returned two research matches and one recorded forecast. The application served 20 serial loopback requests to the 90-day market API with a 16.38 ms median. This route measurement covers local serial requests. The recorded PyPI advisory scan returned no listed advisories for 15 installed functional dependencies. [Test evidence](evidence/checkpoint_verification.txt) · [Advisory snapshot](evidence/dependency_advisories.json)
 
+## 2026-11-29 checkpoint re-verification
+
+The extracted baseline reproduced 100 tests. The updated package passed 121 application tests, four recovery tests and five Worker tests. Local Wrangler returned HTTP 403 without Access context and HTTP 200 on the known archive paths with a simulated matching identity. Edge showed active Workers Free and Zero Trust Free in the account the owner approved for the read-only pilot. These observations do not establish billed spend, hosted source access or production uptime. [Re-verification record](evidence/continuation_verification.md)
+
 ## Open acceptance gates
 
 - Private hosted identity, hard zero-charge evidence and an authorized host that runs while the laptop is off. No production URL or hosted private access was verified.

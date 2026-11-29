@@ -80,7 +80,22 @@ function response(request, body, mime, { status = 200, ...extra } = {}) {
 }
 
 export default {
-  fetch(request) {
+  async fetch(request, env, ctx) {
+    const access = ctx?.access;
+    const audience = env?.OWNER_ACCESS_AUDIENCE;
+    const owner = env?.OWNER_ACCESS_EMAIL?.trim().toLowerCase();
+    if (!audience || !owner || access?.aud !== audience) {
+      return response(request, "Access required\n", "text/plain", { status: 403 });
+    }
+    let email;
+    try {
+      email = (await access.getIdentity())?.email;
+    } catch {
+      return response(request, "Access required\n", "text/plain", { status: 403 });
+    }
+    if (typeof email !== "string" || email.toLowerCase() !== owner) {
+      return response(request, "Access required\n", "text/plain", { status: 403 });
+    }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return response(request, "Method not allowed\n", "text/plain", { status: 405, Allow: "GET, HEAD" });
     }

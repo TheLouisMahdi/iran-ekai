@@ -6,4 +6,6 @@ The owner calculator requires a distinct generated token, denies non-TLS transpo
 
 Ingestion uses fixed public routes, timeouts and byte budgets. Remote content is parsed to data. LLM providers receive no executable tools. The hosted inference adapter is available for deliberately public benchmark content after Free eligibility is verified. Treat its responses as untrusted.
 
+The archive Worker requires the configured application audience and exact owner email from Cloudflare's runtime Access context before serving any route, including health and static assets. Missing configuration, identity lookup failure and mismatched identities receive a no-store 403. Request headers alone grant no access. The checked-in configuration disables `workers.dev` and preview URLs. [Cloudflare Workers Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
+
 The dependency scan checks PyPI advisories for the installed functional extras. Refresh the scan after dependency changes and before deployment. Review workflow permissions and source rights before any change to visibility.

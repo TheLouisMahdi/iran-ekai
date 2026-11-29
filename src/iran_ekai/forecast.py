@@ -42,6 +42,7 @@ def _tables(connection):
         id TEXT PRIMARY KEY REFERENCES forecast_issue(id),
         scored_at TEXT NOT NULL, record TEXT NOT NULL
     )""")
+    connection.execute("CREATE INDEX IF NOT EXISTS forecast_target ON forecast_issue(target, id)")
     for table in ("forecast_issue", "forecast_evaluation"):
         for operation in ("update", "delete"):
             connection.execute(f"""CREATE TRIGGER IF NOT EXISTS {table}_{operation}_denied
@@ -143,6 +144,17 @@ def _error(point, outcome):
         return Decimal(point) - Decimal(outcome)
 
 
+def _write_score(connection, record, observed, now):
+    error = _error(record["point"], observed["value"])
+    result = {"status": "scored", "schema_version": 1, "forecast_id": record["id"],
+              "outcome_policy": "first_captured_numeric_revision", "scored_at": now,
+              "outcome": _observation_reference(observed), "unit": record["unit"],
+              "signed_error": str(error), "absolute_error": str(error.copy_abs())}
+    connection.execute("INSERT INTO forecast_evaluation VALUES(?, ?, ?)",
+                       (record["id"], now, packed(result)))
+    return result
+
+
 def score(db, forecast_id):
     """Score once against the first captured numeric observation of the exact target."""
     with database(db, write=True) as connection:
@@ -162,13 +174,35 @@ def score(db, forecast_id):
         observed = _outcome(vintages, record["target"])
         if observed is None:
             return {"status": "awaiting_numeric_outcome", "forecast_id": forecast_id}
-        error = _error(record["point"], observed["value"])
-        result = {"status": "scored", "schema_version": 1, "forecast_id": forecast_id,
-                  "outcome_policy": "first_captured_numeric_revision", "scored_at": now,
-                  "outcome": _observation_reference(observed), "unit": record["unit"],
-                  "signed_error": str(error), "absolute_error": str(error.copy_abs())}
-        connection.execute("INSERT INTO forecast_evaluation VALUES(?, ?, ?)", (forecast_id, now, packed(result)))
-        return result
+        return _write_score(connection, record, observed, now)
+
+
+def score_ready(db, *, limit=30):
+    """Score a bounded batch of newly resolvable forecasts in one transaction."""
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("forecast score limit must be between 1 and 100")
+    with database(db, write=True) as connection:
+        _tables(connection)
+        now = instant(_now())
+        # Skip missing outcomes before applying the limit so older gaps cannot block progress.
+        rows = connection.execute("""
+            SELECT f.record AS forecast, o.revision, o.period, o.period_start, o.period_end,
+                o.known_at, o.value, b.url, b.digest
+            FROM forecast_issue AS f
+            LEFT JOIN forecast_evaluation AS e ON e.id = f.id
+            JOIN memory_observation AS o ON o.revision = (
+                SELECT revision FROM memory_observation
+                WHERE series = f.series AND period = f.target AND known_at <= :now
+                    AND value IS NOT NULL AND period_start = f.target || 'T00:00:00.000000Z'
+                    AND period_end = date(f.target, '+1 day') || 'T00:00:00.000000Z'
+                ORDER BY known_at, revision LIMIT 1
+            )
+            JOIN memory_batch AS b ON b.id = o.batch
+            WHERE f.target < :today AND e.id IS NULL
+            ORDER BY f.target, f.id LIMIT :limit
+        """, {"now": now, "today": now[:10], "limit": limit}).fetchall()
+        records = [_write_score(connection, json.loads(row["forecast"]), row, now) for row in rows]
+    return {"status": "checked", "as_of": now, "limit": limit, "scored": len(records), "records": records}
 
 
 def recent(db, *, limit=30):

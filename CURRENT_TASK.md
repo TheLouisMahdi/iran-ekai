@@ -1,5 +1,5 @@
 # Current task
 
-Preserve the Phase 0.2 system of record while moving to an operational checkpoint. The delivered branch is `main` at the private repository. Reproduce the checkout verification, then obtain authorized hosted identity and storage for a private pilot. Keep the owner laptop optional.
+Preserve the Phase 0.2 system of record while moving to an operational checkpoint. The private repository retains the verified baseline. The current checkpoint adds bounded forecast outcome scoring and verifies the archive Worker with a simulated owner identity. The owner approved the signed-in Cloudflare account for a private archive pilot. Keep the owner laptop optional.
 
-The local web console, research lanes, forecast ledger, USDT review and SQLite recovery are usable. The production account, hosted environment, production URL, advanced interface areas and minimum seven-day acceptance are open. See [next actions](NEXT_ACTIONS.md).
+The local web console, research lanes, forecast ledger, USDT review and SQLite recovery are usable. Workers Free and Zero Trust Free are verified in Edge. Hosted access, persistent compute, advanced interface areas and the minimum seven-day production acceptance are open. See [next actions](NEXT_ACTIONS.md).

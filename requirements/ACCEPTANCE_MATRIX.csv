@@ -1,6 +1,6 @@
 requirement_id,test,expected_result,measured_result,evidence,status
 R-001,T-OPS,"Demonstrate an unattended, bounded research-to-publication run","Local data collection, study, dashboard and research work; autonomous platform incomplete",FINAL_ACCEPTANCE_REPORT.md,PARTIALLY_IMPLEMENTED
-R-002,T-OPS,Verify billed spend stays zero on measured workload,Provider policy checked; private account and measured service costs open,docs/INFRASTRUCTURE_COST.md,BLOCKED
+R-002,T-OPS,Verify billed spend stays zero on measured workload,Approved account shows Workers Free and Zero Trust Free; measured project charges pending,docs/INFRASTRUCTURE_COST.md,BLOCKED
 R-003,T-OPS,Disable laptop compute during deployed acceptance,No mandatory laptop assumptions in design; hosted operation remains open,docs/INFRASTRUCTURE_COST.md,PARTIALLY_IMPLEMENTED
 R-004,T-CHANGE,"Audit public code, issues and reviewed changes in one GitHub repo",Canonical private GitHub repository and reproducible Git checkout,EXECUTION_LOG.md,VERIFIED
 R-005,T-OPS,"Complete laptop-off deployment, backup and recovery drills",No qualified hosted runtime,docs/INFRASTRUCTURE_COST.md,BLOCKED
@@ -14,12 +14,12 @@ R-012,T-CHANGE,Public visibility superseded by D-023; topology and dependency go
 R-013,T-OPS,"Measure workload budgets, hard stop on exhaustion and degraded output",Local bounded scheduler and storage verified; hosted quota and fallback pending,docs/INFRASTRUCTURE_COST.md,PARTIALLY_IMPLEMENTED
 R-014,T-PRIVATE,Verify open-source license and private authorization boundaries,Apache-2.0 source and local private owner calculation; hosted identity open,docs/SECURE_HANDOVER.md,PARTIALLY_IMPLEMENTED
 R-015,T-OPS,Owner signs measured acceptance evidence and release criteria,Production acceptance requirements open,FINAL_ACCEPTANCE_REPORT.md,BLOCKED
-R-016,T-OPS,"Audit ownership, provider eligibility and zero-cost plan",GitHub existing session works; dedicated Cloudflare access and provider verification pending,docs/SECURE_HANDOVER.md,BLOCKED
+R-016,T-OPS,"Audit ownership, provider eligibility and zero-cost plan",GitHub authenticated and Cloudflare account approved with Free plans; hosted eligibility and billing evidence pending,docs/SECURE_HANDOVER.md,BLOCKED
 R-017,T-CHANGE,Review changes against approved constraints and release authority,Independent changes and explicit privacy steering recorded,EXECUTION_LOG.md,VERIFIED
 R-018,T-ID,"Exact display name, slug and tagline at named entry points","Exact public brand, slug and tagline displayed and checked",evidence/checkpoint_verification.txt,VERIFIED
 R-019,T-DATA,"Track scope, rights, access and evidence separately",34 source registry entries validated against qualified evidence,evidence/checkpoint_verification.txt,VERIFIED
 R-020,T-SCHEMA,"All required identity, units, venue, time, state, freshness and verification fields",Market price v1 and temporal contracts validated locally,evidence/checkpoint_verification.txt,VERIFIED
-R-021,T-SCHEMA / T-SCI,"Keep cutoff, vintages, horizons, versions, uncertainty, revisions, failures and outcomes","Immutable local issue and outcome linkage, target not elapsed and calibration pending",docs/FORECAST_EVALUATION.md,PARTIALLY_IMPLEMENTED
+R-021,T-SCHEMA / T-SCI,"Keep cutoff, vintages, horizons, versions, uncertainty, revisions, failures and outcomes","Immutable local issue and atomic batch scoring, prospective accuracy and calibration pending",docs/FORECAST_EVALUATION.md,PARTIALLY_IMPLEMENTED
 R-022,T-UTIL,"Rial, cross-rate, return, inflation, risk, data time and error metrics","Independent Decimal, rates, time and metrics regressions pass",evidence/checkpoint_verification.txt,VERIFIED
 R-023,T-USDT,"Reject unusable quotes, keep provenance and report non-executable indicative bands",Strict indicative math verified; real synchronized route and reopening fill absent,research/USDT_MARKET_SUSPENSION.md,PARTIALLY_IMPLEMENTED
 R-024,T-PIPE / T-LIVE,"Live WDI or evidenced blocker, retry and persisted evidence","WDI HTTPS, six records and raw payload digest verified",evidence/checkpoint_checks.json,VERIFIED
@@ -44,7 +44,7 @@ R-042,T-ANALYSIS,"Measure aligned sample, uncertainty and limitations",Baseline 
 R-043,T-SCHED,Recover from retrieval errors with persistent cursors and leases,Bounded local leases and incremental behavior; hosted scheduling and recovery pending,docs/INFRASTRUCTURE_COST.md,PARTIALLY_IMPLEMENTED
 R-044,T-CPI-BRIDGE,Verify CPI import metadata and report original-source access limitation,Original/secondary/comparative semantics and failed primary path verified,docs/NETWORK_ACCESS.md,VERIFIED
 R-045,T-ENV,Confirm execution surface and record project operations,"Windows terminal, same project files and Edge responsive GUI verified",docs/BASELINE_AUDIT.md,VERIFIED
-R-046,T-OPS / T-PRIVATE,Use authorized sign-in and isolate credential storage,Cloudflare and dedicated project identity require secure owner sign-in,docs/SECURE_HANDOVER.md,BLOCKED
+R-046,T-OPS / T-PRIVATE,Use authorized sign-in and isolate credential storage,Edge session and plans verified; deployment CLI grant and hosted owner access pending,docs/SECURE_HANDOVER.md,PARTIALLY_IMPLEMENTED
 R-047,T-ENV,Log routing observation and restore any changed state,Windscribe app detected and TLS measured; GUI did not expose VPN status and no switch was made,docs/NETWORK_ACCESS.md,PARTIALLY_IMPLEMENTED
 R-048,T-VISIBILITY,Verify repository PRIVATE and no unauthenticated hosted dashboard,Private GitHub visibility verified; local listener binds loopback,EXECUTION_LOG.md,VERIFIED
 R-049,T-OBSERVE,Record runtime origin checks cost and failures independently of the laptop,Seven-day operational window cannot begin until private deployment,docs/INFRASTRUCTURE_COST.md,BLOCKED

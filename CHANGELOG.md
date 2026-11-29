@@ -1,5 +1,11 @@
 # Change log
 
+## Checkpoint update · 2026-11-29
+
+- Verified full commit SHA pins in the active workflows and retained the original pin inventory as evidence.
+- Added atomic batch scoring for issued forecasts whose captured outcomes have arrived.
+- Required the configured Cloudflare Access application and owner identity on every archive Worker route.
+
 ## 0.2.0 · 2026-11-29
 
 - Added a local bilingual dashboard, private deterministic purchasing-power calculator, bounded research search, durable forecast ledger and USDT evidence review.

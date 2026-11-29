@@ -12,4 +12,10 @@ Validated and extracted the supplied Phase 0.2 archive. Input SHA-256 `871233e31
 - Created one empty GitHub repository, then changed it to private immediately upon the owner's later instruction, before sending project code. The private project branch and the checkpoint archive identify the source commit.
 - GitHub confirmed `main` on the private remote, with the first accepted implementation commit `e48860529596a7627e157f30a0c0771b18ca864e`. Dependabot alert enablement returned HTTP 204. Native branch protection returned HTTP 403 because this Free account keeps its repository private. The repository remains private and the plan remains Free. Hosted CI is available for qualified future runs. [GitHub branch protection](https://docs.github.com/rest/branches/branch-protection#update-branch-protection)
 
+## 2026-11-29 · CI, forecast scoring and private pilot preparation
+
+- Re-extracted and ran the authoritative baseline. All 100 tests passed. The supplied architecture digest matched the prior record.
+- Fixed the workflow verifier and checked the exact failing Dependabot revision. Added bounded forecast batch scoring with one SQLite transaction. Added the Worker audience and owner checks while keeping both route switches disabled.
+- The updated suites passed 121 Python, four recovery and five Worker tests. The local Wrangler checks authenticated only a simulated owner. The approved account showed both Free plans in Edge. [Re-verification record](evidence/continuation_verification.md)
+
 Resume using [current task](CURRENT_TASK.md), [next actions](NEXT_ACTIONS.md) and [recovery](docs/RECOVERY.md). For the exact revision use `git rev-parse HEAD` on the checkpoint branch. The official input is kept separately.
