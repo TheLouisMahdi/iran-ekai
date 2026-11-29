@@ -1,5 +1,6 @@
 import { unzipSync } from "fflate";
 import seed from "./official-seed.json" with { type: "json" };
+import { download, failureCode } from "./retrieval.mjs";
 
 const origin = "https://amar.org.ir";
 export const catalogUrl = origin + "/prices";
@@ -91,33 +92,6 @@ export function parseWorkbook(bytes, period) {
   return result;
 }
 
-async function download(url, limit, milliseconds, mime) {
-  const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(milliseconds),
-    headers: { "User-Agent": "iran-ekai-official-archive/1.0" } });
-  if (response.status !== 200 || !mime.test(response.headers.get("content-type") ?? "")) {
-    await response.body?.cancel();
-    throw new Error(`unexpected_origin_response_${response.status}`);
-  }
-  if (!response.body || Number(response.headers.get("content-length")) > limit) {
-    await response.body?.cancel();
-    throw new Error("origin_size_limit");
-  }
-  const reader = response.body.getReader();
-  const buffer = new Uint8Array(limit);
-  let length = 0;
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    if (length + value.length > limit) {
-      await reader.cancel();
-      throw new Error("origin_size_limit");
-    }
-    buffer.set(value, length);
-    length += value.length;
-  }
-  return buffer.subarray(0, length);
-}
-
 export async function collectOfficialCpi(now, downloadSource = download) {
   let stage = "catalog";
   try {
@@ -127,13 +101,14 @@ export async function collectOfficialCpi(now, downloadSource = download) {
     try {
       catalog = await readCatalog(sourceCatalog);
     } catch (error) {
-      if (error?.message !== "unexpected_origin_response_525") throw error;
+      if (!/^unexpected_origin_response_52[56]$/.test(error?.message ?? "")) throw error;
       sourceCatalog = alternateCatalogUrl;
       try {
         catalog = await readCatalog(sourceCatalog);
       } catch (alternateError) {
-        if (alternateError?.message === "unexpected_origin_response_525") {
-          throw new Error("both_official_hosts_tls_525");
+        if (/^unexpected_origin_response_52[56]$/.test(alternateError?.message ?? "")) {
+          return { stage, failure: "both_official_hosts_tls", primary: failureCode(error),
+            alternate: failureCode(alternateError) };
         }
         throw alternateError;
       }
@@ -155,9 +130,7 @@ export async function collectOfficialCpi(now, downloadSource = download) {
       verification: "validated_official_workbook",
     } };
   } catch (error) {
-    const failure = error instanceof Error && /^[a-z_]+(?:[0-9]{3})?$/.test(error.message)
-      ? error.message : error?.name === "TimeoutError" ? "timed_out" : "source_unavailable_or_invalid";
-    return { stage, failure };
+    return { stage, failure: failureCode(error) };
   }
 }
 
@@ -202,6 +175,10 @@ export class OfficialCpiArchive {
       attempt.status = "unavailable";
       attempt.stage = result.stage ?? "validation";
       attempt.reason = result.failure ?? "source_version_regressed";
+      if (result.primary && result.alternate) {
+        attempt.primary = result.primary;
+        attempt.alternate = result.alternate;
+      }
     }
     await this.storage.put(records);
     return attempt;

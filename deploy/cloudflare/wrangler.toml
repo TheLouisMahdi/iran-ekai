@@ -9,9 +9,17 @@ upload_source_maps = false
 type = "durable-object"
 storage = "sqlite"
 
+[exports.MarketQuoteArchive]
+type = "durable-object"
+storage = "sqlite"
+
 [[durable_objects.bindings]]
 name = "OFFICIAL_CPI"
 class_name = "OfficialCpiArchive"
 
+[[durable_objects.bindings]]
+name = "MARKET_QUOTES"
+class_name = "MarketQuoteArchive"
+
 [triggers]
-crons = ["17 */6 * * *"]
+crons = ["17 */6 * * *", "* * * * *"]

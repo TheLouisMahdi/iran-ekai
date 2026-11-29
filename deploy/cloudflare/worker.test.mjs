@@ -13,7 +13,7 @@ function request(path, init, env = bindings, context = owner) {
 
 test("every endpoint denies requests without the configured owner and Access audience", async () => {
   const headers = { "Cf-Access-Authenticated-User-Email": bindings.OWNER_ACCESS_EMAIL };
-  for (const path of ["/", "/fa", "/style.css", "/healthz", "/snapshot.json", "/official-cpi.json"]) {
+  for (const path of ["/", "/fa", "/style.css", "/healthz", "/snapshot.json", "/official-cpi.json", "/markets.json", "/markets.js"]) {
     const denied = await request(path, { headers }, bindings, {});
     assert.equal(denied.status, 403);
     assert.equal(await denied.text(), "Access required\n");
@@ -64,7 +64,9 @@ test("English and Persian render the same public values with direction and citat
     assert.ok(html.includes(`<html lang="${lang}" dir="${dir}">`));
     assert.ok(html.includes("42.1712244965444"));
     assert.match(html, /href="https:\/\/api\.worldbank\.org\//);
-    assert.doesNotMatch(html, /<script|<form/);
+    assert.doesNotMatch(html, /<form/);
+    assert.deepEqual(html.match(/<script[^>]*>/g), ['<script src="/markets.js" defer>']);
+    assert.match(result.headers.get("Content-Security-Policy"), /script-src 'self'; connect-src 'self'/);
   }
   assert.match((await request("/style.css")).headers.get("Content-Type"), /^text\/css/);
 });
@@ -95,4 +97,11 @@ test("official CPI is labeled and separate from the comparative archive", async 
   assert.match(persian, /مرکز آمار ایران/);
   assert.ok(english.indexOf("official-title") < english.indexOf("snapshot-title"));
   assert.equal((await request("/official-cpi.json", { method: "POST" })).status, 405);
+});
+
+test("the private market endpoint and first-party refresh script are read-only", async () => {
+  const state = await (await request("/markets.json")).json();
+  assert.deepEqual(state, { quotes: {}, providers: {} });
+  assert.match((await request("/markets.js")).headers.get("Content-Type"), /^text\/javascript/);
+  assert.equal((await request("/markets.json", { method: "POST" })).status, 405);
 });
