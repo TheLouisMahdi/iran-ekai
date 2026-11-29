@@ -53,7 +53,49 @@
     "spoofed_email_header_status": 302
   },
   "owner_verification": {
-    "status": "awaiting_owner_sign_in"
+    "status": "verified",
+    "checked_at": "2026-11-29T16:57:03.687173+00:00",
+    "session": "owner-authenticated Microsoft Edge",
+    "pages": [
+      {
+        "path": "/",
+        "lang": "en",
+        "direction": "ltr",
+        "records": 6,
+        "matches_hosted_json": true,
+        "source_link_verified": true
+      },
+      {
+        "path": "/fa",
+        "lang": "fa",
+        "direction": "rtl",
+        "records": 6,
+        "matches_hosted_json": true,
+        "source_link_verified": true
+      }
+    ],
+    "snapshot": {
+      "path": "/snapshot.json",
+      "matching_fields": 15,
+      "matches_committed_snapshot": true,
+      "original_capture_sha256_matches": true,
+      "observation_years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "scope": "comparative_archive",
+      "revision": "2026-11-11",
+      "payload_sha256": "db323a3b46a053fd3d7de5afaa964a8d5fed0240406670b27fb3db3e1185ce54"
+    },
+    "health": {
+      "path": "/healthz",
+      "status": "ok",
+      "upstream_probed": false
+    }
   },
   "observed_billing": "not_measured",
   "production_acceptance": "open"

@@ -23,6 +23,6 @@ Validated and extracted the supplied Phase 0.2 archive. Input SHA-256 `871233e31
 ## 2026-11-29 · Hosted archive deployment
 
 - Used the encrypted, Worker-scoped credential to upload the reviewed archive from commit `9ae535a` and assign 100% of traffic to the uploaded version. Verified the two encrypted bindings and disabled preview URLs through the Worker API.
-- A fresh unauthenticated HTTPS session received a Cloudflare Access redirect on all six paths. The check with a client-supplied email header was also redirected. Requested owner sign-in to verify the live archive responses. [Deployment receipt](evidence/hosted_archive_pilot.json)
+- A fresh unauthenticated HTTPS session received a Cloudflare Access redirect on all six paths. The check with a client-supplied email header was also redirected. The signed-in owner session verified both language pages, Persian RTL and the archive health response. All six visible rows agreed across both languages and the JSON response. All 15 JSON fields matched the committed snapshot. [Deployment receipt](evidence/hosted_archive_pilot.json)
 
 Resume using [current task](CURRENT_TASK.md), [next actions](NEXT_ACTIONS.md) and [recovery](docs/RECOVERY.md). For the exact revision use `git rev-parse HEAD` on the checkpoint branch. The official input is kept separately.
