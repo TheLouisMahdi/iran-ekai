@@ -40,6 +40,8 @@ test("domestic polling is bounded and unavailable providers keep the last verifi
   const archive = new MarketQuoteArchive({ storage: {
     get: async key => memory.get(key),
     put: async (key, value) => memory.set(key, value),
+    list: async ({ prefix, end }) => new Map([...memory].filter(([key]) => key.startsWith(prefix) && (!end || key < end))),
+    delete: async keys => keys.map(key => memory.delete(key)),
   } });
   t.mock.method(Date, "now", () => now);
   let available = true;
@@ -58,4 +60,9 @@ test("domestic polling is bounded and unavailable providers keep the last verifi
   assert.equal(next.nerkhara.slot, now);
   assert.equal(next["gold-api.com"].reason, "unexpected_origin_response_503");
   assert.equal(memory.get("state").quotes.xau.value, gold.price);
+  const report = await archive.fetch(new Request("https://market.test/history"));
+  const days = await report.json();
+  assert.equal(days.length, 1);
+  assert.equal(days[0].day, "2026-11-29");
+  assert.equal(days[0].quotes.usd.value, local.items[0].price);
 });

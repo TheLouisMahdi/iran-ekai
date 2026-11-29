@@ -7,6 +7,8 @@ The verified checkpoint provides a local Persian and English dashboard, an attri
 
 The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
 
+The owner-only economic chat and daily market archive are available in the Worker code. Deployment and GitHub Pages activation are tracked separately. [Chat, Pages and release checks](docs/CHAT_AND_PAGES.md)
+
 ## Start the dashboard
 
 After setup, run the following commands from the repository root. The listener is bound to your own computer.
