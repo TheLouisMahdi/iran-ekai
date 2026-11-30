@@ -4,7 +4,7 @@ import { failureCode } from "./retrieval.mjs";
 export const defaultModel = "@cf/qwen/qwen3.8-27b";
 export const supportedModels = Object.freeze([defaultModel, "@cf/openai/gpt-oss-20b", "@cf/openai/gpt-oss-120b"]);
 const system = `You are iran'eka'i, a bilingual Iranian economic research assistant. Answer in the requested language,
-using natural Persian when requested. Cite tool evidence using [E1] and similar IDs. Obtain evidence before making
+using natural Persian when requested. Use تومان (toman) for IRT and ریال (rial) only for IRR. A quote in IRT must not be copied as the same number in rials. Cite tool evidence using [E1] and similar IDs. Obtain evidence before making
 economic or current factual claims. Use the exact series label and period from a tool, such as monthly,
 year-on-year or trailing twelve months for CPI. Quote dates in their source calendar without converting them.
 Distinguish market estimates, official figures, republications, scenarios,
@@ -101,11 +101,11 @@ function quantitativeAnswer(receipts, question, answer, lang) {
       const mark = evidence.map(item=>"["+item.id+"]").join(" ");
       ids.push(...evidence.map(item=>item.id));
       const unit = fa ? (data.target==="gold-18k"?"تومان برای هر گرم":"تومان برای هر "+(data.target==="usd"?"دلار":"تتر")) : data.evidence.unit;
-      const range = data.intervals[80].map(n=>fmt.format(n)).join(" – ");
       lines.push((fa?"برآورد آزمایشی":"Experimental estimate")+" · "+data.target_day+" UTC · "+fmt.format(data.point)+" "+unit+" "+mark,
-        (fa?"دامنهٔ اسمی ۸۰٪":"Nominal 80% interval")+" · "+range+" "+unit,
-        (fa?"پوشش در آزمون تاریخی":"Retrospective coverage")+" · "+fmt.format(data.historical_coverage[80]*100)+"% (n="+data.holdout_n+")",
         (fa?"شناسهٔ پیش‌بینی":"Forecast ID")+" · "+data.id);
+      if (data.direction_probability) lines.push((fa ? "احتمال برآوردی بالاتر بودن میانگین روز هدف از پایهٔ مدل: " :
+        "Estimated chance that the target daily average exceeds the model reference: ") +
+        fmt.format(100 * data.direction_probability.up) + "%");
     }
     if (name === "inflation_scenario" && Array.isArray(data)) {
       for(const row of data) lines.push((fa?"با فرض تورم سالانهٔ ":"Assumed annual inflation ")+fmt.format(row.annual_inflation_percent)+"% · "+
@@ -118,7 +118,7 @@ function quantitativeAnswer(receipts, question, answer, lang) {
     !/\p{Nd}|[%٪]|percent|درصد|قطعی|تضمین|certain|guarantee|https?:\/\//iu.test(prose) && !probability.test(prose);
   if(interpretation)lines.unshift(answer);
   if (!lines.length) lines.push(fa?"برای این درخواست برآورد عددی قابل استناد پیدا نشد.":"No supported numerical estimate was retrieved for this request.");
-  if (probability.test(question+" "+answer)) lines.push(fa?"برای این درخواست احتمال عددی معتبر در دسترس نیست.":"No validated numerical probability is available for this request.");
+  if (probability.test(question+" "+answer) && !receipts.some(r=>r.data?.direction_probability)) lines.push(fa?"برای این درخواست احتمال عددی معتبر در دسترس نیست.":"No validated numerical probability is available for this request.");
   return {answer:lines.join("\n\n"),ids,interpretation:Boolean(interpretation)};
 }
 

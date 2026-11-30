@@ -23,3 +23,14 @@ class_name = "GuestBudget"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["GuestBudget"]
+
+[[durable_objects.bindings]]
+name = "GUEST_FORECAST"
+class_name = "GuestForecast"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["GuestForecast"]
+
+[triggers]
+crons = ["20 1,9,17 * * *"]

@@ -1,3 +1,4 @@
+import { forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
 import { answerQuestion } from "./assistant.mjs";
 import { runAgent, workersInference } from "./agent.mjs";
 import { tehranDay } from "./market-quotes.mjs";
@@ -18,9 +19,11 @@ async function archiveJson(env, path, payload) {
   return response.json();
 }
 
-export async function answerWithIntelligence(env, question, sources, { useModel, search }) {
-  const fallback = async reason => ({ ...await answerQuestion(question, sources),
-    ...(reason && { fallback_reason: reason }) });
+export async function answerWithIntelligence(env, question, sources, { useModel, search, recent = [], savedTopic = null }) {
+  const structured = history => forecastAnswer(question.question, question.lang, sources, history, question.context, savedTopic);
+  const topic = history => conversationTopic(question.question, history, question.context, savedTopic);
+  const fallback = async reason => ({ ...((await structured(recent)) ?? await answerQuestion(question, sources)),
+    forecast_context: topic(recent), ...(reason && { fallback_reason: reason }) });
   if (!useModel) return fallback();
   const inference = ownerInferenceEnabled(env) && workersInference(env.AI, env.INTELLIGENCE_MODEL);
   if (!inference) return fallback("inference_disabled");
@@ -35,8 +38,10 @@ export async function answerWithIntelligence(env, question, sources, { useModel,
   let result;
   let stored;
   try {
-    result = await runAgent({ inference, question: question.question, lang: question.lang, history: claim.history,
+    const history = recent.length ? recent : claim.history;
+    result = await structured(history) ?? await runAgent({ inference, question: question.question, lang: question.lang, history,
       sources: { ...sources, search, forecasts: () => archiveJson(env, "/forecasts") } });
+    result.forecast_context = topic(history);
   } catch {
     result = await fallback("hosted_inference_failed").catch(() => ({ method: "unavailable" }));
   } finally {
@@ -45,7 +50,7 @@ export async function answerWithIntelligence(env, question, sources, { useModel,
     } }).catch(() => null);
   }
   if (result.method === "unavailable") throw new Error("evidence_unavailable");
-  if (["llm","tool_receipt"].includes(result.method) && stored?.status !== "stored") return fallback("memory_unavailable");
+  if (["llm","tool_receipt","forecast_analysis"].includes(result.method) && stored?.status !== "stored") return fallback("memory_unavailable");
   return result;
 }
 
