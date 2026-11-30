@@ -25,7 +25,7 @@ export function dailyMarketSample(state, now) {
   return { day, sampled_at: new Date(now).toISOString(), kind: "scheduled_indicative_sample", quotes };
 }
 
-async function collectMarketSource(url, parse) {
+export async function collectMarketSource(url, parse) {
   const payload = await download(url, 200_000, 8_000, jsonMime);
   return parse(JSON.parse(decoder.decode(payload)), Date.now());
 }

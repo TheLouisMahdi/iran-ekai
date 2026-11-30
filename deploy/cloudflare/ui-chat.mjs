@@ -1,7 +1,7 @@
 import { escape, icon, shell } from "./ui-shell.mjs";
 import { marketPanel } from "./ui-market.mjs";
 
-export function chatPage(lang, hostedModel, markets) {
+export function chatPage(lang, hostedModel, markets, options = {}) {
   const fa = lang === "fa";
   const title = fa ? "دستیار اقتصادی" : "Economic assistant";
   const question = fa ? "سؤال شما" : "Your question";
@@ -28,7 +28,8 @@ export function chatPage(lang, hostedModel, markets) {
         <div class="chat-scroll" tabindex="0" role="region" aria-label="${fa ? "گفت‌وگو" : "Conversation"}">
           <ol id="transcript" role="log" aria-live="polite"></ol>
         </div>
-        <form id="chat-form" method="post" action="/api/chat">
+        <form id="chat-form" method="post" action="${escape(options.endpoint ?? "/api/chat")}"${options.endpoint ? ' data-guest="true"' : ""}>
+          ${options.endpoint ? `<p class="evidence-note">${fa ? "Cloudflare پیام‌ها را پردازش می‌کند. سابقهٔ مهمان فقط در این تب است." : "Cloudflare processes messages. Guest history stays in this tab."}</p>` : ""}
           <p id="chat-status" role="status"></p>
           <div class="composer">
             <label class="sr-only" for="question">${question}</label>
@@ -37,10 +38,10 @@ export function chatPage(lang, hostedModel, markets) {
           </div>
         </form>
       </section>
-      ${marketPanel(lang, markets, { compact: true })}
+      ${marketPanel(lang, markets, { compact: true, quoteUrl: options.quoteUrl })}
     </div>
     <template id="assistant-avatar">${icon("assistant")}</template>
     <template id="user-avatar">${icon("user")}</template>
     <template id="source-icon">${icon("link")}</template>`,
-    ["/ui/markdown.js", "/ui/math.js", "/chat.js", "/markets.js"]);
+    options.scripts ?? ["/ui/markdown.js", "/ui/math.js", "/chat.js", "/markets.js"], options);
 }
