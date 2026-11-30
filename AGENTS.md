@@ -28,7 +28,9 @@ Product `iran'eka'i` | Technical identifier `iran-ekai` | Intelligence Beyond Ec
 - D-022 Authorized Windscribe connection diagnostics within provider rules.
 - D-023 Keep the GitHub repository and deployment private for now.
 
-D-023 supersedes the original public visibility provision of D-012. The owner prioritizes keeping the repository private and authorizes public visibility as a fallback if GitHub Pages cannot be enabled privately. Verify the blocker and audit release history and evidence for public disclosure before changing visibility. Pages publishes only approved static assets. Owner features and data remain private.
+On 2026-11-30 the owner made the repository public and authorized the public market website. GitHub Pages serves public data and static assets. The existing Cloudflare owner workspace, assistant, history and financial profiles require owner authentication.
+
+Historical decision: D-023 superseded the original public visibility provision of D-012. The owner previously prioritized keeping the repository private and authorized public visibility as a fallback if GitHub Pages cannot be enabled privately. Verify the blocker and audit release history and evidence for public disclosure before changing visibility. Pages publishes only approved static assets. Owner features and data remain private.
 
 ## Engineering rules
 

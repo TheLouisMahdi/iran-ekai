@@ -8,7 +8,7 @@ const keys = { usd: "usd", eur: "eur", usdt: "usdt", "gold-18k": "gold" };
 const unit = (fa, id) => id === "xau" ? (fa ? "دلار" : "USD") : (fa ? "تومان" : "Toman");
 const number = lang => new Intl.NumberFormat(lang, { maximumFractionDigits: 4 });
 
-export function marketPanel(lang, { quotes, providers }, { compact = false } = {}) {
+export function marketPanel(lang, { quotes, providers }, { compact = false, quoteUrl = "/markets.json" } = {}) {
   const fa = lang === "fa";
   const format = number(lang);
   const clock = new Intl.DateTimeFormat(lang, { timeZone: "Asia/Tehran", dateStyle: "short", timeStyle: "medium" });
@@ -46,12 +46,12 @@ export function marketPanel(lang, { quotes, providers }, { compact = false } = {
         <p>${fa ? "قیمت‌های داخلی برآورد بازار آزادند." : "Domestic prices are indicative free-market estimates."}</p>
         <ul><li><a href="https://nerkhara.com" dir="ltr">NerkhAra</a> · <span data-provider-status="nerkhara">${provider("nerkhara")}</span></li>
         <li><a href="https://gold-api.com" dir="ltr">Gold API</a> · <span data-provider-status="gold-api.com">${provider("gold-api.com")}</span></li></ul>
-        <a href="/markets.json">${fa ? "داده‌های قیمت" : "Quote data"}</a>
+        <a href="${escape(quoteUrl)}">${fa ? "داده‌های قیمت" : "Quote data"}</a>
       </details>
     </article></section>`;
 }
 
-export function referenceHistory(lang) {
+export function referenceHistory(lang, dataUrl = "/snapshot.json") {
   const fa = lang === "fa";
   const title = fa ? "تورم سالانه قیمت مصرف‌کننده در ایران" : "Iran’s annual consumer price inflation";
   const percent = fa ? "درصد" : "%";
@@ -70,7 +70,7 @@ export function referenceHistory(lang) {
       <p class="source-meta">${fa ? "نسخهٔ داده" : "Dataset revision"} <bdi>${escape(snapshot.revision)}</bdi></p>
       <footer class="source-links"><a href="${escape(snapshot.citation_url)}">${fa ? "بانک جهانی" : "World Bank"}</a>
         <a href="${escape(snapshot.license_url)}">${escape(snapshot.license)}</a>
-        <a href="/snapshot.json">${fa ? "دریافت داده JSON" : "Download JSON"}</a></footer>
+        <a href="${escape(dataUrl)}">${fa ? "دریافت داده JSON" : "Download JSON"}</a></footer>
     </details></article>`;
 }
 

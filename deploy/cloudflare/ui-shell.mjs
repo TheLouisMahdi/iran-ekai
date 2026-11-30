@@ -26,20 +26,21 @@ const pages = {
   workspace: { en: ["/en/owner", "Workspace"], fa: ["/owner", "فضای کار"] },
 };
 
-export function shell(lang, current, title, content, scripts = []) {
+export function shell(lang, current, title, content, scripts = [], { routes = pages, stylesheet = "/style.css", modules = false, csp } = {}) {
   const fa = lang === "fa";
   const other = fa ? "en" : "fa";
   return `<!doctype html><html lang="${lang}" dir="${fa ? "rtl" : "ltr"}"><head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    ${csp ? `<meta http-equiv="Content-Security-Policy" content="${escape(csp)}">` : ""}
     <meta name="theme-color" content="#273A45"><title>${escape(title)} | iran'eka'i</title>
-    <link rel="stylesheet" href="/style.css">
-    ${scripts.map(path => `<script src="${path}" defer></script>`).join("")}
+    <link rel="stylesheet" href="${escape(stylesheet)}">
+    ${scripts.map(path => `<script src="${path}"${modules ? ' type="module"' : " defer"}></script>`).join("")}
     </head><body><a class="skip" href="#main">${fa ? "رفتن به محتوا" : "Skip to content"}</a>
     <header class="site-header"><div class="header-inner">
-      <a class="brand" href="${pages.markets[lang][0]}" lang="en" dir="ltr">iran'eka'i</a>
+      <a class="brand" href="${routes.markets[lang][0]}" lang="en" dir="ltr">iran'eka'i</a>
       <nav class="site-nav" aria-label="${fa ? "ناوبری اصلی" : "Main navigation"}">
-      ${Object.entries(pages).map(([key, routes]) => `<a href="${routes[lang][0]}"${key === current ? ' aria-current="page"' : ""}>${icon(key)}<span>${routes[lang][1]}</span></a>`).join("")}</nav>
-      <a class="language" href="${pages[current][other][0]}" hreflang="${other}" lang="${other}" dir="${fa ? "ltr" : "rtl"}">${fa ? "English" : "فارسی"}</a>
+      ${Object.entries(routes).map(([key, routes]) => `<a href="${routes[lang][0]}"${key === current ? ' aria-current="page"' : ""}>${icon(key)}<span>${routes[lang][1]}</span></a>`).join("")}</nav>
+      <a class="language" href="${routes[current][other][0]}" hreflang="${other}" lang="${other}" dir="${fa ? "ltr" : "rtl"}">${fa ? "English" : "فارسی"}</a>
     </div></header><main id="main" class="app ${current}-page">${content}</main></body></html>`;
 }
 
