@@ -1,5 +1,5 @@
 {
-  "created": "2026-11-30T11:10:52.639905Z",
+  "created": "2026-11-30T11:34:53.623573Z",
   "schedules": [
     "* * * * *",
     "17 */6 * * *"
@@ -8,7 +8,7 @@
     "AUTONOMOUS_RESEARCH_ENABLED=1",
     "OWNER_LLM_ENABLED=1"
   ],
-  "version": "a046b990-70fc-4e94-94d3-fb7f04a8494f",
+  "version": "ad68425a-f3be-4c80-a200-d6a1ee15a0d1",
   "namespace_ids": [
     "INTELLIGENCE=1c356f65738f4edbb351eaeeda1f990c",
     "MARKET_QUOTES=7da8626e14f9429c9125196960c45672",
@@ -20,6 +20,7 @@
   ],
   "percent": 100,
   "intermediate_version": "d4777ed7-57aa-49fe-bae4-5c676dfb38bd",
-  "runtime_commit": "8831eaec7177fca180f2d6af2902a89b68350541",
-  "startup_ms": 18
+  "runtime_commit": "fec79b62456d533aa47504f89ba69766f96b77fd",
+  "startup_ms": 14,
+  "evaluation_release": "a046b990-70fc-4e94-94d3-fb7f04a8494f"
 }

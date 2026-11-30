@@ -1,6 +1,10 @@
 # Project state
 
-## Operational checkpoint
+## Current production state
+
+The private Worker serves the owner workspace, native AI tools, research, persistent memory, scheduled forecasting, separately scored uncertainty trials and a private synthetic evaluation cohort. Cloudflare stores operational state in three SQLite Durable Objects. The local workbench remains optional. See [current acceptance and runtime version](UPDATED_FINAL_ACCEPTANCE_REPORT.md) and the [independent audit](INDEPENDENT_AUDIT.md).
+
+## Earlier operational checkpoint
 
 **CONFIRMED**  
 The local bilingual dashboard, scoped research retrieval, forecast ledger, USDT review, optional owner calculator and SQLite recovery are implemented. The private hosted dashboard collected 14 Iranian market estimates and the world gold spot reference on Cloudflare Free. Both languages show the rates, source timestamps and freshness. The hosted archive checks national CPI every six hours. After the official origin returned TLS errors, the fallback captured four Mehr 1405 figures from Mehr News Agency and matched them to the last verified original SCI release. D-023 governs private visibility. The baseline passed 100 tests when re-extracted. The updated checkpoint passed 121 Python, four recovery and 17 Worker tests. [Market refresh](docs/MARKET_REFRESH.md) · [CPI rollout evidence](evidence/official_cpi_refresh.json)

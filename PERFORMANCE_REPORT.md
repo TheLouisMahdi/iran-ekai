@@ -1,5 +1,9 @@
 # Forecast performance
 
+The independent audit measured the daily issue path on identical source bytes, end-to-end browser navigation and directly reported provider CPU. The local job improved, while the same live USD lookup was slower in the small observational sample. [Before and after](INDEPENDENT_AUDIT.md) · [Replay timings](evidence/audit-workstation-performance.json) · [Provider analytics](evidence/audit-worker-usage.json)
+
+## Previous forecast release
+
 On November 30, 2026, one authenticated Edge session repeatedly navigated to the private production ledger containing 15 issues. Measurements include browser automation, navigation and waiting for the rendered JSON node. The warm Durable Object caches owner-gated reads for 30 seconds and invalidates on updates. HTTP responses remain private and no-store.
 
 | Path | N | P50 | P95 | P99 |

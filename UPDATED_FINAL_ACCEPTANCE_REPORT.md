@@ -1,4 +1,13 @@
-# Forecast release acceptance · 2026-11-30
+# Independent production acceptance · 30 November 2026
+
+**Release verified in a limited production scope. Full acceptance is pending.** Runtime source `fec79b62456d533aa47504f89ba69766f96b77fd` is serving at 100% on Cloudflare as `ad68425a-f3be-4c80-a200-d6a1ee15a0d1`. Cloudflare reported 14 ms Worker startup. All three SQLite Durable Object namespaces, both cron expressions, both enabled AI flags and the owner Access configuration were retained.
+
+Local verification passed 121 Python tests, four recovery tests and 57 Worker tests. The runtime source passed CI on Ubuntu and Windows with Python 3.11 and 3.12. Authenticated release checks in this rollout covered 15 existing issues, 15 separately timestamped trial distributions, 48 viewport/language/page combinations, missing data, a sourced scenario assumption and exhausted quota. The new 100-question hosted Persian cohort had zero completed cases at the last authenticated read. The authenticated Edge checks were made on the preceding audit builds d4777ed7 and a046b990. The final fec79b6 build added numeric/source validation and bilingual CBI context, passed all four CI jobs and was confirmed through Cloudflare’s production control plane. A fresh authenticated UI smoke on that last build was interrupted by the busy desktop browser helper.
+
+Seven days of operations, a physically witnessed laptop-off drill, project-attributable period charges, a new held-out prospective forecast cohort, a hosted restore drill, comprehensive domestic data and deeper autonomous research remain open. [Independent audit](INDEPENDENT_AUDIT.md) · [Live acceptance evidence](evidence/audit-live-acceptance.json) · [Release metadata](evidence/audit-production-deployment.json) · [Requirement-by-requirement status](UPDATED_REQUIREMENTS_MATRIX.csv)
+
+## Previous forecast release
+
 
 The owner-authenticated Worker issued 15 experimental forecasts before their target periods and retained them across two releases. Each received an immutable ID. The first target is the December 1 UTC daily mean. Earliest scoring requires a subsequently received source vintage after that UTC day closes. No mature prospective outcome existed at release verification.
 
