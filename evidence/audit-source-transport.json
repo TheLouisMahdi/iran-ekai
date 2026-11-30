@@ -1,0 +1,237 @@
+{
+  "method": "HEAD manual redirects from audit workstation",
+  "checked": [
+    {
+      "source_id": "academic-sid",
+      "url": "https://www.sid.ir/",
+      "at": "2026-11-30T10:51:41.233Z",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "source_id": "bama",
+      "url": "https://bama.ir/",
+      "at": "2026-11-30T10:51:46.219Z",
+      "status": 200,
+      "mime": "text/html;charset=utf-8"
+    },
+    {
+      "source_id": "bitpin",
+      "url": "https://api.bitpin.ir/api/v1/mth/matches/USDT_IRT/",
+      "at": "2026-11-30T10:51:44.150Z",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "source_id": "bonbast",
+      "url": "https://www.bonbast.com/",
+      "at": "2026-11-30T10:51:32.421Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "central-bank-iran",
+      "url": "https://www.cbi.ir/ExRates/rates_fa.aspx",
+      "at": "2026-11-30T10:51:31.715Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "central-bank-uae",
+      "url": "https://centralbank.ae/umbraco/Surface/Exchange/GetExchangeRateAllCurrencyDate?dateTime=2026-11-27",
+      "at": "2026-11-30T10:51:42.468Z",
+      "status": 404,
+      "mime": null
+    },
+    {
+      "source_id": "codal",
+      "url": "https://www.codal.ir/",
+      "at": "2026-11-30T10:51:33.310Z",
+      "error": "TimeoutError"
+    },
+    {
+      "source_id": "coinbase-usdt-usd",
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/ticker",
+      "at": "2026-11-30T10:51:42.558Z",
+      "status": 200,
+      "mime": "application/json; charset=utf-8"
+    },
+    {
+      "source_id": "crossref-works",
+      "url": "https://api.crossref.org/works?query=Iran%20economy&rows=1",
+      "at": "2026-11-30T10:51:41.402Z",
+      "status": 405,
+      "mime": "text/plain;charset=utf-8"
+    },
+    {
+      "source_id": "digikala",
+      "url": "https://www.digikala.com/",
+      "at": "2026-11-30T10:51:45.647Z",
+      "status": 200,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "divar",
+      "url": "https://divar.ir/",
+      "at": "2026-11-30T10:51:45.672Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "imf-weo",
+      "url": "https://data.imf.org/en/datasets/IMF.RES%3AWEO",
+      "at": "2026-11-30T10:51:39.812Z",
+      "status": 403,
+      "mime": "text/html"
+    },
+    {
+      "source_id": "iran-exchange-center",
+      "url": "https://www.ice.ir/",
+      "at": "2026-11-30T10:51:44.765Z",
+      "status": 403,
+      "mime": "text/html"
+    },
+    {
+      "source_id": "iran-mercantile-exchange",
+      "url": "https://dataapi.ime.co.ir/api/CDC/CDCContracts",
+      "at": "2026-11-30T10:51:44.488Z",
+      "error": "TimeoutError"
+    },
+    {
+      "source_id": "irna",
+      "url": "https://www.irna.ir/",
+      "at": "2026-11-30T10:51:41.149Z",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "source_id": "lbma-gold",
+      "url": "https://www.lbma.org.uk/prices-and-data/lbma-gold-price",
+      "at": "2026-11-30T10:51:43.031Z",
+      "status": 200,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "majlis-research",
+      "url": "https://rc.majlis.ir/",
+      "at": "2026-11-30T10:51:33.698Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "source_id": "mehr-sci-cpi",
+      "url": "https://www.mehrnews.com/news/6992806/%D9%86%D8%B1%D8%AE-%D8%AA%D9%88%D8%B1%D9%85-%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D9%85%D9%87%D8%B1%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%DB%B7%DB%B6-%DB%B8-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%B1%D8%B3%DB%8C%D8%AF",
+      "at": "2026-11-30T10:51:43.076Z",
+      "status": 200,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "nerkhara",
+      "url": "https://nerkhara.com/api/v1/latest/usd.json",
+      "at": "2026-11-30T10:51:43.585Z",
+      "status": 200,
+      "mime": "application/json; charset=utf-8"
+    },
+    {
+      "source_id": "nobitex",
+      "url": "https://apiv2.nobitex.ir/v2/trades/USDTIRT",
+      "at": "2026-11-30T10:51:32.444Z",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "source_id": "nobitex-announcements",
+      "url": "https://t.me/s/NobitexMarket",
+      "at": "2026-11-30T10:51:41.912Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "opec-asb",
+      "url": "https://publications.opec.org/asb",
+      "at": "2026-11-30T10:51:40.802Z",
+      "status": 403,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "planning-budget-org",
+      "url": "https://www.mporg.ir/",
+      "at": "2026-11-30T10:51:34.195Z",
+      "error": "TimeoutError"
+    },
+    {
+      "source_id": "statistical-center-iran",
+      "url": "https://amar.org.ir/",
+      "at": "2026-11-30T10:51:31.785Z",
+      "error": "ECONNRESET"
+    },
+    {
+      "source_id": "tabdeal",
+      "url": "https://api1.tabdeal.org/r/api/v1/trades?symbol=USDTIRT",
+      "at": "2026-11-30T10:51:43.885Z",
+      "status": 405,
+      "mime": "application/json"
+    },
+    {
+      "source_id": "tabdeal-announcements",
+      "url": "https://t.me/s/tabdealplatform?before=10338",
+      "at": "2026-11-30T10:51:42.374Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "tgju",
+      "url": "https://www.tgju.org/",
+      "at": "2026-11-30T10:51:31.787Z",
+      "status": 200,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "torob",
+      "url": "https://torob.com/",
+      "at": "2026-11-30T10:51:45.019Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "tsetmc",
+      "url": "https://www.tsetmc.com/",
+      "at": "2026-11-30T10:51:33.313Z",
+      "error": "TimeoutError"
+    },
+    {
+      "source_id": "us-eia",
+      "url": "https://www.eia.gov/international/analysis/country/IRN",
+      "at": "2026-11-30T10:51:40.701Z",
+      "status": 503,
+      "mime": "text/html"
+    },
+    {
+      "source_id": "us-ofac",
+      "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/iran-sanctions",
+      "at": "2026-11-30T10:51:40.376Z",
+      "status": 200,
+      "mime": "text/html; charset=UTF-8"
+    },
+    {
+      "source_id": "wallex",
+      "url": "https://api.wallex.ir/v1/trades?symbol=USDTTMN",
+      "at": "2026-11-30T10:51:33.017Z",
+      "status": 200,
+      "mime": "application/json; charset=utf-8"
+    },
+    {
+      "source_id": "wallex-announcements",
+      "url": "https://t.me/wallexchange/4964",
+      "at": "2026-11-30T10:51:41.914Z",
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "source_id": "worldbank-wdi",
+      "url": "https://api.worldbank.org/v2/country/IRN/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2025&per_page=100",
+      "at": "2026-11-30T10:51:39.819Z",
+      "status": 200,
+      "mime": "application/json;charset=utf-8"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import { indicativeTether } from "./prediction-context.mjs";
-import { selectPrediction } from "./prediction-service.mjs";
+import { selectPrediction, compactPrediction } from "./prediction-service.mjs";
 import { conditionalPurchasingPower } from "./prediction-core.mjs";
 import events from "../../data/phase02/iran-events.json" with { type: "json" };
 import snapshot from "./snapshot.json" with { type: "json" };
 import brent from "./brent-monthly.json" with { type: "json" };
 import { instruments } from "./market-quotes.mjs";
 import { marketSources } from "./assistant.mjs";
-import { searchNews } from "./research-search.mjs";
+import { searchNews, readDomesticArticle } from "./research-search.mjs";
 import { failureCode } from "./retrieval.mjs";
 import { months } from "./persian.mjs";
 
@@ -62,6 +62,10 @@ function brentWindow(from, to) {
 }
 
 export const mechanisms = {
+  cbi_remittance: {mechanism:"The CBI table reports the remittance rate based on the previous working day in the exchange centre remittance hall.",
+    alternative:"Composition and timing of the trades can shift the published rate even with unchanged intervention policy.",
+    test:"Align the trading day, market and unit. Check intervention announcements and volumes before attributing a change to central bank action.",
+    url:"https://www.cbi.ir/ExRates/rates_fa.aspx", name:"Central Bank of Iran · remittance exchange rates"},
   exchange_rate: { mechanism: "Depreciation can raise local-currency import costs. Pass-through depends on currency regime, pricing, lags and policy.",
     alternative: "Monetary expansion or a common supply shock can move both inflation and exchange rates.",
     test: "Compare import exposure and CPI categories across comparable time windows and plausible controls.",
@@ -72,7 +76,7 @@ export const mechanisms = {
     url: "https://www.imf.org/en/Data/Statistics/cpi-manual", name: "Consumer Price Index Manual" },
 };
 
-export function createTools(sources, now) {
+export function createTools(sources, now, evidence = []) {
   const tools = {
     calculator: tool("calculator", "Compute arithmetic or purchasing power. percent_change uses a=old, b=new. real_value uses b=inflation percent. Set b=0 for rial/toman conversion.",
       { operation: calculation, a: num, b: num }, async ({ operation, a, b }) => {
@@ -137,6 +141,8 @@ export function createTools(sources, now) {
       }),
   };
   if (sources.search) {
+    tools.read_domestic_article = tool("read_domestic_article","Read an excerpt from the original Mehr or IRNA article discovered in this turn. Supply the exact evidence ID.",
+      {evidence_id:{type:"string"}},async ({evidence_id})=>readDomesticArticle(evidence.find(item=>item.id===evidence_id),sources.download));
     tools.search_news = tool("search_news", "Search public economic keywords. Search Mehr and IRNA in Persian for Iranian coverage. GDELT uses English translated indexing. Results are leads.",
       { query: { type: "string" }, source: { type: "string", enum: ["mehr", "irna", "gdelt"] } },
       args => searchNews(args, now, sources.download));
@@ -149,14 +155,14 @@ export function createTools(sources, now) {
         return result({ providers }, runs.flatMap(run => run.status === "fulfilled" ? run.value.evidence.slice(0, 2) : []));
       });
   }
-  if (sources.predictions) {
+  if (sources.prediction || sources.predictions) {
     tools.suspended_usdt_reference = tool("suspended_usdt_reference","Indicative local USDT valuation using synchronized USD/toman and international USDT/USD. Does not indicate trading permission or executable prices.",{},async ()=>{
       const row=await indicativeTether(await sources.market());
       return result(row,row.status==="indicative_only"?[marketSources.nerkhara,{name:"Coinbase Exchange USDT/USD",url:"https://api.exchange.coinbase.com/products/USDT-USD/ticker",published_at:row.international_time}]:[]);
     });
     tools.quantitative_forecast = tool("quantitative_forecast","Look up an issued numerical UTC daily indicative forecast, its exact unit, origin and empirical coverage. No intraday execution forecasts.",
       {target:{type:"string",enum:["usd","usdt","gold-18k"]},horizon_days:{type:"integer"}},async ({target,horizon_days})=>{
-        const row=selectPrediction(await sources.predictions(),target,horizon_days);
+        const row=sources.prediction ? compactPrediction(await sources.prediction(target,horizon_days)) : selectPrediction(await sources.predictions(),target,horizon_days);
         return result(row,row.evidence?[{name:"NerkhAra · "+row.id,url:row.evidence.url,kind:"experimental_forecast",retrieved_at:row.evidence.retrieved_at}]:[]);
       });
     tools.inflation_scenario = tool("inflation_scenario","Conditional purchasing power at user-specified inflation rates for 3, 6, 12 or 24 months. Rates are assumptions.",

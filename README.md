@@ -1,5 +1,7 @@
 # iran'eka'i
 
+[Independent production audit](INDEPENDENT_AUDIT.md) · [Current release acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Owner evaluation progress](https://iran-ekai-archive-pilot.poimu80.workers.dev/api/evaluation)
+
 The private forecast workspace issues experimental daily predictions for Iranian USD, USDT and 18K gold. [Forecast architecture](PREDICTION_ARCHITECTURE.md) · [Measured acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Calibration](FORECAST_CALIBRATION_REPORT.md).
 
 **Intelligence Beyond Economics.**  

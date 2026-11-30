@@ -1,5 +1,7 @@
 # Forecast calibration
 
+The independent release records a separately timed rolling distribution on 15 real issues. Historical coverage improved, while discrete CRPS improved in only 11 of 30 asset/horizon/regime groups. Zero prospective outcomes had matured. [Paired results](evidence/audit-forecast-distributions.json) · [Prospective verification](evidence/audit-live-acceptance.json)
+
 Signed log residuals from a separate chronological calibration partition determine empirical quantiles. The point is the model center. Median and expected price additionally use calibration residuals. Distribution shift and overlapping origins limit coverage. An arbitrary threshold probability is withheld in the live interface.
 
 | Target | Days | N | 50% observed | 80% observed | 95% observed | Up-event Brier | Clipped log loss |

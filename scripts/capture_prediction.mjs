@@ -11,6 +11,8 @@ for(const target of targets){
   const {prices}=readSeries(JSON.parse(new TextDecoder().decode(bytes)),target,at.getTime());
   const file=path.join(dest,target+".json");
   await fs.writeFile(file,bytes,{flag:"wx"});
+  const digest=await sha256(bytes);
+  await fs.writeFile(file+".receipt.json",JSON.stringify({url:historyUrl(target),retrieved:at.toISOString(),sha256:digest})+"\n",{flag:"wx"});
   await fs.utimes(file,at,at);
-  console.log(target,prices.size,at.toISOString(),await sha256(bytes));
+  console.log(target,prices.size,at.toISOString(),digest);
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "sample": "baseline",
+    "from": "2026-11-30T05:02:47Z",
+    "until": "2026-11-30T11:02:47Z",
+    "worker": "iran-ekai-archive-pilot",
+    "usage": {
+      "quantiles": {
+        "cpuTimeP50": 631,
+        "cpuTimeP95": 2563,
+        "cpuTimeP99": 6047
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 666,
+        "subrequests": 593
+      }
+    }
+  },
+  {
+    "sample": "after",
+    "from": "2026-11-30T11:10:52Z",
+    "until": "2026-11-30T11:13:11Z",
+    "worker": "iran-ekai-archive-pilot",
+    "usage": {
+      "quantiles": {
+        "cpuTimeP50": 974,
+        "cpuTimeP95": 3241,
+        "cpuTimeP99": 6956
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 34,
+        "subrequests": 28
+      }
+    }
+  }
+]

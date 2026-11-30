@@ -1,0 +1,20 @@
+{
+  "scope": "Isolated workerd/SQLite restart, synthetic profile and actual SCI reference",
+  "status": 200,
+  "period": "1405-07",
+  "source": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+  "digest": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+  "result": {
+    "assumption_annual_inflation_percent": 76.8,
+    "unit": "IRT",
+    "cash_flow_now": 15000000,
+    "available_after_obligations": 90000000,
+    "essential_months_covered_now": 6,
+    "real_value_of_current_liquidity_at_horizon": 50904977,
+    "monthly_essentials_at_horizon": 26520000,
+    "target_liquidity": 159120000,
+    "liquidity_gap": 69120000,
+    "horizon_months": 12,
+    "guidance": "build_liquidity"
+  }
+}

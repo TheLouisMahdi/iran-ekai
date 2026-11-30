@@ -1,3 +1,4 @@
+import {scheduledEvaluation} from "./evaluation.mjs";
 import { forecastQuery, scenarioQuery } from "./prediction-query.mjs";
 import snapshot from "./snapshot.json" with { type: "json" };
 import { initialState, OfficialCpiArchive } from "./official-cpi.mjs";
@@ -149,7 +150,13 @@ async function chatResponse(request, url, env) {
 }
 
 const evidenceSources = env => ({ official: () => officialState(env), market: () => marketState(env),
-  history: () => marketHistory(env), predictions: async () => (await intelligenceRequest(env,"/prediction-ledger")).json() });
+  history: () => marketHistory(env), prediction: async (target, days) => {
+    if (![1,3,7,14,30].includes(days) || !["usd","usdt","gold-18k"].includes(target)) return {status:"unavailable",reason:"unsupported_forecast"};
+    const q=forecastQuery(new URLSearchParams({target,horizon:days===1?"24h":days+"d"}));
+    const response=await intelligenceRequest(env,"/lookup-prediction",q);
+    if(!response.ok) throw Error("prediction_storage_unavailable");
+    return response.json();
+  } });
 const isChatOrigin = (request, url) => request.headers.get("Origin") === url.origin &&
   request.headers.get("X-Ekai-Chat") === "1";
 const intelligenceRoutes = {
@@ -229,8 +236,15 @@ export default {
       const slot = new Date(controller.scheduledTime);
       if (env.INTELLIGENCE && slot.getUTCHours() % 6 === 0 && slot.getUTCMinutes() >= 10 && slot.getUTCMinutes() <= 12) {
         const target = ["usd","usdt","gold-18k"][slot.getUTCMinutes()-10];
-        const update = await intelligenceRequest(env,"/update-prediction",{target});
+        const update = await intelligenceRequest(env,"/scheduled-prediction",{target,scheduled_at:controller.scheduledTime});
         if (!update.ok) throw Error("prediction_update_failed");
+      }
+      if(slot.getUTCHours()===23 && slot.getUTCMinutes()>=50 && slot.getUTCMinutes()<=53) {
+        await scheduledEvaluation(env,evidenceSources(env),async(path,input)=>{
+          const result=await intelligenceRequest(env,path,input);
+          if(!result.ok)throw Error("evaluation_storage_unavailable");
+          return result.json();
+        },controller.scheduledTime);
       }
       if (slot.getUTCHours() === 15 && slot.getUTCMinutes() === 45) {
         await scheduledIntelligence(env, evidenceSources(env), controller.scheduledTime);
@@ -267,6 +281,10 @@ export default {
       return response(request, "Access required\n", "text/plain", { status: 403 });
     }
     const url = new URL(request.url);
+    if(url.pathname==="/api/evaluation" && request.method==="GET"){
+      const result=await intelligenceRequest(env,"/evaluation-results",{id:url.searchParams.get("case")});
+      return response(request,await result.text(),"application/json",{status:result.status});
+    }
     if (url.pathname === "/api/chat") {
       if (request.method === "POST") return chatResponse(request, url, env);
       return response(request, "Method not allowed\n", "text/plain", { status: 405, Allow: "POST" });

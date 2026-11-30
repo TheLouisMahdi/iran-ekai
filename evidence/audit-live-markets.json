@@ -1,0 +1,37 @@
+{
+  "measured": "2026-11-30T11:09:24.302Z",
+  "transport": "Single local Node process; live upstream download, validation and inference, no issue committed",
+  "batch_elapsed_ms": 776.6023,
+  "batch": [
+    {
+      "target": "usd",
+      "elapsed_ms": 776.5128000000001,
+      "calculated": 5,
+      "digest": "cfa4e459cfbbcb99b9b7d0b056abfd4ff2a0bef47fa4f6b6d3c859c48b8cf7d8"
+    },
+    {
+      "target": "usdt",
+      "elapsed_ms": 679.6589999999999,
+      "calculated": 5,
+      "digest": "aaffd851ba36b11aa8fca9039d0011e202eb74e9c6aab1c912cd7bfcad4dfcfa"
+    },
+    {
+      "target": "gold-18k",
+      "elapsed_ms": 664.8517,
+      "calculated": 5,
+      "digest": "cbad4b121d2e5aa1abd0283705e9dbcc3ec132edd99b6d6ba4d773974d588137"
+    }
+  ],
+  "valuation_sources": [
+    "https://nerkhara.com/api/v1/latest.json",
+    "https://api.exchange.coinbase.com/products/USDT-USD/ticker"
+  ],
+  "reference": {
+    "status": "unavailable",
+    "reason": "missing_stale_or_unaligned_legs",
+    "source_hashes": [
+      "9861b5bdb165a281dbc090e6617fc68293c3c849367d648b23fd96e090135a5f",
+      "e7245cc8701b676e0c8ba78d10f098a45305fb8ba5d70eba496293d43c4d120c"
+    ]
+  }
+}

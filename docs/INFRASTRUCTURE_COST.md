@@ -2,11 +2,11 @@
 
 Provider documentation checked 2026-11-29. Quotas below are published limits. Account eligibility, regional user access, service-side origin access and observed billing each require evidence from the operating environment.
 
-## Deployment decision
+## Deployed architecture and measured cost boundary
 
-The current owner instruction requires private access. The local Worker remains a deployment feasibility artifact. Its snapshot routes may be exposed only behind owner-approved private access or after an explicit visibility change.
+The private Worker is the hosted runtime. Three persistent SQLite Durable Objects hold market, official CPI and intelligence state. Native Workers AI executes opted-in turns. The Python workbench supplies optional historical research and frozen parameters. Unauthenticated requests redirect to Access. GitHub contains the private source and runs tests. GitHub Pages returned HTTP 404 on inspection.
 
-The Python and SQLite application remains the system of record. The Cloudflare archive pilot at `deploy/cloudflare/` serves private read-only English and Persian views, fixed comparative WDI data, CPI and market quotes. Two SQLite Durable Object bindings hold the scheduled collectors' state. Page loads read their stored results. The approved account shows Workers Free and Zero Trust Free. Authenticated reachability and the first market Cron results are verified. Observed billing remains pending. [Market polling](MARKET_REFRESH.md) · [Origin checks](NETWORK_ACCESS.md)
+Edge showed Workers Free active and 6.04k of 10k daily account neurons used. Eight of eight application turns were already consumed. Scientific evaluation uses surplus turns from that same ledger. Project-attributable period charges and sustained seven-day operation remain pending. The deployment token lacked account-subscription read permission; the signed-in dashboard provided the plan evidence. [Production receipt](../evidence/audit-production-deployment.json) · [Workload measurement](../evidence/audit-worker-usage.json) · [Live account and application checks](../evidence/audit-live-acceptance.json)
 
 ## Cloudflare options
 

@@ -1,3 +1,5 @@
+import {evaluationPrefix,nextEvaluation,finishEvaluation} from "./evaluation.mjs";
+import { targets } from "./prediction-core.mjs";
 import { lookupIssue } from "./prediction-query.mjs";
 import { updatePredictions, predictionLedger } from "./prediction-service.mjs";
 const leaseDuration = 120_000;
@@ -86,13 +88,32 @@ export function profileScenario(profile, annualInflation) {
     guidance: cashFlow <= 0 ? "stabilize_cash_flow" : available < targetBuffer ? "build_liquidity" : "review_goal_scenarios" };
 }
 
+export async function recordScheduledCheck(storage, target, scheduled, result, now) {
+  const slot=new Date(scheduled);
+  if (!Number.isFinite(slot.getTime()) || slot.getTime()>now || now-slot.getTime()>86400000 ||
+      slot.getUTCHours()%6!==0 || ["usd","usdt","gold-18k"][slot.getUTCMinutes()-10]!==target) return;
+  const day=slot.toISOString().slice(0,10);
+  const key="observation:"+day;
+  const label=slot.getUTCHours()+"-"+target;
+  await storage.transaction(async tx=>{
+    const row=await tx.get(key)??{day,checks:{}};
+    if(Object.hasOwn(row.checks,label)) return;
+    row.checks[label]={scheduled_at:slot.toISOString(),observed_at:new Date(now).toISOString(),
+      status:result.status,reason:result.reason??null,issue_day:result.day??null};
+    await tx.put(key,row);
+    const expired=new Date(scheduled-90*86400000).toISOString().slice(0,10);
+    const old=await tx.list({prefix:"observation:",limit:1});
+    for(const [k] of old) if(k<"observation:"+expired)await tx.delete(k);
+  });
+}
+
 export class IntelligenceArchive {
   constructor(state) {
     this.storage = state.storage;
     this.predictionJobs = new Map();
   }
 
-  claim({ kind, at }) {
+  claim({ kind, at, slot }) {
     return this.storage.transaction(async tx => {
       const lease = await tx.get("lease");
       if (lease && at - lease.at < leaseDuration) return { status: "busy" };
@@ -101,10 +122,17 @@ export class IntelligenceArchive {
       const used = quota?.day === day ? quota.used : 0;
       if (used >= dailyTurns) return { status: "daily_budget_exhausted" };
       if (kind === "research" && (await tx.get("research-day")) === day) return { status: "already_attempted" };
+      let task;
+      if(kind==="evaluation"){
+        if(used>=dailyTurns-2 || !Number.isInteger(slot) || await tx.get(evaluationPrefix+"slot")===slot) return {status:"reserved_or_duplicate"};
+        task=nextEvaluation(await tx.get(evaluationPrefix+"cursor"));
+        if(!task)return {status:"complete"};
+        await tx.put(evaluationPrefix+"slot",slot);
+      }
       const ticket = crypto.randomUUID();
-      await tx.put({ lease: { ticket, kind, at }, quota: { day, used: used + 1 },
+      await tx.put({ lease: { ticket, kind, at, ...(task && {task}) }, quota: { day, used: used + 1 },
         ...(kind === "research" ? { "research-day": day } : {}) });
-      return { status: "granted", ticket, history: kind === "chat" ? (await tx.get("model-history") ?? []) : [] };
+      return { status: "granted", ticket, ...(task && {task}), history: kind === "chat" ? (await tx.get("model-history") ?? []) : [] };
     });
   }
 
@@ -112,13 +140,15 @@ export class IntelligenceArchive {
     return this.storage.transaction(async tx => {
       const lease = await tx.get("lease");
       if (!lease || lease.ticket !== ticket) return { status: "expired" };
-      if (record) {
+      if(record && lease.kind==="evaluation"){
+        await finishEvaluation(tx,lease.task,record);
+      }else if (record) {
         const prefix = lease.kind === "chat" ? "turn:" : "report:";
         const key = `${prefix}${new Date(lease.at).toISOString()}:${ticket}`;
         await tx.put(key, record);
         const entries = [...(await tx.list({ prefix, reverse: true, limit: 61 })).keys()];
         if (entries.length > 60) await tx.delete(entries.slice(60));
-        if (lease.kind === "chat" && record.result.method === "llm") {
+        if (lease.kind === "chat" && ["llm","tool_receipt"].includes(record.result.method)) {
           const history = await tx.get("model-history") ?? [];
           await tx.put("model-history", [...history, { question: record.question, answer: record.result.answer }].slice(-4));
         }
@@ -193,21 +223,30 @@ export class IntelligenceArchive {
       if (path === "/profile") return Response.json(await this.storage.get("profile") ?? null);
       if (path === "/operations") {
         const day = new Date().toISOString().slice(0, 10);
-        const [quota, alerts, reports] = await Promise.all([this.storage.get("quota"), this.storage.get("alerts"),
-          this.storage.list({ prefix: "report:", reverse: true, limit: 1 })]);
+        const [quota, alerts, reports, observations] = await Promise.all([this.storage.get("quota"), this.storage.get("alerts"),
+          this.storage.list({ prefix: "report:", reverse: true, limit: 1 }), this.storage.list({prefix:"observation:",reverse:true,limit:8})]);
         const report = [...reports.values()][0];
-        return Response.json({ usage: { day, used: quota?.day === day ? quota.used : 0, limit: dailyTurns },
+        return Response.json({ observations:[...observations.values()], usage: { day, used: quota?.day === day ? quota.used : 0, limit: dailyTurns },
           research: report ? { at: report.date, status: report.result.status } : null, alerts: alerts ?? null });
       }
     }
     if (request.method === "POST") {
       const input = await request.json();
+      if(path==="/evaluation-results"){
+        if(input.id && !/^FA-\d{3}$/.test(input.id))return Response.json({error:"invalid_case"},{status:400});
+        const cursor=(await this.storage.get(evaluationPrefix+"cursor"))??{index:0,step:0};
+        const records=input.id ? [...(await this.storage.list({prefix:evaluationPrefix+input.id+":"})).values()] : undefined;
+        return Response.json({suite:"fa-v1",completed_cases:cursor.index,next_case:nextEvaluation(cursor)?.id??null,records});
+      }
       if (path === "/lookup-prediction") return Response.json(await lookupIssue(this.storage,input));
-      if (path === "/update-prediction") {
+      if (path === "/update-prediction" || path === "/scheduled-prediction") {
         const target=input?.target;
+        if (!targets.includes(target)) return Response.json({error:"unknown_target"},{status:400});
         if (!this.predictionJobs.has(target)) this.predictionJobs.set(target, updatePredictions(this.storage,target)
           .then(response=>response.json()).finally(()=>{this.predictionJobs.delete(target);this.cachedBook=null;}));
-        return Response.json(await this.predictionJobs.get(target));
+        const state=await this.predictionJobs.get(target);
+        if(path==="/scheduled-prediction")await recordScheduledCheck(this.storage,target,input.scheduled_at,state,Date.now());
+        return Response.json(state);
       }
       if (path === "/claim") return Response.json(await this.claim(input));
       if (path === "/finish") return Response.json(await this.finish(input));

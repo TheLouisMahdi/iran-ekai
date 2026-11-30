@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import frozen from "../deploy/cloudflare/prediction-models.json" with {type:"json"};
 import { performance } from "node:perf_hooks";
 import { targets, horizons, readSeries, features, candidateReturns, infer, dayLabel, mean, quantile, featureVersion, historyUrl } from "../deploy/cloudflare/prediction-core.mjs";
 
@@ -54,10 +55,13 @@ const timings = [];
 for (const target of targets) {
   const file = path.join(input,target+".json");
   const raw = fs.readFileSync(file);
-  const cutoff = fs.statSync(file).mtimeMs;
+  const digest=createHash("sha256").update(raw).digest("hex");
+  const receipt=fs.existsSync(file+".receipt.json") ? JSON.parse(fs.readFileSync(file+".receipt.json")) : frozen.sources[target];
+  const cutoff=Date.parse(receipt?.retrieved);
+  if(receipt?.sha256!==digest || receipt?.url!==historyUrl(target) || !Number.isFinite(cutoff))throw Error("missing_verified_capture_receipt");
   const { prices,generated } = readSeries(JSON.parse(raw),target,cutoff);
   artifact.sources[target] = { url:historyUrl(target), generated, retrieved:new Date(cutoff).toISOString(),
-    sha256:createHash("sha256").update(raw).digest("hex"), observations:prices.size };
+    sha256:digest, observations:prices.size };
   const dates = [...prices.keys()];
   const origins = dates.map(day => ({day, f:features(prices,day)})).filter(row=>row.f);
   const split = [0.5,0.65,0.8].map(q => dates[Math.floor(q*dates.length)]);

@@ -78,3 +78,22 @@ export async function searchNews({ query: input, source }, now, downloadSource =
     search_url: url.href, payload_sha256: digest }));
   return { data: { query, source, count: evidence.length, verification: "publisher_feed_or_index_lead" }, evidence };
 }
+
+export async function readDomesticArticle(lead, downloadSource=download) {
+  const publisher=feeds[lead?.upstream];
+  const url=httpsUrl(lead?.url);
+  if(lead?.kind!=="discovery" || !publisher || url?.origin!==publisher.origin ||
+      !/^\/news\/\d{5,12}\//.test(url.pathname) || url.search || url.hash) throw Error("unknown_article");
+  const raw=await downloadSource(url.href,480000,8000,/^text\/html\b/i);
+  const html=new TextDecoder("utf-8",{fatal:true}).decode(raw)
+    .replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ");
+  const body=/<(?:div|section)\b[^>]*\bclass=["'][^"']*\bitem-text\b[^"']*["'][^>]*>([\s\S]{1,90000}?)(?:<\/(?:div|section)>)/i.exec(html)?.[1];
+  const paragraphs=[...(body??"").matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map(m=>m[1].replace(/<[^>]*>/g," ").replace(/&(?:nbsp|zwnj|amp|#\d+);/g," ").replace(/\s+/gu," ").trim())
+    .filter(p=>p.length>=30);
+  if(!paragraphs.length)throw Error("article_text_unavailable");
+  const retrieved_at=new Date().toISOString();
+  return {data:{title:lead.title,excerpt:paragraphs.slice(0,3).join("\n").slice(0,900),verification:"attributed_publisher_text"},
+    evidence:[{url:url.href,name:publisher.name,title:lead.title,kind:"publisher_article",upstream:lead.upstream,
+      published_at:lead.published_at,retrieved_at,payload_sha256:await sha256(raw)}]};
+}

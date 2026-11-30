@@ -1,0 +1,47 @@
+{
+  "method": "Sequential same-process module import and 100 measured real-capture USD daily jobs per version after five warmups, in-memory storage and network replay; RSS is cumulative process high water",
+  "before": {
+    "version": "daily-v1-e78570edb759",
+    "module_load_ms": 9.587900000000005,
+    "n": 100,
+    "p50": 17.121100000000297,
+    "p95": 29.53480000000002,
+    "p99": 43.35769999999991,
+    "cpu_us": {
+      "user": 2016000,
+      "system": 125000
+    },
+    "peak_process_rss_kib": 74656,
+    "api_full_book_bytes": 12066,
+    "ids": [
+      "2026-11-30:usd:1:daily-v1-e78570edb759",
+      "2026-11-30:usd:3:daily-v1-e78570edb759",
+      "2026-11-30:usd:7:daily-v1-e78570edb759",
+      "2026-11-30:usd:14:daily-v1-e78570edb759",
+      "2026-11-30:usd:30:daily-v1-e78570edb759"
+    ],
+    "point_interval_sha256": "fdc8cac9cd7f7026ead313c78b831da4e54e3f3053e97b491870615acea6fed1"
+  },
+  "after": {
+    "version": "daily-v1-e78570edb759",
+    "module_load_ms": 7.6503999999999905,
+    "n": 100,
+    "p50": 9.821199999999862,
+    "p95": 12.915599999999813,
+    "p99": 13.246999999999844,
+    "cpu_us": {
+      "user": 1094000,
+      "system": 110000
+    },
+    "peak_process_rss_kib": 76460,
+    "api_full_book_bytes": 17011,
+    "ids": [
+      "2026-11-30:usd:1:daily-v1-e78570edb759",
+      "2026-11-30:usd:3:daily-v1-e78570edb759",
+      "2026-11-30:usd:7:daily-v1-e78570edb759",
+      "2026-11-30:usd:14:daily-v1-e78570edb759",
+      "2026-11-30:usd:30:daily-v1-e78570edb759"
+    ],
+    "point_interval_sha256": "fdc8cac9cd7f7026ead313c78b831da4e54e3f3053e97b491870615acea6fed1"
+  }
+}

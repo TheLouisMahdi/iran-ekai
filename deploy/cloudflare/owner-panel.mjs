@@ -97,6 +97,9 @@ function timeline(t) {
 }
 
 const mechanismFa = {
+  cbi_remittance: {mechanism:"بانک مرکزی نرخ حواله را براساس معاملات روز کاری گذشته در تالار حوالهٔ مرکز مبادله منتشر می‌کند.",
+    alternative:"زمان یا ترکیب معاملات می‌تواند بدون تغییر سیاست مداخله نرخ منتشرشده را تغییر دهد.",
+    test:"روز معامله، بازار و واحد را همسان کن. پیش از نسبت دادن تغییر نرخ به مداخله، حجم معاملات و شواهد مستقل از اقدام بانک مرکزی را بررسی کن."},
   exchange_rate: { mechanism: "افت ارزش پول می‌تواند هزینهٔ واردات را بالا ببرد. شدت و زمان اثر به رژیم ارزی، قیمت‌گذاری و سیاست اقتصادی بستگی دارد.",
     alternative: "رشد نقدینگی یا یک شوک عرضهٔ مشترک می‌تواند تورم و نرخ ارز را هم‌زمان حرکت دهد.",
     test: "گروه‌های شاخص قیمت با میزان وابستگی متفاوت به واردات را در دوره‌های قابل مقایسه بررسی کن." },
@@ -133,7 +136,8 @@ export function ownerPage(lang, researchEnabled) {
   <button type="submit">${t.save}</button> <button type="button" id="clear-profile">${t.clear}</button></form>
   <h3>${t.scenario}</h3><form id="scenario-form" autocomplete="off">
   <label>${t.assumption}<input name="inflation" inputmode="decimal" maxlength="9" required></label>
-  <button type="submit">${t.calculate}</button></form><p role="status" id="profile-status"></p><div id="scenario-output"></div></article>
+  <button type="button" id="use-cpi-reference">${fa?"استفاده از آخرین تورم دوازده‌ماههٔ مرکز آمار به‌عنوان فرض":"Use last official twelve-month inflation as the assumption"}</button>
+  <span id="cpi-assumption-source"></span><button type="submit">${t.calculate}</button></form><p role="status" id="profile-status"></p><div id="scenario-output"></div></article>
   <article id="operations" class="panel data-panel"><h2>${t.operations}</h2><div id="ops-status"></div></article>
   <article id="timeline" class="panel data-panel"><h2>${t.timeline}</h2>${timeline(t)}</article>
   <article id="knowledge" class="panel data-panel"><h2>${t.knowledge}</h2>${knowledge(t, fa)}</article>
@@ -205,6 +209,17 @@ function research(rows) {
 function operations(data) {
   const panel = document.getElementById("ops-status");
   panel.replaceChildren(element("p", t.quota + " " + data.usage.used + "/" + data.usage.limit));
+  if(data.observations?.length){
+    const fa=document.documentElement.lang==="fa";
+    const details=element("details","");
+    details.append(element("summary",fa?"اجرای زمان‌بندی‌شدهٔ پیش‌بینی‌ها (UTC)":"Scheduled forecast checks (UTC)"));
+    for(const day of data.observations){
+      const checks=Object.values(day.checks);
+      const success=checks.filter(c=>c.status==="issued" && c.issue_day===day.day).length;
+      details.append(element("p",day.day+" · "+(fa?"ثبت‌شده ":"observed ")+number.format(checks.length)+"/12 · "+(fa?"با پیش‌بینی روز ":"with current issue ")+number.format(success)));
+    }
+    panel.append(details);
+  }
   if (data.research) panel.append(element("p", t.researchLatest + " · " + data.research.at +
     (data.research.status === "unavailable" ? " · " + t.researchFailed : "")));
   const alerts = data.alerts;
@@ -283,7 +298,22 @@ document.getElementById("clear-profile").addEventListener("click", async () => {
   catch (error) { showError(error); }
 });
 
-document.getElementById("scenario-form").addEventListener("submit", async event => {
+const scenarioForm=document.getElementById("scenario-form");
+const cpiSource=document.getElementById("cpi-assumption-source");
+scenarioForm.elements.inflation.addEventListener("input",()=>cpiSource.replaceChildren());
+document.getElementById("use-cpi-reference").addEventListener("click",async()=>{
+  try {
+    const state=await json("/official-cpi.json");
+    const row=state.latest;
+    if(!["reviewed_official_pdf","validated_official_workbook"].includes(row?.verification) ||
+      !row.twelve_month_percent || !Number.isFinite(Number(row.twelve_month_percent)) || Number(row.twelve_month_percent)<0 ||
+      !row.source_url || !/^https:\/\/(?:www\.)?amar\.org\.ir\//.test(row.source_url)) throw Error("unavailable");
+    scenarioForm.elements.inflation.value=row.twelve_month_percent;
+    const ref=element("a","SCI · "+row.period+" · "+number.format(Number(row.twelve_month_percent))+"%");
+    ref.href=row.source_url;cpiSource.replaceChildren(ref);status.textContent="";
+  } catch { status.textContent=t.unavailable; }
+});
+scenarioForm.addEventListener("submit", async event => {
   event.preventDefault();
   const percent = numeric(new FormData(event.currentTarget).get("inflation"));
   try {
