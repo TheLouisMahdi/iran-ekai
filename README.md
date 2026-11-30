@@ -13,7 +13,7 @@ The verified checkpoint provides a local Persian and English dashboard, an attri
 
 The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
 
-The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages publishes the public market dashboard. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
+The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages publishes the market dashboard and [guest assistant](https://thelouismahdi.github.io/iran-ekai/chat.html). Anonymous chat uses a separate AI Worker, public sources and one bounded follow-up turn supplied by the current browser tab. Only aggregate daily model usage is persisted by the guest application. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
 
 ## Start the dashboard
 

@@ -12,6 +12,8 @@ const clear = document.getElementById("clear-memory");
 const language = document.documentElement.lang;
 const text = (fa, en) => language === "fa" ? fa : en;
 let context = null;
+const guest = form.dataset.guest === "true";
+let guestHistory = [];
 
 function httpsLink(value) {
   if (typeof value !== "string" || !URL.canParse(value)) return false;
@@ -115,7 +117,7 @@ function showAnswer(result) {
   if (typeof result?.answer !== "string") return;
   const bubble = message("assistant", result.answer, ["deterministic_evidence","tool_receipt"].includes(result.method)
     ? text("پاسخ داده‌ای", "Data answer") : text("دستیار", "Assistant"));
-  if (result.status === "unverified" && !result.trace?.some(step => step.name === "calculator" && step.status === "ok")) {
+  if (result.status === "unverified" && !result.calculation_verified && !result.trace?.some(step => step.name === "calculator" && step.status === "ok")) {
     const note = document.createElement("p");
     note.className = "evidence-note";
     note.textContent = text("این پاسخ با منبعی تأیید نشده است.", "This answer has no verified supporting source.");
@@ -203,20 +205,24 @@ form.addEventListener("submit", async event => {
   status.textContent = text("در حال بررسی داده‌ها…", "Checking evidence…");
   message("user", question);
   try {
-    const response = await fetch("/api/chat", { method: "POST", redirect: "error",
+    const response = await fetch(form.action, { method: "POST", redirect: "error", credentials: guest ? "omit" : "same-origin",
       headers: { "Content-Type": "application/json", "X-Ekai-Chat": "1" },
-      body: JSON.stringify({ question, lang: language, context, use_model: model?.checked ?? false,
-        allow_search: search?.checked ?? false }) });
+      body: JSON.stringify(guest ? { question, lang: language, context, history: guestHistory } :
+        { question, lang: language, context, use_model: model?.checked ?? false, allow_search: search?.checked ?? false }) });
+    if (response.status === 429) throw new Error("rate_limited");
     if (!response.ok) throw new Error("unavailable");
     const result = await response.json();
+    if (guest) guestHistory = [{ question: question.slice(0, 320), answer: result.answer.slice(0, 500) }];
     context = result.context;
     showAnswer(result);
     status.textContent = result.fallback_reason === "daily_budget_exhausted"
       ? text("سهمیهٔ پاسخ هوشمند امروز مصرف شده است. این پاسخ از داده‌های موجود است.", "Today’s AI budget is exhausted. This answer uses the available data.")
       : result.fallback_reason
       ? text("پاسخ از داده‌های موجود تهیه شد.", "Answered from available data.") : "";
-  } catch {
-    status.textContent = text("پاسخ دریافت نشد. دوباره تلاش کنید.", "No response received. Try again.");
+  } catch (error) {
+    status.textContent = error.message === "rate_limited"
+      ? text("یک دقیقه صبر کنید و دوباره سؤال بپرسید.", "Please wait a minute before asking again.")
+      : text("پاسخ دریافت نشد. دوباره تلاش کنید.", "No response received. Try again.");
     if (!input.value) input.value = question;
   } finally {
     send.disabled = false;

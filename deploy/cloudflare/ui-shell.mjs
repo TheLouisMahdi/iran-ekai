@@ -34,7 +34,7 @@ export function shell(lang, current, title, content, scripts = [], { routes = pa
     ${csp ? `<meta http-equiv="Content-Security-Policy" content="${escape(csp)}">` : ""}
     <meta name="theme-color" content="#273A45"><title>${escape(title)} | iran'eka'i</title>
     <link rel="stylesheet" href="${escape(stylesheet)}">
-    ${scripts.map(path => `<script src="${path}"${modules ? ' type="module"' : " defer"}></script>`).join("")}
+    ${scripts.map(path => `<script src="${path}"${(modules === true || (Array.isArray(modules) && modules.includes(path))) ? ' type="module"' : " defer"}></script>`).join("")}
     </head><body><a class="skip" href="#main">${fa ? "رفتن به محتوا" : "Skip to content"}</a>
     <header class="site-header"><div class="header-inner">
       <a class="brand" href="${routes.markets[lang][0]}" lang="en" dir="ltr">iran'eka'i</a>

@@ -1,3 +1,4 @@
+import { readJson } from "./request-json.mjs";
 import { cpiRows } from "./ui-cpi-rows.mjs";
 import {scheduledEvaluation} from "./evaluation.mjs";
 import { forecastQuery, scenarioQuery } from "./prediction-query.mjs";
@@ -96,29 +97,6 @@ async function marketHistory(env) {
     // History is optional while a storage incident is in progress.
   }
   return null;
-}
-
-async function readJson(request) {
-  if (!request.body || Number(request.headers.get("content-length")) > 4096) return null;
-  const reader = request.body.getReader();
-  const bytes = new Uint8Array(4096);
-  let size = 0;
-  try {
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      if (size + value.length > bytes.length) {
-        await reader.cancel();
-        return null;
-      }
-      bytes.set(value, size);
-      size += value.length;
-    }
-    const json = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size));
-    return JSON.parse(json);
-  } catch {
-    return null;
-  }
 }
 
 const hasJson = request => /^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") ?? "");

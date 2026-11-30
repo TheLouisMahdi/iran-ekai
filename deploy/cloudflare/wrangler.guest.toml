@@ -1,0 +1,25 @@
+name = "iran-ekai-public-assistant"
+main = "guest-worker.mjs"
+compatibility_date = "2026-11-29"
+workers_dev = true
+preview_urls = false
+upload_source_maps = false
+
+[observability]
+enabled = false
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "GUEST_RATE"
+namespace_id = "30112026"
+simple = { limit = 5, period = 60 }
+
+[[durable_objects.bindings]]
+name = "GUEST_BUDGET"
+class_name = "GuestBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GuestBudget"]

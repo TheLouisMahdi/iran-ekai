@@ -1,11 +1,12 @@
-# Owner chat and GitHub Pages
+# Guest and owner chat
 
 ## Surfaces
 
 | Surface | Host | Scope |
 |---|---|---|
-| Landing page | GitHub Pages when enabled | Only the two static files in `site/`. Links lead to authenticated dashboard and chat. |
-| Dashboard and chat | Existing Cloudflare Worker and owner-only Access policy | `/chat` is Persian, `/en/chat` is English and `POST /api/chat` answers with citations and explicit data gaps. |
+| Public markets and guest chat | GitHub Pages | `chat.html` and `en-chat.html` submit directly to the dedicated guest Worker. The interface keeps one bounded prior turn in volatile browser memory for follow-ups. |
+| Guest inference | `iran-ekai-public-assistant` | Only `POST /api/chat` and its CORS preflight. No owner storage bindings or service credentials. Anonymous requests are throttled per visitor IP at the edge. A separate Durable Object stores only the UTC date and daily inference-call count. At forty calls the assistant falls back to labeled public data answers. |
+| Owner dashboard and chat | Existing Cloudflare Worker and owner-only Access policy | `/chat` is Persian, `/en/chat` is English and `POST /api/chat` answers with citations and explicit data gaps. |
 | Market history | Existing MarketQuoteArchive SQLite Durable Object | `/market-history.json` returns up to 31 captured daily samples. |
 | Python system of record | Existing Python and SQLite runtime | Research index, forecasting, official document imports and historically versioned data keep their existing interfaces. |
 
