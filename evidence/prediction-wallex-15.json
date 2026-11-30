@@ -1,0 +1,9 @@
+{
+  "url": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=15&from=1790848842&to=1796032842",
+  "received": "2026-11-30T10:00:47.2393594Z",
+  "state": "ok",
+  "count": 27360,
+  "last": 1796032800,
+  "nonzero": 12813,
+  "sha256": "B2A125DC518C8254D41D1D1913EC31D551FD63B745AF2667C748F7C5770E95FE"
+}

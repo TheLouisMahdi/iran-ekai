@@ -49,3 +49,7 @@ R-047,D-022,Authorized Windscribe connection diagnostics within provider rules.,
 R-048,D-023,Keep the GitHub repository and deployment private for now.,Verify repository PRIVATE and no unauthenticated hosted dashboard,Delivery,Project owner / Engineering,T-VISIBILITY,CONFIRMED
 R-049,,Minimum seven-day production observation,Record runtime origin checks cost and failures independently of the laptop,Production,Engineering,T-OBSERVE,CONFIRMED
 R-050,,Operating procedures and recovery controls,Restore a validated backup with provenance and record the result,Production,Engineering,T-RESTORE,CONFIRMED
+R-051,,Persian hosted inference and genuine economic tool calling with cited evidence,Measure Persian scores and live structured tool execution across candidate hosted models,Production,Engineering,T-HOSTED-LLM,CONFIRMED
+R-052,,Persistent owner-only chat memory with explicit consent and deterministic fallback,Check follow-up after reload and runtime restart plus denial and clear semantics,Production,Engineering,T-CHAT-MEMORY,CONFIRMED
+R-053,,"Dynamic internet research with Iranian source priority, evidence retention and competing explanations",Run fresh search and inspect dated evidence and documented alternatives,Production,Engineering,T-DYNAMIC-RESEARCH,CONFIRMED
+R-054,,Reuse Cloudflare archives and verify the integrated worker before an owner-approved release,Demonstrate tool and storage execution with live provider in isolated runtime before approval,Production,Engineering,T-WORKER-INTEGRATION,CONFIRMED

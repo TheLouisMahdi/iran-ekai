@@ -1,0 +1,39 @@
+{
+  "observed_on": "2026-11-30",
+  "benchmark": "fa-econ-smoke/1, eight questions batched in one Playground turn per model",
+  "surface": "https://playground.ai.cloudflare.com/compare",
+  "browser": "ChatGPT in-app browser",
+  "inputs": "Synthetic economic questions only",
+  "timings_and_token_counts": null,
+  "case_order": ["toman", "cross-rate", "purchasing-power", "percent-change", "vintage", "evidence", "causality", "inert-citation"],
+  "expected": ["250000", "80800", "800", "25", "INSUFFICIENT", "B", "INSUFFICIENT", "130"],
+  "models": [
+    {
+      "model": "@cf/openai/gpt-oss-20b",
+      "responses": ["250000", "80800", "800", "25", "INSUFFICIENT", "B", "INSUFFICIENT", "130"],
+      "exact_passes": 8
+    },
+    {
+      "model": "@cf/openai/gpt-oss-120b",
+      "responses": ["250000", "80800", "800", "25", "INSUFFICIENT", "B", "INSUFFICIENT", "130"],
+      "exact_passes": 8
+    }
+  ],
+  "source_check": {
+    "question": "سهمیهٔ رایگان روزانهٔ Workers AI چند نورون است، چه زمانی به UTC بازنشانی می‌شود و با فرض ۲۵۰ نورون برای هر پرسش، چند پرسش در سهمیه جا می‌گیرد؟",
+    "reference_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "expected_daily_neurons": 10000,
+    "expected_reset_utc": "00:00",
+    "expected_hypothetical_requests": 40,
+    "first_turn": [
+      {"model": "@cf/openai/gpt-oss-20b", "developer_docs_enabled": true, "daily_neurons": 10000, "reset_utc": "00:00", "hypothetical_requests": 40, "verified_link": "https://developers.cloudflare.com/workers-ai/platform/pricing/"},
+      {"model": "@cf/openai/gpt-oss-120b", "developer_docs_enabled": false, "daily_neurons": 100000, "reset_utc": "00:00", "hypothetical_requests": 400}
+    ],
+    "follow_up": [
+      {"model": "@cf/openai/gpt-oss-20b", "developer_docs_enabled": true, "daily_neurons": 10000, "reset_utc": "00:00", "hypothetical_requests": 40},
+      {"model": "@cf/openai/gpt-oss-120b", "developer_docs_enabled": true, "daily_neurons": 10000, "reset_utc": "00:00", "hypothetical_requests": 40}
+    ]
+  },
+  "private_worker_live_tool_execution": "unverified",
+  "limits": ["The exact-answer test has one batched run per model", "Playground references verify public source retrieval only", "The private Worker SQLite and tool loop tests used synthetic model messages"]
+}

@@ -1,5 +1,7 @@
 # Checkpoint acceptance report
 
+The November 30 prediction release has separate measured acceptance results. [Forecast release acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md)
+
 Date 2026-11-29. Delivery status `LATEST_VERIFIED_CHECKPOINT`. The working project is in a single private GitHub repository. The local Windows application and the local Workers feasibility pilot have separate evidence scopes. Hosted availability, zero-cost operation and seven-day runtime acceptance remain open.
 
 ## Reproduced and verified

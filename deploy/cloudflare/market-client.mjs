@@ -1,15 +1,29 @@
 export const marketClient = `
 const panel = document.querySelector("#market-quotes");
-const format = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 4 });
-const time = new Intl.DateTimeFormat(document.documentElement.lang, {
-  timeZone: "Asia/Tehran", dateStyle: "short", timeStyle: "medium",
-});
+const lang = document.documentElement.lang;
+const fa = lang === "fa";
+const format = new Intl.NumberFormat(lang, { maximumFractionDigits: 4 });
+const time = new Intl.DateTimeFormat(lang, { timeZone: "Asia/Tehran", dateStyle: "short", timeStyle: "medium" });
+const refresh = panel.querySelector(".refresh-quotes");
+const filters = panel.querySelectorAll("[data-filter]");
+const rows = panel.querySelectorAll("[data-market-group]");
 let pending = false;
 
+for (const button of filters) {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    for (const candidate of filters) candidate.setAttribute("aria-pressed", String(candidate === button));
+    for (const row of rows) {
+      const group = row.dataset.marketGroup;
+      row.hidden = filter !== "all" && (filter === "gold" ? group === "currency" : group !== filter);
+    }
+  });
+}
+
 async function refreshMarketPanel() {
-  if (!panel || document.hidden || pending) return;
-  pending = true;
-  const fa = document.documentElement.lang === "fa";
+  if (document.hidden || pending) return;
+  pending = refresh.disabled = true;
+  const notice = panel.querySelector("[data-refresh-status]");
   try {
     const response = await fetch("/markets.json", { cache: "no-store", redirect: "error" });
     if (!response.ok) throw new Error("Market data unavailable");
@@ -18,7 +32,9 @@ async function refreshMarketPanel() {
       const quote = state.quotes[row.dataset.marketId];
       if (!quote) continue;
       row.querySelector("[data-value]").textContent = format.format(quote.value);
-      row.querySelector("[data-time]").textContent = time.format(new Date(quote.publisher_updated_at));
+      const timestamp = row.querySelector("[data-time]");
+      timestamp.textContent = time.format(new Date(quote.publisher_updated_at));
+      timestamp.dateTime = quote.publisher_updated_at;
       row.querySelector("[data-status]").textContent = quote.stale ? (fa ? "قدیمی" : "Stale") : (fa ? "تازه" : "Fresh");
     }
     for (const status of panel.querySelectorAll("[data-provider-status]")) {
@@ -26,14 +42,15 @@ async function refreshMarketPanel() {
       status.textContent = provider?.status === "available" ? (fa ? "دریافت شد" : "Received")
         : provider ? (fa ? "آخرین دریافت ناموفق" : "Latest check failed") : (fa ? "در انتظار دریافت" : "Awaiting first check");
     }
-    panel.querySelector("[data-refresh-status]").textContent = "";
+    notice.textContent = "";
   } catch {
-    panel.querySelector("[data-refresh-status]").textContent = fa ? "به‌روزرسانی صفحه در دسترس نیست." : "Browser refresh unavailable.";
+    notice.textContent = fa ? "به‌روزرسانی قیمت‌ها انجام نشد." : "Prices could not be refreshed.";
   } finally {
-    pending = false;
+    pending = refresh.disabled = false;
   }
 }
 
+refresh.addEventListener("click", refreshMarketPanel);
 setInterval(refreshMarketPanel, 60_000);
 document.addEventListener("visibilitychange", refreshMarketPanel);
 `;

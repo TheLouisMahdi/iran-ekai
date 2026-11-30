@@ -1,0 +1,56 @@
+[
+  {
+    "minutes": 1,
+    "count": 0,
+    "source": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=1&from=1795428042&to=1796032842",
+    "status": "no_data"
+  },
+  {
+    "minutes": 15,
+    "count": 27360,
+    "source": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=15&from=1790848842&to=1796032842",
+    "off_grid": 25536,
+    "status": "quarantined_resolution_mismatch"
+  },
+  {
+    "minutes": 60,
+    "count": 695,
+    "source": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=60&from=1775296842&to=1796032842",
+    "off_grid": 0,
+    "verified_positive_volume_bars": 377,
+    "models": [
+      {
+        "steps": 1,
+        "selection_n": 219,
+        "holdout_n": 95,
+        "holdout_mae": [
+          538.0526315789474,
+          891.0947368421052,
+          742.9526315789474
+        ],
+        "selected": "persistence",
+        "status": "retrospective_research_only"
+      },
+      {
+        "steps": 4,
+        "selection_n": 153,
+        "holdout_n": 68,
+        "holdout_mae": [
+          1011.7205882352941,
+          3706.073529411765,
+          1022.9779411764706
+        ],
+        "selected": "reversion",
+        "status": "retrospective_research_only"
+      }
+    ],
+    "status": "verified_grid_research_only"
+  },
+  {
+    "minutes": 240,
+    "count": 2097,
+    "source": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=240&from=1764496842&to=1796032842",
+    "off_grid": 1571,
+    "status": "quarantined_resolution_mismatch"
+  }
+]

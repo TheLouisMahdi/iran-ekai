@@ -15,7 +15,7 @@ The matrix is the canonical requirement register. Requirement status reflects ag
 | R-009 | D-009 | Adaptive evidence-based decision engine | T-ADVICE |
 | R-010 | D-010 | Unified economic intelligence web platform | T-UI |
 | R-011 | D-011 | Autonomous software improvement with owner approval | T-CHANGE |
-| R-012 | D-012 | One public repository and minimum external dependencies | T-CHANGE |
+| R-012 | D-012 and D-023 | One authoritative repository and minimum external dependencies. D-023 governs visibility. | T-CHANGE |
 | R-013 | D-013 | Intelligent management of free computational resources | T-OPS |
 | R-014 | D-014 | Open-source product with private owner capabilities | T-PRIVATE |
 | R-015 | D-015 | Production-grade, evidence-based final acceptance | T-OPS |
@@ -48,6 +48,16 @@ The matrix is the canonical requirement register. Requirement status reflects ag
 | R-042 | Project brief | Quantitative baselines and associations | T-ANALYSIS |
 | R-043 | Project brief | Incremental quota-aware scheduling | T-SCHED |
 | R-044 | Project brief | Original and comparative CPI remain separated | T-CPI-BRIDGE |
+| R-045 | D-020 | Authorized project-scoped Windows and browser operations | T-ENV |
+| R-046 | D-021 | Authorized dedicated project accounts with unique credentials | T-OPS / T-PRIVATE |
+| R-047 | D-022 | Authorized Windscribe connectivity diagnostics | T-ENV |
+| R-048 | D-023 | Private repository and deployment | T-VISIBILITY |
+| R-049 | Project brief | Minimum seven-day production observation | T-OBSERVE |
+| R-050 | Project brief | Operating procedures and recovery controls | T-RESTORE |
+| R-051 | Critical implementation gap | Persian hosted inference and genuine economic tool calling with cited evidence | T-HOSTED-LLM |
+| R-052 | Critical implementation gap | Persistent owner-only chat memory with explicit consent and deterministic fallback | T-CHAT-MEMORY |
+| R-053 | Critical implementation gap | Dynamic internet research with Iranian source priority, evidence retention and competing explanations | T-DYNAMIC-RESEARCH |
+| R-054 | Critical implementation gap | Reuse Cloudflare archives and verify the integrated worker before an owner-approved release | T-WORKER-INTEGRATION |
 
 
-CONFIRMED is an agreed requirement or exercised local choice. ASSUMPTION is a temporary premise. PROPOSED is a candidate awaiting evidence. OPEN is unresolved. REJECTED records a declined path. SUPERSEDED preserves an earlier decision after replacement, with replacement and affected tests. No confirmed owner requirement was superseded. ADR-09's role is superseded by D-019. See the decision log for rejected paths and the test plan for acceptance criteria.
+CONFIRMED records agreement. ASSUMPTION is a temporary premise. PROPOSED is a candidate awaiting evidence. OPEN is unresolved. REJECTED records a declined path. SUPERSEDED preserves an earlier decision together with its replacement and affected tests. D-023 supersedes the public visibility provision of D-012. D-019 governs domestic data authority and supersedes ADR-09's source precedence. See the decision log for rejected paths and the test plan for acceptance criteria.

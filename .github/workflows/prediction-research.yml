@@ -1,0 +1,21 @@
+name: Candidate forecast evaluation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "34 4 2 * *"
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: vars.PREDICTION_FREE_RUNNER_ENABLED == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Capture daily means and evaluate candidates
+        run: |
+          node scripts/capture_prediction.mjs
+          node scripts/benchmark_prediction.mjs build/prediction-input build/candidate-models.json
+          cat evidence/prediction-benchmark.json >> "$GITHUB_STEP_SUMMARY"

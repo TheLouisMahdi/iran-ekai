@@ -1,5 +1,7 @@
 # iran'eka'i
 
+The private forecast workspace issues experimental daily predictions for Iranian USD, USDT and 18K gold. [Forecast architecture](PREDICTION_ARCHITECTURE.md) · [Measured acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Calibration](FORECAST_CALIBRATION_REPORT.md).
+
 **Intelligence Beyond Economics.**  
 Technical identifier `iran-ekai`.
 
@@ -7,7 +9,7 @@ The verified checkpoint provides a local Persian and English dashboard, an attri
 
 The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
 
-The owner-only economic chat and daily market archive are available in the Worker code. Deployment and GitHub Pages activation are tracked separately. [Chat, Pages and release checks](docs/CHAT_AND_PAGES.md)
+The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages is disabled. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
 
 ## Start the dashboard
 

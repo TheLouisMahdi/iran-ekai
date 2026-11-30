@@ -1,31 +1,37 @@
 :root {
-  color-scheme: dark;
-  font: 100%/1.75 system-ui, sans-serif;
-  background: #071f1d;
-  color: #eefaf5;
+  color-scheme: light;
+  font: 100%/1.75 system-ui, "Segoe UI", sans-serif;
+  background: #EEF2F5;
+  color: #10212D;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
 main {
   max-width: 66rem;
-  min-height: 100dvh;
   margin-inline: auto;
-  padding: clamp(1.5rem, 6vw, 5rem);
-  display: grid;
-  align-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
 }
-header { border-block-end: 1px solid #426861; padding-block-end: 1.25rem; }
-.name { font-size: 1.25rem; font-weight: 750; margin: 0; text-align: start; }
-.tag { color: #a7cdc2; font-size: .9rem; margin: .2rem 0 0; }
-section { padding-block: clamp(2rem, 7vw, 5rem); }
-h1 { font-size: clamp(2rem, 7vw, 4.5rem); line-height: 1.28; margin: 0; }
-.intro { max-width: 35rem; font-size: clamp(1rem, 3vw, 1.25rem); color: #d2e7e0; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.7rem .8rem; }
-a { color: #99ead0; text-underline-offset: .25em; }
-.actions a { border: 1px solid #79bcab; border-radius: .65rem; padding: .6rem 1rem; text-decoration: none; }
-a:hover { text-decoration: underline; }
-a:focus-visible { outline: 3px solid #c1fce8; outline-offset: 4px; }
-a.primary { background: #a3f0d8; color: #07241d; font-weight: 700; }
-.access, footer { font-size: .9rem; color: #a7cdc2; }
-footer { border-block-start: 1px solid #426861; padding-block-start: 1rem; }
-footer span { margin-inline: .35rem; }
+header {
+  background: linear-gradient(105deg, #273A45, #334852);
+  color: white;
+  padding: .9rem 1.3rem;
+  border-radius: .95rem;
+}
+.name { font-size: 1.4rem; font-weight: 800; margin: 0; text-align: right; }
+section {
+  margin-block: 1rem;
+  background: #FFF;
+  border-radius: 1rem;
+  box-shadow: 0 7px 23px #273a450b;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+h1 { font-size: clamp(1.5rem, 5vw, 2.6rem); line-height: 1.35; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.2rem .8rem; }
+a { color: #086da5; text-underline-offset: .25em; }
+.actions a { background: #e6f3fc; border-radius: .65rem; padding: .5rem .9rem; text-decoration: none; font-weight: 650; }
+.actions a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid #087ABB; outline-offset: 4px; }
+a.primary { background: #086da5; color: white; }
+.access, footer { font-size: .87rem; color: #60717D; }
+.access { margin-block: .5rem 0; }
+footer { display: flex; gap: .6rem; flex-wrap: wrap; padding-inline: .25rem; }

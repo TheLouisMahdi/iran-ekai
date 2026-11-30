@@ -1,0 +1,13 @@
+{
+  "version": "d10764b5-12da-4272-935b-bc7627cbcb23",
+  "schedules": [
+    "* * * * *",
+    "17 */6 * * *"
+  ],
+  "durable_namespaces": [
+    "INTELLIGENCE=1c356f65738f4edbb351eaeeda1f990c",
+    "MARKET_QUOTES=7da8626e14f9429c9125196960c45672",
+    "OFFICIAL_CPI=e26f3f42649547eb95ebef7a68253c6f"
+  ],
+  "ai_enabled": "1"
+}

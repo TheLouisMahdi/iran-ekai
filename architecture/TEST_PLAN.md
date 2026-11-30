@@ -32,3 +32,7 @@ See `../evidence/VERIFICATION.md` for measured Phase 0 results. Later manual gat
 | T-VISIBILITY | Query repository metadata and review hosting exposure | Only the designated GitHub repository exists for the project, visibility PRIVATE, and hosted routes require approved private access |
 | T-OBSERVE | Save one record per day from hosted production below the budget | At least seven observed days, reported origin and auth outcomes and measured service charge |
 | T-RESTORE | Verify source database, run consistent backup and restore into a fresh destination | Integrity and foreign keys pass, counts and raw provenance match |
+| T-HOSTED-LLM | Send fixed Persian economics prompts to hosted models and exercise structured calls with synthetic data | Record scores, provider errors, tool names, outputs and evidence IDs |
+| T-CHAT-MEMORY | Exercise opted-in turns, reload the front end and restart the runtime using the same storage | Retained context feeds the follow-up, anonymous reads fail and owner clearing removes the saved transcript |
+| T-DYNAMIC-RESEARCH | Search Iranian sources with model-generated public keywords and compare conflicting results | Retain retrieval and publication dates, publisher URLs and digests. Mark unresolved disagreements and missing evidence |
+| T-WORKER-INTEGRATION | Bundle existing and new bindings, test the private route with actual inference in isolation, then verify the approved release | Existing archives and access policy remain intact. The model selects real tools and evidence survives the next request |

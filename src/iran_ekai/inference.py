@@ -98,11 +98,19 @@ class WorkersAI:
     def complete(self, policy, prompt):
         start = perf_counter()
         result = exchange(f"https://api.cloudflare.com/client/v4/accounts/{self.account_id}/ai/run/{self.model}",
-                          {"messages": messages(policy, prompt), "max_tokens": 128,
-                           "temperature": 0, "stream": False}, authorization=self.token)
+                          {"messages": messages(policy, prompt), "max_tokens": 512,
+                           "reasoning_effort": "low", "stream": False, "store": False}, authorization=self.token)
         payload = result.get("result")
-        if not result.get("success") or not isinstance(payload, dict) or not isinstance(payload.get("response"), str):
+        if not result.get("success") or not isinstance(payload, dict):
             raise InferenceUnavailable("Workers AI response is unavailable")
+        content = payload.get("response")
+        choices = payload.get("choices")
+        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+            message = choices[0].get("message")
+            if isinstance(message, dict):
+                content = message.get("content")
+        if not isinstance(content, str) or not content.strip():
+            raise InferenceUnavailable("Workers AI returned no completed answer")
         usage = payload.get("usage") or {}
-        return InferenceResult(payload["response"], self.model, perf_counter() - start,
+        return InferenceResult(content, self.model, perf_counter() - start,
                                usage.get("prompt_tokens"), usage.get("completion_tokens"))

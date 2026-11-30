@@ -5,11 +5,22 @@ workers_dev = false
 preview_urls = false
 upload_source_maps = false
 
+[ai]
+binding = "AI"
+
+[vars]
+OWNER_LLM_ENABLED = "0"
+AUTONOMOUS_RESEARCH_ENABLED = "0"
+
 [exports.OfficialCpiArchive]
 type = "durable-object"
 storage = "sqlite"
 
 [exports.MarketQuoteArchive]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.IntelligenceArchive]
 type = "durable-object"
 storage = "sqlite"
 
@@ -20,6 +31,10 @@ class_name = "OfficialCpiArchive"
 [[durable_objects.bindings]]
 name = "MARKET_QUOTES"
 class_name = "MarketQuoteArchive"
+
+[[durable_objects.bindings]]
+name = "INTELLIGENCE"
+class_name = "IntelligenceArchive"
 
 [triggers]
 crons = ["17 */6 * * *", "* * * * *"]
