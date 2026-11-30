@@ -1,4 +1,4 @@
-import { shadowForecast, scoreShadow } from "./prediction-shadow.mjs";
+import { shadowForecast, scoreShadow, shadowVersion } from "./prediction-shadow.mjs";
 import { reviewPerformance } from "./prediction-monitor.mjs";
 import { eventContext } from "./prediction-context.mjs";
 import models from "./prediction-models.json" with {type:"json"};
@@ -36,6 +36,18 @@ export async function updatePredictions(storage,target) {
   const key="prediction-status:"+target;
   const prior=await storage.get(key);
   if(prior?.status==="issued" && prior.day===dayLabel(Math.floor(now/dayMs))){
+    // Add a separately timed challenger to still-open issues from a previous release.
+    if(prior.shadow_version!==shadowVersion) await storage.transaction(async tx=>{
+      const existing=await tx.list({prefix:"issue:"+prior.day+":"+target+":"});
+      for(const row of existing.values()){
+        if(row.shadow || Date.parse(row.target_day)<=now || row.model!==models.version || await tx.get("shadow:"+row.id))continue;
+        const past=await tx.list({prefix:"evaluation:"+target+":"+row.horizon_days+":",reverse:true,limit:250});
+        const shadow=shadowForecast({...row,issued_at:new Date(now).toISOString()},[...past.values()]);
+        if(shadow)await tx.put("shadow:"+row.id,shadow);
+      }
+      prior.shadow_version=shadowVersion;
+      await tx.put(key,prior);
+    });
     const newlyKnown=eventContext(target,now).filter(e=>Date.parse(e.known_at)>prior.at);
     if(newlyKnown.length) await storage.transaction(async tx=>{
       for(const event of newlyKnown){
@@ -75,7 +87,7 @@ export async function updatePredictions(storage,target) {
           candidate_errors:actual===undefined?null:Object.fromEntries(Object.entries(record.candidates).map(([k,p])=>[k,Math.abs(p-actual)])),
           covered80:actual===undefined?null:actual>=record.intervals[80][0] && actual<=record.intervals[80][1],
           scaled_residual:actual===undefined?null:Math.log(actual/record.point)/Math.max(.001,record.features.volatility),
-          shadow_score:actual===undefined?null:scoreShadow(record.shadow,actual,record.features.level),
+          shadow_score:actual===undefined?null:scoreShadow(record.shadow??await tx.get("shadow:"+record.id),actual,record.features.level),
           actual:actual??null,status:actual===undefined?"missing_observation":"scored",
           error:actual===undefined?null:record.point-actual};
         const receipt=(retry?"backfill:":"score:")+record.id;
@@ -89,7 +101,7 @@ export async function updatePredictions(storage,target) {
     });
     const issued=Date.now();
     const {rows}=issueFromSeries(target,series,received,issued,digest);
-    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued};
+    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued,shadow_version:shadowVersion};
     await storage.transaction(async tx=>{
       for(const row of rows) {
         if(await tx.get("issue:"+row.id)) continue;

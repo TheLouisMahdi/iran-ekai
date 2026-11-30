@@ -103,3 +103,12 @@ test("unattended receipts count distinct scheduler slots only",async()=>{
   const checks=[...map.values()][0].checks;
   assert.equal(Object.keys(checks).length,1);assert.equal(checks["6-usd"].observed_at,new Date(at+1500).toISOString());
 });
+
+test("challenger recorded later cannot appear at the earlier original issue time",async()=>{
+  const issued_at="2027-01-01T08:00:00.000Z";
+  const shadow={issued_at:"2027-01-01T10:00:00.000Z"};
+  const storage={list:()=>new Map([["issue",{id:"v1",issued_at}]]),get:k=>k==="shadow:v1"?shadow:null};
+  const q={target:"usd",day:"2027-01-01",days:1,cutoff:issued_at};
+  assert.equal((await lookupIssue(storage,q)).shadow,null);
+  assert.deepEqual((await lookupIssue(storage,{...q,cutoff:shadow.issued_at})).shadow,shadow);
+});

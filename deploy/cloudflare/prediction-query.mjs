@@ -28,7 +28,8 @@ export async function lookupIssue(storage,q) {
   if(!row)return {...q,status:"unavailable",reason:"no_issue_at_cutoff"};
   const correction=await storage.get("backfill:"+row.id);
   const score=correction?.observed_at<=q.cutoff ? correction : await storage.get("score:"+row.id);
-  return {...row,status:"experimental",outcome:score?.observed_at<=q.cutoff?score:null};
+  const shadow=row.shadow??await storage.get("shadow:"+row.id);
+  return {...row,shadow:shadow?.issued_at<=q.cutoff?shadow:null,status:"experimental",outcome:score?.observed_at<=q.cutoff?score:null};
 }
 export function scenarioQuery(params){
   const principal=Number(params.get("principal")),years=Number(params.get("years"));
