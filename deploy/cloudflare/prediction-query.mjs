@@ -30,7 +30,9 @@ export async function lookupIssue(storage,q) {
   const score=correction?.observed_at<=q.cutoff ? correction : await storage.get("score:"+row.id);
   const shadow=row.shadow??await storage.get("shadow:"+row.id);
   const direction = row.direction_probability ?? await storage.get("direction:" + row.id);
+  const barrier = Object.hasOwn(row, "barrier_distribution") ? null : await storage.get("barrier:" + row.id);
   return {...row,
+    ...(barrier?.issued_at <= q.cutoff ? { barrier_distribution:barrier.distribution, barrier_evidence:barrier.evidence } : {}),
     ...(direction?.issued_at <= q.cutoff || row.direction_probability ? { direction_probability:direction } : {}),
     shadow:shadow?.issued_at<=q.cutoff?shadow:null,status:"experimental",outcome:score?.observed_at<=q.cutoff?score:null};
 }

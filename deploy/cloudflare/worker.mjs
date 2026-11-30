@@ -123,11 +123,11 @@ async function chatResponse(request, url, env) {
 }
 
 const evidenceSources = env => ({ official: () => officialState(env), market: () => marketState(env),
-  history: () => marketHistory(env), prediction: (target, days) => currentPrediction(async (path, input) => {
+  history: () => marketHistory(env), prediction: (target, days, threshold) => currentPrediction(async (path, input) => {
     const response = await intelligenceRequest(env, path, input);
     if (!response.ok) throw Error("prediction_storage_unavailable");
     return response.json();
-  }, target, days) });
+  }, target, days, threshold) });
 const isChatOrigin = (request, url) => request.headers.get("Origin") === url.origin &&
   request.headers.get("X-Ekai-Chat") === "1";
 const intelligenceRoutes = {
