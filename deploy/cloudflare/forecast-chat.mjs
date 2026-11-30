@@ -8,15 +8,15 @@ import { compactPrediction } from "./prediction-service.mjs";
 
 const clockWords = [
   ["minutes", /(?:دقایق|دقیقه|minute|[0-9]m\b)/u],
-  [1, /(?:فردا|فردآ|روز بعد|یک روز|1\s*روز|24\s*(?:ساعت|h)|tomorrow|next day|one day)/u],
+  [1, /(?:فردا|فردآ|روز بعد|یک روز|1\s*روز|24\s*(?:ساعت|h)|tomorrow|next day|one[ -]day|24[ -]hours?)/u],
   ["hours", /(?:چند ساعت|ساعت\s*(?:دیگه|دیگر|آینده|بعد)|[1-9]\s*hours?\b|hourly|intraday)/u],
-  [3, /(?:(?:سه|3)\s*روز|three days|3d\b)/u],
-  [7, /(?:هفت(?:ه|ۀ)\s*(?:ی\s*)?(?:بعد|اینده|آینده|دیگه|دیگر)|یک هفته|(?:هفت|7)\s*روز|next week|(?:one|a) week|seven days|7d\b)/u],
-  [14, /(?:(?:دو|2)\s*هفته|(?:چهارده|14)\s*روز|two weeks|14d\b)/u],
-  ["3mo", /(?:(?:سه|3)\s*ماه|three months|quarter ahead)/u],
-  ["6mo", /(?:(?:شش|6)\s*ماه|نیم\s*سال|six months|half a year)/u],
-  ["2y", /(?:(?:دو|2)\s*سال|two years)/u],
-  ["1y", /(?:سال\s*(?:بعد|آینده|اینده)|(?:یک|1)\s*سال|next year|one year)/u],
+  [3, /(?:(?:سه|3)\s*روز|three[ -]days?|3d\b)/u],
+  [7, /(?:هفت(?:ه|ۀ)\s*(?:ی\s*)?(?:بعد|اینده|آینده|دیگه|دیگر)|یک هفته|(?:هفت|7)\s*روز|next week|(?:one|a) week|seven[ -]days?|\b7[ -]days?|7d\b)/u],
+  [14, /(?:(?:دو|2)\s*هفته|(?:چهارده|14)\s*روز|two[ -]weeks?|14d\b)/u],
+  ["3mo", /(?:(?:سه|3)\s*ماه|three[ -]months?|quarter ahead)/u],
+  ["6mo", /(?:(?:شش|6)\s*ماه|نیم\s*سال|six[ -]months?|half a year)/u],
+  ["2y", /(?:(?:دو|2)\s*سال|two[ -]years?)/u],
+  ["1y", /(?:سال\s*(?:بعد|آینده|اینده)|(?:یک|1)\s*سال|next year|one[ -]year)/u],
   [30, /(?:ماه\s*(?:بعد|آینده|اینده)|(?:یک|1)\s*ماه|(?:سی|30)\s*روز|next month|one month|30d\b)/u],
 ];
 
@@ -61,7 +61,8 @@ export function forecastIntent(question, history = [], context = null, saved = n
   const scenario = conditional.test(current.text);
   const comparing = compare.test(current.text) && previousHorizon !== null;
   const explaining = why.test(current.text) && previousHorizon !== null;
-  const horizon = current.horizon ?? (comparing || explaining || scenario ? previousHorizon : null);
+  const probabilityFollowup = /^(?:و )?(?:احتمالش چقدره|احتمال افزایش چقدره|چند درصد احتمال داره|how likely)[؟? .]*$/u.test(current.text);
+  const horizon = current.horizon ?? (comparing || explaining || scenario || probabilityFollowup ? previousHorizon : null);
   if (horizon === null && !future.test(current.text)) return null;
   // a numbered calculation or a conditional shock is not a price forecast
   if (!assets.length && !current.assets.length && !future.test(current.text) &&

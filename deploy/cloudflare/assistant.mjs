@@ -47,7 +47,7 @@ function route({ question, context }) {
   const past = /دیروز|پریروز|هفته\s*(?:ی )?پیش|گذشته|پارسال|ماه پیش|\b(?:13|14|19|20)\d{2}\b|yesterday|last (?:week|month|year)|history|historical/u.test(q);
   const asksFuture = /فردا|هفته بعد|ماه بعد|پیش بینی|بخر|بفروش|tomorrow|next week|forecast|should i buy|should i sell/u.test(q);
   if (asksFuture) return { type: "forecast" };
-  if (/تعلیق|بازگشایی|توقف\s*معامله|suspension|resum(?:e|ption)|trading halt/u.test(q)) return { type: "suspension" };
+  if (/تعلیق|بازگشایی|توقف\s*(?:معامله|معاملات|خرید)|suspension|resum(?:e|ption)|trading halt/u.test(q)) return { type: "suspension" };
   if (/رویداد|تحریم|مذاکرات|بودجه|\bevents?\b|sanctions|negotiat|budget/u.test(q)) {
     return { type: "events", category: /تحریم|sanction/u.test(q) ? "sanction"
       : /مذاکرات|negotiat/u.test(q) ? "negotiation" : /بودجه|budget/u.test(q) ? "budget" : null };
@@ -203,6 +203,8 @@ async function historyAnswer(intent, lang, history) {
   }
   return makeResponse(sources.length === selected.length ? "answered" : "partial", lines.join("\n"), sources);
 }
+
+export const isTradingStatusQuestion = question => route(question).type === "suspension";
 
 export async function answerQuestion(question, sources) {
   const { lang } = question;

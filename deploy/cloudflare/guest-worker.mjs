@@ -3,7 +3,7 @@ import { targets } from "./prediction-core.mjs";
 import { lookupIssue } from "./prediction-query.mjs";
 import { updatePredictions } from "./prediction-service.mjs";
 import { runAgent, workersInference } from "./agent.mjs";
-import { answerQuestion, parseQuestion } from "./assistant.mjs";
+import { answerQuestion, parseQuestion, isTradingStatusQuestion } from "./assistant.mjs";
 import { collectMarketSource } from "./market-quotes.mjs";
 import { marketView, parseDomestic, parseWorldGold } from "./market-data.mjs";
 import { readJson } from "./request-json.mjs";
@@ -120,8 +120,11 @@ export default {
     const forecast = await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context);
     const forecast_context = conversationTopic(question.question, history, question.context, payload.forecast_context);
     if (forecast) return json({ ...forecast, forecast_context });
+    if (isTradingStatusQuestion(question)) return json({ ...await answerQuestion(question, sources), forecast_context });
     let result;
     let exhausted = false;
+    let timeout;
+    let timedOut = false;
     try {
       const model = workersInference(env.AI);
       const budget = env.GUEST_BUDGET.getByName("public-inference");
@@ -131,12 +134,21 @@ export default {
           exhausted = claim.status === 429;
           throw Error("budget_unavailable");
         }
+        if (timedOut) throw Error("inference_timed_out");
         return model.complete(messages, tools);
       } };
-      result = await runAgent({ inference, sources, ...question, history });
+      const deadline = new Promise((_, reject) => {
+        timeout = setTimeout(() => {
+          timedOut = true;
+          reject(Error("inference_timed_out"));
+        }, 15_000);
+      });
+      result = await Promise.race([runAgent({ inference, sources, ...question, history }), deadline]);
     } catch {
       result = await answerQuestion(question, sources);
       result.fallback_reason = exhausted ? "daily_budget_exhausted" : "inference_unavailable";
+    } finally {
+      clearTimeout(timeout);
     }
     const { answer, citations, method, status, context, fallback_reason } = result;
     return json({ answer, citations, method, status, context, forecast_context, fallback_reason,

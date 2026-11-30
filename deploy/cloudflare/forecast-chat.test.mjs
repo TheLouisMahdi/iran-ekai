@@ -13,6 +13,8 @@ test("Persian chat retains multiple assets through forecasts, scenarios, and com
   assert.equal(state.horizon, "3mo");
   assert.deepEqual(forecastIntent("با طلا مقایسه کن", [], null, state).assets, ["usd","usdt","gold-18k"]);
   assert.equal(forecastIntent("قیمت تتر ۲۴ ساعت دیگه", [], null).horizon, 1);
+  assert.equal(forecastIntent("احتمالش چقدره؟", [], null, {assets:["usd"],horizon:7}).horizon, 7);
+  assert.equal(forecastIntent("What is the seven-day forecast for 18K gold?").horizon, 7);
   assert.equal(forecastIntent("دلار دو هفته پیش چند بود", [], null), null);
   assert.match((await forecastAnswer("اگه تتر بازگشایی بشه چی", "fa", {}, [], null, state)).answer, /مشروط/u);
 });
