@@ -275,3 +275,18 @@ test("scheduled Persian suite shares quota, isolates private memory and retains 
   at+=60000;await store.put("quota",{day:"2026-12-02",used:6});await scheduledEvaluation(env,{},ask,at);
   assert.equal(calls,1);assert.equal((await store.get("quota")).used,6);
 });
+
+test("opted-in forecast turns persist without spending owner inference quota", async () => {
+  const storage = new MemoryStorage();
+  const today = new Date().toISOString().slice(0, 10);
+  await storage.put("quota", { day:today, used:8 });
+  const env = testEnv(assert.fail, storage);
+  const question = "پیش‌بینی دلار یک سال دیگر چیست؟";
+  const result = await (await chat(env, question)).json();
+  assert.equal(result.method, "forecast_analysis");
+  const history = await (await fetchWorker(env, "/api/memory")).json();
+  assert.equal(history[0].question, question);
+  assert.equal((await storage.get("quota")).used, 8);
+  await chat(env, "دلار برای سه ماه بعد؟", { use_model:false });
+  assert.equal((await (await fetchWorker(env, "/api/memory")).json()).length, 1);
+});

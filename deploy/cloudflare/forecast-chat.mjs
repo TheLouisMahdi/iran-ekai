@@ -78,8 +78,11 @@ export async function currentPrediction(archive, target, horizon) {
   if (!targets.includes(target) || !horizons.includes(horizon)) return { status:"unavailable", reason:"unsupported_model" };
   const query = () => forecastQuery(new URLSearchParams({ target, horizon: horizon === 1 ? "24h" : horizon + "d" }));
   const cached = await archive("/lookup-prediction", query());
-  if (cached.status === "experimental") return compactPrediction(cached);
-  const update = await archive("/update-prediction", { target });
+  if (cached.status === "experimental" &&
+      (Object.hasOwn(cached, "direction_probability") || ![1, 3, 7].includes(horizon))) return compactPrediction(cached);
+  const update = await archive("/update-prediction", { target }).catch(() => null);
+  if (!update && cached.status === "experimental") return compactPrediction(cached);
+  if (!update) return { status:"unavailable", reason:"archive_unavailable" };
   if (update.status !== "issued") return { status:"unavailable", reason:update.reason ?? "no_fresh_issue" };
   return compactPrediction(await archive("/lookup-prediction", query()));
 }
