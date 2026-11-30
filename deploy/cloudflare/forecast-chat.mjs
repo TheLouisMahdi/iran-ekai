@@ -183,7 +183,7 @@ export async function forecastAnswer(question, lang, sources, history = [], cont
       events.length ? t("رویدادهای مرتبط در آرشیو: ", "Related archived events: ") +
         events.map(event => event.announced + " (" + event.category + ")").join("، ") : "",
       t("تغییر دسترسی به معاملات، روش منبع یا رژیم بازار می‌تواند برآورد را نامعتبر کند.", "Changes in trading access, source methodology or market regime can invalidate this estimate."),
-      t("شناسهٔ ثبت: ", "Recorded issue: ") + row.id].filter(Boolean).join("\n\n");
+      t("شناسهٔ ثبت: ", "Recorded issue: ") + row.id.split(":").slice(0, 3).join(":")].filter(Boolean).join("\n\n");
   });
   return { ...base, status: successful === records.length ? "answered" : "partial", answer:sections.join("\n\n"), citations:[...citations.values()] };
 }

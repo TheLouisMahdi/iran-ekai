@@ -102,7 +102,7 @@ function quantitativeAnswer(receipts, question, answer, lang) {
       ids.push(...evidence.map(item=>item.id));
       const unit = fa ? (data.target==="gold-18k"?"تومان برای هر گرم":"تومان برای هر "+(data.target==="usd"?"دلار":"تتر")) : data.evidence.unit;
       lines.push((fa?"برآورد آزمایشی":"Experimental estimate")+" · "+data.target_day+" UTC · "+fmt.format(data.point)+" "+unit+" "+mark,
-        (fa?"شناسهٔ پیش‌بینی":"Forecast ID")+" · "+data.id);
+        (fa?"شناسهٔ پیش‌بینی":"Forecast ID")+" · "+data.id.split(":").slice(0, 3).join(":"));
       if (data.direction_probability) lines.push((fa ? "احتمال برآوردی بالاتر بودن میانگین روز هدف از پایهٔ مدل: " :
         "Estimated chance that the target daily average exceeds the model reference: ") +
         fmt.format(100 * data.direction_probability.up) + "%");
