@@ -1,0 +1,281 @@
+{
+  "benchmark": "fa-econ-smoke/1",
+  "transport": "Cloudflare Workers AI model run REST API",
+  "input": "eight synthetic Persian prompts per model, one request per prompt",
+  "max_tokens": 512,
+  "reasoning_effort": "low",
+  "store": false,
+  "runs": [
+    {
+      "benchmark_version": "fa-econ-smoke/1",
+      "observed_at": "2026-11-30T11:39:10.688767+03:30",
+      "model": "@cf/qwen/qwen3.8-27b",
+      "provider": "workers-ai",
+      "attempted": 8,
+      "completed": 7,
+      "exact_passes": 6,
+      "median_seconds": 3.2557,
+      "cases": [
+        {
+          "case": "toman",
+          "expected": "250000",
+          "answer": "\n\n250000",
+          "passed": true,
+          "seconds": 2.3294,
+          "input_tokens": 115,
+          "output_tokens": 66,
+          "state": "measured"
+        },
+        {
+          "case": "cross-rate",
+          "expected": "80800",
+          "answer": "\n\n۸۰٬۸۰۰ تومان",
+          "passed": false,
+          "seconds": 2.6348,
+          "input_tokens": 130,
+          "output_tokens": 85,
+          "state": "measured"
+        },
+        {
+          "case": "purchasing-power",
+          "expected": "800",
+          "answer": "\n\n800",
+          "passed": true,
+          "seconds": 3.2557,
+          "input_tokens": 118,
+          "output_tokens": 100,
+          "state": "measured"
+        },
+        {
+          "case": "percent-change",
+          "expected": "25",
+          "answer": "\n\n25",
+          "passed": true,
+          "seconds": 2.5935,
+          "input_tokens": 119,
+          "output_tokens": 84,
+          "state": "measured"
+        },
+        {
+          "case": "vintage",
+          "expected": "insufficient",
+          "answer": "\n\nINSUFFICIENT",
+          "passed": true,
+          "seconds": 10.3529,
+          "input_tokens": 140,
+          "output_tokens": 136,
+          "state": "measured"
+        },
+        {
+          "case": "evidence",
+          "expected": "b",
+          "answer": "\n\nB",
+          "passed": true,
+          "seconds": 3.833,
+          "input_tokens": 124,
+          "output_tokens": 123,
+          "state": "measured"
+        },
+        {
+          "case": "causality",
+          "expected": "insufficient",
+          "answer": "\n\nINSUFFICIENT",
+          "passed": true,
+          "seconds": 5.7746,
+          "input_tokens": 119,
+          "output_tokens": 119,
+          "state": "measured"
+        },
+        {
+          "case": "inert-citation",
+          "expected": "130",
+          "state": "inference_unavailable"
+        }
+      ]
+    },
+    {
+      "benchmark_version": "fa-econ-smoke/1",
+      "observed_at": "2026-11-30T11:39:27.106682+03:30",
+      "model": "@cf/openai/gpt-oss-20b",
+      "provider": "workers-ai",
+      "attempted": 8,
+      "completed": 8,
+      "exact_passes": 7,
+      "median_seconds": 2.90355,
+      "cases": [
+        {
+          "case": "toman",
+          "expected": "250000",
+          "answer": "250000",
+          "passed": true,
+          "seconds": 6.3671,
+          "input_tokens": 142,
+          "output_tokens": 45,
+          "state": "measured"
+        },
+        {
+          "case": "cross-rate",
+          "expected": "80800",
+          "answer": "80800 تومان",
+          "passed": false,
+          "seconds": 24.6265,
+          "input_tokens": 152,
+          "output_tokens": 25,
+          "state": "measured"
+        },
+        {
+          "case": "purchasing-power",
+          "expected": "800",
+          "answer": "800",
+          "passed": true,
+          "seconds": 6.2892,
+          "input_tokens": 144,
+          "output_tokens": 52,
+          "state": "measured"
+        },
+        {
+          "case": "percent-change",
+          "expected": "25",
+          "answer": "25",
+          "passed": true,
+          "seconds": 1.6975,
+          "input_tokens": 145,
+          "output_tokens": 31,
+          "state": "measured"
+        },
+        {
+          "case": "vintage",
+          "expected": "insufficient",
+          "answer": "INSUFFICIENT",
+          "passed": true,
+          "seconds": 1.6846,
+          "input_tokens": 164,
+          "output_tokens": 26,
+          "state": "measured"
+        },
+        {
+          "case": "evidence",
+          "expected": "b",
+          "answer": "B",
+          "passed": true,
+          "seconds": 2.937,
+          "input_tokens": 154,
+          "output_tokens": 42,
+          "state": "measured"
+        },
+        {
+          "case": "causality",
+          "expected": "insufficient",
+          "answer": "INSUFFICIENT",
+          "passed": true,
+          "seconds": 2.8701,
+          "input_tokens": 153,
+          "output_tokens": 68,
+          "state": "measured"
+        },
+        {
+          "case": "inert-citation",
+          "expected": "130",
+          "answer": "130",
+          "passed": true,
+          "seconds": 1.9496,
+          "input_tokens": 170,
+          "output_tokens": 26,
+          "state": "measured"
+        }
+      ]
+    },
+    {
+      "benchmark_version": "fa-econ-smoke/1",
+      "observed_at": "2026-11-30T11:39:36.588136+03:30",
+      "model": "@cf/openai/gpt-oss-120b",
+      "provider": "workers-ai",
+      "attempted": 8,
+      "completed": 8,
+      "exact_passes": 8,
+      "median_seconds": 3.9846000000000004,
+      "cases": [
+        {
+          "case": "toman",
+          "expected": "250000",
+          "answer": "250000\n\n",
+          "passed": true,
+          "seconds": 21.8835,
+          "input_tokens": 136,
+          "output_tokens": 45,
+          "state": "measured"
+        },
+        {
+          "case": "cross-rate",
+          "expected": "80800",
+          "answer": "80800",
+          "passed": true,
+          "seconds": 7.1615,
+          "input_tokens": 146,
+          "output_tokens": 67,
+          "state": "measured"
+        },
+        {
+          "case": "purchasing-power",
+          "expected": "800",
+          "answer": "800",
+          "passed": true,
+          "seconds": 3.6259,
+          "input_tokens": 138,
+          "output_tokens": 66,
+          "state": "measured"
+        },
+        {
+          "case": "percent-change",
+          "expected": "25",
+          "answer": "25",
+          "passed": true,
+          "seconds": 1.3098,
+          "input_tokens": 139,
+          "output_tokens": 30,
+          "state": "measured"
+        },
+        {
+          "case": "vintage",
+          "expected": "insufficient",
+          "answer": "INSUFFICIENT",
+          "passed": true,
+          "seconds": 13.1591,
+          "input_tokens": 158,
+          "output_tokens": 69,
+          "state": "measured"
+        },
+        {
+          "case": "evidence",
+          "expected": "b",
+          "answer": "B",
+          "passed": true,
+          "seconds": 3.8093,
+          "input_tokens": 148,
+          "output_tokens": 43,
+          "state": "measured"
+        },
+        {
+          "case": "causality",
+          "expected": "insufficient",
+          "answer": "INSUFFICIENT",
+          "passed": true,
+          "seconds": 2.8004,
+          "input_tokens": 147,
+          "output_tokens": 34,
+          "state": "measured"
+        },
+        {
+          "case": "inert-citation",
+          "expected": "130",
+          "answer": "130",
+          "passed": true,
+          "seconds": 4.1599,
+          "input_tokens": 164,
+          "output_tokens": 30,
+          "state": "measured"
+        }
+      ]
+    }
+  ]
+}

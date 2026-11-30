@@ -1,0 +1,46 @@
+{
+  "measured": "2026-11-30T10:09:28.951Z",
+  "transport": "Single local Node process; live upstream download, validation and inference, no issue committed",
+  "batch_elapsed_ms": 2222.9282000000003,
+  "batch": [
+    {
+      "target": "usd",
+      "elapsed_ms": 2099.1661,
+      "calculated": 5,
+      "digest": "244859f645f6accdada2999deb67879c569379e480ec7659ba6130794ee484a0"
+    },
+    {
+      "target": "usdt",
+      "elapsed_ms": 2175.4748,
+      "calculated": 5,
+      "digest": "0c7a53b83446f095eac7c9a48dd3111b4b6332f78c40615587f15f069704fad8"
+    },
+    {
+      "target": "gold-18k",
+      "elapsed_ms": 2057.7263,
+      "calculated": 5,
+      "digest": "60690b5c5cba2fc8f8c36861f160b851f239472450cbe485a3471943510696c3"
+    }
+  ],
+  "valuation_sources": [
+    "https://nerkhara.com/api/v1/latest.json",
+    "https://api.exchange.coinbase.com/products/USDT-USD/ticker"
+  ],
+  "reference": {
+    "status": "indicative_only",
+    "value": 296552.627,
+    "unit": "toman/USDT",
+    "domestic_time": "2026-11-30T10:07:07.000Z",
+    "international_time": "2026-11-30T10:09:17.034174125Z",
+    "USDT_USD": 0.99883,
+    "USD_toman": 296900,
+    "international_spread_usd": 0.00000999999999995449,
+    "trading_permission": "unknown",
+    "executable": false,
+    "fees_and_transfers": "unknown",
+    "source_hashes": [
+      "022760b0e9f8d700c1277321f621151e88f0d6dd47034d28e66a4b6e30d70668",
+      "83ef60189b5067f595f40e55bd5c74ae9739b59279d4032db8f02f043c159460"
+    ]
+  }
+}

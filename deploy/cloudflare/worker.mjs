@@ -1,84 +1,39 @@
+import { forecastQuery, scenarioQuery } from "./prediction-query.mjs";
 import snapshot from "./snapshot.json" with { type: "json" };
 import { initialState, OfficialCpiArchive } from "./official-cpi.mjs";
-import { initialMarketState, instruments, MarketQuoteArchive } from "./market-quotes.mjs";
+import { initialMarketState, MarketQuoteArchive } from "./market-quotes.mjs";
 import { marketClient } from "./market-client.mjs";
-import { answerQuestion, parseQuestion } from "./assistant.mjs";
+import { parseQuestion } from "./assistant.mjs";
 import { chatClient } from "./chat-client.mjs";
+import { ownerPage, ownerClient } from "./owner-panel.mjs";
+import { IntelligenceArchive } from "./intelligence-archive.mjs";
+import { answerWithIntelligence, intelligenceRequest, ownerInferenceEnabled, runResearch, scheduledIntelligence } from "./intelligence-runtime.mjs";
 
-export { OfficialCpiArchive, MarketQuoteArchive };
+import { archivedMarkets, marketPanel, oilHistory, referenceHistory } from "./ui-market.mjs";
+import { chatPage } from "./ui-chat.mjs";
+import { escape, sectionHeading, shell } from "./ui-shell.mjs";
+import { style } from "./ui-style.mjs";
+import assets from "./ui-vendor/assets.json" with { type: "json" };
+
+export { OfficialCpiArchive, MarketQuoteArchive, IntelligenceArchive };
 
 const officialArchive = env => env?.OFFICIAL_CPI?.getByName("national");
 const marketArchive = env => env?.MARKET_QUOTES?.getByName("current");
 const marketCron = "* * * * *";
 
 const securityHeaders = {
-  "Content-Security-Policy": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": "default-src 'none'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
 };
-
-const style = `
-:root{color-scheme:light dark;font:100%/1.65 system-ui,sans-serif;--accent:#067968}
-*{box-sizing:border-box}
-body{margin:0;background:#f2f6f6;color:#153030}
-main{max-width:58rem;margin:auto;padding:clamp(1.25rem,5vw,4rem)}
-.masthead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-h1{font-size:2.1rem;line-height:1.15;margin:.5rem 0;letter-spacing:-.05em}
-h2{line-height:1.35;margin-block:0 .5rem}
-a{color:var(--accent)}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.tagline{margin-block:.25rem 1.4rem}
-article{background:white;border:1px solid #a9c9c6;border-radius:1rem;padding:clamp(1rem,4vw,2rem)}
-article+article{margin-block-start:1rem}
-table{width:100%;border-collapse:collapse;text-align:start;font-variant-numeric:tabular-nums}
-th,td{text-align:start;border-block-end:1px solid #b9d4d0;padding:.5rem}
-.market-values{overflow-x:auto}
-footer{margin-block-start:1rem}
-.nav{display:flex;flex-wrap:wrap;gap:1rem}
-.chat{max-width:48rem}
-.chat h3{font-size:1rem;margin:0}
-.chat label{display:block;margin-block-end:.4rem;font-weight:600}
-.chat textarea{width:100%;padding:.75rem;resize:vertical;font:inherit;border:1px solid #638983;border-radius:.6rem}
-.chat button{padding:.55rem .9rem;border:1px solid #638983;border-radius:.6rem;font:inherit;cursor:pointer}
-.chat button[type=submit]{background:#086959;color:white}
-.chat button:disabled{cursor:wait;opacity:.65}
-.examples{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1rem}
-#transcript{list-style:none;display:grid;gap:.65rem;padding:0}
-#transcript>li{padding:.8rem 1rem;border:1px solid #638983;border-radius:.7rem;overflow-wrap:anywhere}
-#transcript p{margin:0;white-space:pre-wrap}
-#chat-status{min-height:1.65rem}
-.chat-actions{margin-block-start:.5rem;display:flex;gap:1rem;align-items:center}
-.chat-actions p{margin:0}
-@media(prefers-color-scheme:dark){:root{--accent:#78e3c6}body{background:#122625;color:#e1f4ef}article{background:#193331;border-color:#5f8f87}th,td{border-color:#5f8f87}}
-`;
-
-const messages = {
-  en: {
-    direction: "ltr", switchUrl: "/fa", switchLanguage: "fa", switchLabel: "فارسی",
-    title: "Iran’s annual consumer price inflation",
-    scope: "Archived comparative data from the World Bank. This series provides international context.",
-    year: "Year", value: "Annual inflation (%)", revision: "Dataset revision",
-    retrieved: "Retrieved", source: "World Bank source", data: "Download JSON",
-  },
-  fa: {
-    direction: "rtl", switchUrl: "/", switchLanguage: "en", switchLabel: "English",
-    title: "تورم سالانه قیمت مصرف‌کننده در ایران",
-    scope: "داده‌های آرشیوی بانک جهانی برای مقایسه بین‌المللی.",
-    year: "سال میلادی", value: "تورم سالانه (درصد)", revision: "نسخه داده",
-    retrieved: "زمان دریافت", source: "منبع بانک جهانی", data: "دریافت داده JSON",
-  },
-};
-
-function escape(value) {
-  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-}
 
 function cpiRows(lang, observation) {
   const fa = lang === "fa";
   const labels = fa ? ["شاخص قیمت مصرف‌کننده", "تورم ماهانه (درصد)", "تورم نقطه‌به‌نقطه (درصد)", "تورم دوازده‌ماهه (درصد)"]
     : ["Consumer price index", "Monthly inflation (%)", "Year-on-year inflation (%)", "Twelve-month inflation (%)"];
   const values = [observation.index, observation.monthly_percent, observation.year_on_year_percent, observation.twelve_month_percent];
-  return labels.map((label, i) => `<tr><th scope="row">${label}</th><td><bdi>${escape(Number(values[i]).toFixed(1))}</bdi></td></tr>`).join("");
+  const format = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return labels.map((label, i) => `<tr><th scope="row">${label}</th><td><bdi>${format.format(Number(values[i]))}</bdi></td></tr>`).join("");
 }
 
 function officialPanel(lang, { latest, last_attempt: attempt, republication }) {
@@ -88,13 +43,13 @@ function officialPanel(lang, { latest, last_attempt: attempt, republication }) {
     : attempt ? (fa ? "منبع رسمی بررسی شد." : "Official source checked.")
       : (fa ? "گزارش رسمی تأییدشده. نتیجهٔ نخستین بررسی زمان‌بندی‌شده هنوز ثبت نشده است."
         : "Verified official release. No scheduled check has been recorded yet.");
-  return `<article aria-labelledby="official-title">
-  <h2 id="official-title">${fa ? "شاخص ملی قیمت مصرف‌کننده | مرکز آمار ایران" : "National CPI | Statistical Center of Iran"}</h2>
-  <p>${fa ? "کل خانوارهای کشور · ماه شمسی" : "All households nationwide · Solar Hijri month"}
+  return `<article class="panel data-panel" aria-labelledby="official-title">
+  ${sectionHeading("official-title", fa ? "شاخص ملی قیمت مصرف‌کننده" : "National consumer price index", "markets")}
+  <p class="source-meta">${fa ? "مرکز آمار ایران · کل خانوارهای کشور" : "Statistical Center of Iran · All households nationwide"} ·
   <bdi>${escape(latest.period)}</bdi> · ${fa ? "سال پایه" : "Base year"} <bdi>${latest.base_year}</bdi></p>
   <p>${status} ${attempt ? `<bdi>${escape(attempt.checked_at)}</bdi>` : ""}</p>
   <table><tbody>${cpiRows(lang, latest)}</tbody></table>
-  <footer><a href="${escape(latest.source_url)}">${fa ? "سند اصلی مرکز آمار" : "Official SCI release"}</a> ·
+  <footer class="source-links"><a href="${escape(latest.source_url)}">${fa ? "سند اصلی مرکز آمار" : "Official SCI release"}</a> ·
   <a href="/official-cpi.json">${fa ? "داده و وضعیت دریافت" : "Data and collection status"}</a></footer>
   ${republication && republication.period >= latest.period ? `<section aria-labelledby="mehr-title">
     <h3 id="mehr-title">${fa ? "بازنشر خبرگزاری مهر به نقل از مرکز آمار" : "Mehr News Agency, citing SCI"}</h3>
@@ -131,61 +86,13 @@ async function marketState(env) {
   return { quotes: {}, providers: { nerkhara: { status: "unavailable" }, "gold-api.com": { status: "unavailable" } } };
 }
 
-function marketPanel(lang, { quotes, providers }) {
-  const fa = lang === "fa";
-  const format = new Intl.NumberFormat(lang, { maximumFractionDigits: 4 });
-  const time = new Intl.DateTimeFormat(lang, { timeZone: "Asia/Tehran", dateStyle: "short", timeStyle: "medium" });
-  const labels = fa ? ["نماد", "قیمت", "واحد", "زمان منبع (تهران)", "تازگی"] : ["Instrument", "Price", "Unit", "Source time (Tehran)", "Freshness"];
-  const freshness = quote => quote ? (quote.stale ? (fa ? "قدیمی" : "Stale") : (fa ? "تازه" : "Fresh")) : "—";
-  const sourceStatus = name => providers[name]?.status === "available" ? (fa ? "دریافت شد" : "Received")
-    : providers[name] ? (fa ? "آخرین دریافت ناموفق" : "Latest check failed") : (fa ? "در انتظار دریافت" : "Awaiting first check");
-  const rows = Object.entries(instruments).map(([id, names]) => {
-    const quote = quotes[id];
-    const unit = id === "xau" ? (fa ? "دلار" : "USD") : (fa ? "تومان" : "Toman");
-    return `<tr data-market-id="${id}"><th scope="row">${names[fa ? 1 : 0]}</th>
-    <td><bdi data-value>${quote ? escape(format.format(quote.value)) : "—"}</bdi></td><td>${unit}</td>
-    <td><bdi data-time>${quote ? escape(time.format(new Date(quote.publisher_updated_at))) : "—"}</bdi></td>
-    <td data-status>${freshness(quote)}</td></tr>`;
-  }).join("");
-  return `<article id="market-quotes" aria-labelledby="market-title">
-    <h2 id="market-title">${fa ? "قیمت‌های ارز و طلا" : "Currency and gold prices"}</h2>
-    <p>${fa ? "برآورد بازار آزاد ایران هر ده دقیقه بررسی می‌شود. قیمت مرجع اونس جهانی هر دقیقه بررسی می‌شود."
-      : "Iranian free-market estimates are checked every ten minutes. The global gold reference is checked every minute."}</p>
-    <div class="market-values"><table><thead><tr>${labels.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
-    <tbody>${rows}</tbody></table></div>
-    <p role="status" data-refresh-status></p>
-    <footer><a href="https://nerkhara.com">NerkhAra</a> <span data-provider-status="nerkhara">${sourceStatus("nerkhara")}</span> ·
-    <a href="https://gold-api.com">Gold API</a> <span data-provider-status="gold-api.com">${sourceStatus("gold-api.com")}</span> ·
-    <a href="/markets.json">${fa ? "داده‌ها و زمان دریافت" : "Data and timestamps"}</a></footer>
-  </article>`;
+function dashboard(lang, official, markets, history) {
+  const title = lang === "fa" ? "نمای کلی بازار" : "Market overview";
+  return shell(lang, "markets", title, `<div class="page-heading"><h1>${title}</h1></div>
+    <div class="dashboard-layout">${marketPanel(lang, markets)}
+      <div class="data-stack">${officialPanel(lang, official)}${archivedMarkets(lang, history)}${referenceHistory(lang)}${oilHistory(lang)}</div>
+    </div>`, ["/markets.js"]);
 }
-
-function dashboard(lang, official, markets) {
-  const m = messages[lang];
-  const rows = snapshot.observations.map(({ year, value }) =>
-    `<tr><th scope="row"><bdi>${escape(year)}</bdi></th><td><bdi>${escape(value ?? "—")}</bdi></td></tr>`
-  ).join("");
-  return `<!doctype html><html lang="${lang}" dir="${m.direction}"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>iran'eka'i | ${m.title}</title><link rel="stylesheet" href="/style.css">
-  <script src="/markets.js" defer></script></head><body><main>
-  <header class="masthead"><div><h1 lang="en" dir="ltr">iran'eka'i</h1>
-  <p class="tagline" lang="en" dir="ltr">Intelligence Beyond Economics.</p></div>
-  <nav class="nav"><a href="${lang === "fa" ? "/chat" : "/en/chat"}">${lang === "fa" ? "پرسش از دستیار" : "Ask the assistant"}</a>
-  <a href="${m.switchUrl}" hreflang="${m.switchLanguage}" lang="${m.switchLanguage}">${m.switchLabel}</a></nav></header>
-  ${marketPanel(lang, markets)}
-  ${officialPanel(lang, official)}
-  <article aria-labelledby="snapshot-title"><h2 id="snapshot-title">${m.title}</h2><p>${m.scope}</p>
-  <p>${m.revision} <bdi>${escape(snapshot.revision)}</bdi> · ${m.retrieved}
-  <bdi>${escape(snapshot.retrieved_at)}</bdi></p>
-  <table><thead><tr><th scope="col">${m.year}</th><th scope="col">${m.value}</th></tr></thead>
-  <tbody>${rows}</tbody></table>
-  <footer><a href="${escape(snapshot.citation_url)}">${m.source}</a> ·
-  <a href="${escape(snapshot.license_url)}">${escape(snapshot.license)}</a> ·
-  <a href="/snapshot.json">${m.data}</a></footer>
-  </article></main></body></html>`;
-}
-
 async function marketHistory(env) {
   const archive = marketArchive(env);
   if (!archive) return null;
@@ -198,30 +105,7 @@ async function marketHistory(env) {
   return null;
 }
 
-function chatPage(lang) {
-  const fa = lang === "fa";
-  const title = fa ? "دستیار اقتصادی" : "Economic assistant";
-  const choices = fa
-    ? ["دلار و تتر چندند؟", "آخرین تورم مرکز آمار چیست؟", "گزارش روزانه بازار", "۱۰۰۰۰ ریال چند تومان است؟"]
-    : ["What are the USD and USDT prices?", "What is the latest SCI inflation?", "Daily market report", "10000 rials to tomans"];
-  return `<!doctype html><html lang="${lang}" dir="${fa ? "rtl" : "ltr"}"><head><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | iran'eka'i</title>
-  <link rel="stylesheet" href="/style.css"><script src="/chat.js" defer></script></head><body><main class="chat">
-  <header class="masthead"><h1>${title}</h1><nav class="nav">
-  <a href="${fa ? "/fa" : "/"}">${fa ? "داشبورد" : "Dashboard"}</a>
-  <a href="${fa ? "/en/chat" : "/chat"}" lang="${fa ? "en" : "fa"}">${fa ? "English" : "فارسی"}</a>
-  </nav></header>
-  <p>${fa ? "دربارهٔ قیمت‌ها، تورم، رویدادها و قدرت خرید بپرس. پاسخ‌ها از داده‌های ثبت‌شده و محاسبات مشخص می‌آیند."
-    : "Ask about prices, inflation, events and purchasing power. Answers use recorded evidence and fixed calculations."}</p>
-  <div class="examples">${choices.map(choice => `<button type="button" data-question>${escape(choice)}</button>`).join("")}</div>
-  <ol id="transcript" role="log" aria-live="polite" aria-label="${fa ? "گفت‌وگو" : "Conversation"}"></ol>
-  <form id="chat-form" method="post" action="/api/chat"><label for="question">${fa ? "سؤال شما" : "Your question"}</label>
-  <textarea id="question" rows="3" maxlength="420" dir="auto" required></textarea>
-  <div class="chat-actions"><button type="submit">${fa ? "ارسال" : "Send"}</button><p id="chat-status" role="status"></p></div></form>
-  </main></body></html>`;
-}
-
-async function readChat(request) {
+async function readJson(request) {
   if (!request.body || Number(request.headers.get("content-length")) > 4096) return null;
   const reader = request.body.getReader();
   const bytes = new Uint8Array(4096);
@@ -238,29 +122,86 @@ async function readChat(request) {
       size += value.length;
     }
     const json = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size));
-    return parseQuestion(JSON.parse(json));
+    return JSON.parse(json);
   } catch {
     return null;
   }
 }
 
+const hasJson = request => /^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") ?? "");
+
 async function chatResponse(request, url, env) {
   const json = (body, status = 200) => response(request, JSON.stringify(body), "application/json", { status });
-  if (request.headers.get("Origin") !== url.origin || request.headers.get("X-Ekai-Chat") !== "1") {
+  if (!isChatOrigin(request, url)) {
     return json({ error: "same_origin_required" }, 403);
   }
-  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") ?? "")) {
-    return json({ error: "json_required" }, 415);
-  }
-  const question = await readChat(request);
-  if (!question) return json({ error: "invalid_question" }, 400);
+  if (!hasJson(request)) return json({ error: "json_required" }, 415);
+  const payload = await readJson(request);
+  const question = parseQuestion(payload);
+  if (!question || (payload.use_model !== undefined && typeof payload.use_model !== "boolean") ||
+      (payload.allow_search !== undefined && typeof payload.allow_search !== "boolean")) return json({ error: "invalid_question" }, 400);
   try {
-    return json(await answerQuestion(question, {
-      official: () => officialState(env), market: () => marketState(env), history: () => marketHistory(env),
-    }));
+    return json(await answerWithIntelligence(env, question, evidenceSources(env),
+      { useModel: payload.use_model === true, search: payload.allow_search === true }));
   } catch {
     return json({ error: "evidence_unavailable" }, 503);
   }
+}
+
+const evidenceSources = env => ({ official: () => officialState(env), market: () => marketState(env),
+  history: () => marketHistory(env), predictions: async () => (await intelligenceRequest(env,"/prediction-ledger")).json() });
+const isChatOrigin = (request, url) => request.headers.get("Origin") === url.origin &&
+  request.headers.get("X-Ekai-Chat") === "1";
+const intelligenceRoutes = {
+  "/api/predictions": { read: "/prediction-ledger", write: "/update-prediction" },
+  "/api/memory": { read: "/turns", write: "/clear-memory" },
+  "/api/research": { read: "/reports" },
+  "/api/forecasts": { read: "/forecasts" },
+  "/api/profile": { read: "/profile", write: "/profile" },
+  "/api/profile/scenario": { write: "/profile/scenario" },
+  "/api/operations": { read: "/operations" },
+  "/api/operations/proposal": { write: "/operations/proposal" },
+};
+
+async function researchResponse(request, url, env) {
+  const json = (body, status = 200) => response(request, JSON.stringify(body), "application/json", { status });
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!isChatOrigin(request, url)) return json({ error: "same_origin_required" }, 403);
+  if (!hasJson(request)) return json({ error: "json_required" }, 415);
+  if ((await readJson(request))?.public_search_allowed !== true) return json({ error: "missing_consent" }, 400);
+  try {
+    return json(await runResearch(env, evidenceSources(env)));
+  } catch {
+    return json({ error: "research_unavailable" }, 503);
+  }
+}
+
+async function intelligenceResponse(request, url, env) {
+  const route = intelligenceRoutes[url.pathname];
+  const write = request.method === "POST";
+  const path = write ? route.write : route.read;
+  const json = (body, status) => response(request, JSON.stringify(body), "application/json", { status });
+  let payload;
+  if (!path || (!write && request.method !== "GET" && request.method !== "HEAD")) {
+    const allow = [route.read && "GET, HEAD", route.write && "POST"].filter(Boolean).join(", ");
+    return response(request, "Method not allowed\n", "text/plain", { status: 405, Allow: allow });
+  }
+  if (write) {
+    if (!isChatOrigin(request, url)) return json({ error: "same_origin_required" }, 403);
+    if (path === "/clear-memory") payload = {};
+    else {
+      if (!hasJson(request)) return json({ error: "json_required" }, 415);
+      payload = await readJson(request);
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) return json({ error: "invalid_input" }, 400);
+    }
+  }
+  try {
+    const stored = await intelligenceRequest(env, path, payload);
+    if (stored.body) return response(request, await stored.text(), "application/json", { status: stored.status });
+  } catch {
+    // Keep private storage failures out of responses and logs.
+  }
+  return json({ error: "intelligence_storage_unavailable" }, 503);
 }
 
 function response(request, body, mime, { status = 200, ...extra } = {}) {
@@ -285,6 +226,15 @@ export default {
       });
       if (!result.ok) throw new Error("Market updates could not be recorded");
       console.info("Market scheduled check", await result.json());
+      const slot = new Date(controller.scheduledTime);
+      if (env.INTELLIGENCE && slot.getUTCHours() % 6 === 0 && slot.getUTCMinutes() >= 10 && slot.getUTCMinutes() <= 12) {
+        const target = ["usd","usdt","gold-18k"][slot.getUTCMinutes()-10];
+        const update = await intelligenceRequest(env,"/update-prediction",{target});
+        if (!update.ok) throw Error("prediction_update_failed");
+      }
+      if (slot.getUTCHours() === 15 && slot.getUTCMinutes() === 45) {
+        await scheduledIntelligence(env, evidenceSources(env), controller.scheduledTime);
+      }
       return;
     }
     const archive = officialArchive(env);
@@ -321,33 +271,63 @@ export default {
       if (request.method === "POST") return chatResponse(request, url, env);
       return response(request, "Method not allowed\n", "text/plain", { status: 405, Allow: "POST" });
     }
+    if (url.pathname === "/api/research/run") return researchResponse(request, url, env);
+    if (Object.hasOwn(intelligenceRoutes, url.pathname)) return intelligenceResponse(request, url, env);
     if (request.method !== "GET" && request.method !== "HEAD") {
       return response(request, "Method not allowed\n", "text/plain", { status: 405, Allow: "GET, HEAD" });
+    }
+    if (url.pathname === "/api/prediction" || url.pathname === "/api/macro-scenario") {
+      let query;
+      try {
+        if (url.pathname === "/api/macro-scenario") return response(request,JSON.stringify(scenarioQuery(url.searchParams)),"application/json");
+        query=forecastQuery(url.searchParams);
+      } catch {return response(request,'{"error":"invalid_parameters"}',"application/json",{status:400});}
+      if(query.status) return response(request,JSON.stringify(query),"application/json");
+      try {
+        const found=await intelligenceRequest(env,"/lookup-prediction",query);
+        return response(request,await found.text(),"application/json",{status:found.status});
+      } catch {return response(request,'{"error":"archive_unavailable"}',"application/json",{status:503});}
     }
     switch (url.pathname) {
       case "/":
       case "/fa": {
-        const [official, markets] = await Promise.all([officialState(env), marketState(env)]);
+        const [official, markets, history] = await Promise.all([officialState(env), marketState(env), marketHistory(env)]);
         const lang = url.pathname === "/fa" ? "fa" : "en";
         const csp = securityHeaders["Content-Security-Policy"];
-        return response(request, dashboard(lang, official, markets), "text/html", {
+        return response(request, dashboard(lang, official, markets, history), "text/html", {
           "Content-Security-Policy": `${csp}; script-src 'self'; connect-src 'self'`,
         });
       }
       case "/chat":
       case "/en/chat": {
         const csp = securityHeaders["Content-Security-Policy"];
-        return response(request, chatPage(url.pathname === "/chat" ? "fa" : "en"), "text/html", {
+        return response(request, chatPage(url.pathname === "/chat" ? "fa" : "en", ownerInferenceEnabled(env), await marketState(env)), "text/html", {
           "Content-Security-Policy": `${csp}; script-src 'self'; connect-src 'self'`,
         });
       }
       case "/chat.js":
         return response(request, chatClient, "text/javascript");
+      case "/owner":
+      case "/en/owner": {
+        const csp = securityHeaders["Content-Security-Policy"];
+        return response(request, ownerPage(url.pathname === "/owner" ? "fa" : "en", ownerInferenceEnabled(env) ||
+          env.AUTONOMOUS_RESEARCH_ENABLED === "1"), "text/html", {
+          "Content-Security-Policy": `${csp}; script-src 'self'; connect-src 'self'`,
+        });
+      }
+      case "/owner.js":
+        return response(request, ownerClient, "text/javascript");
       case "/market-history.json": {
         const samples = await marketHistory(env);
         return response(request, JSON.stringify({ status: samples ? "available" : "unavailable", samples }),
           "application/json", { status: samples ? 200 : 503 });
       }
+      case "/ui/markdown.js":
+        return response(request, assets.markdown, "text/javascript");
+      case "/ui/math.js":
+        return response(request, assets.math, "text/javascript");
+      case "/ui/vazirmatn.woff2":
+        return response(request, Uint8Array.from(atob(assets.font), char => char.charCodeAt(0)), "font/woff2");
       case "/style.css":
         return response(request, style, "text/css");
       case "/healthz":

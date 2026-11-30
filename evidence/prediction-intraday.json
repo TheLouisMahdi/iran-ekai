@@ -1,0 +1,8 @@
+{
+  "source": "https://api.wallex.ir/v1/udf/history?symbol=USDTTMN&resolution=5&from=1795859578&to=1796032378",
+  "received": "2026-11-30T09:53:01.0292136Z",
+  "state": "error",
+  "rows": 0,
+  "first": null,
+  "last": null
+}

@@ -1,0 +1,197 @@
+{
+  "observed_on": "2026-11-30",
+  "source_base_main": "4de1831673c272cc758745180671640f47174d03",
+  "source_note": "Approved local candidate built on canonical Git main",
+  "origin": "https://iran-ekai-archive-pilot.poimu80.workers.dev",
+  "plan": "Workers Free as observed in the account UI",
+  "prior_version": "c52e80f0-f029-4a46-94e3-96a95aa833a4",
+  "gated": {
+    "version": "72b16672-0564-485e-87be-b129bcd482e0",
+    "deployment": "59560aea-56e4-461b-9050-2bd5bbc3e1c0",
+    "AI_flags": "off",
+    "exact_owner_route_verified": true,
+    "anonymous_redirects": 11
+  },
+  "enabled": {
+    "deployment": {
+      "id": "2674f067-3c43-4728-b4fc-5edf15b549eb",
+      "created_on": "2026-11-30T08:43:15.323301Z",
+      "versions": [
+        {
+          "version_id": "8baab14e-dc00-42b1-aa16-d471659fce7e",
+          "percentage": 100
+        }
+      ]
+    },
+    "route": {
+      "enabled": true,
+      "previews_enabled": false
+    },
+    "schedules": [
+      "* * * * *",
+      "17 */6 * * *"
+    ],
+    "archive_namespaces_preserved": true,
+    "owner_secrets_preserved": true,
+    "bindings": [
+      {
+        "name": "AI",
+        "type": "ai",
+        "class_name": null
+      },
+      {
+        "name": "AUTONOMOUS_RESEARCH_ENABLED",
+        "type": "plain_text",
+        "class_name": null
+      },
+      {
+        "name": "INTELLIGENCE",
+        "type": "durable_object_namespace",
+        "class_name": "IntelligenceArchive"
+      },
+      {
+        "name": "MARKET_QUOTES",
+        "type": "durable_object_namespace",
+        "class_name": "MarketQuoteArchive"
+      },
+      {
+        "name": "OFFICIAL_CPI",
+        "type": "durable_object_namespace",
+        "class_name": "OfficialCpiArchive"
+      },
+      {
+        "name": "OWNER_ACCESS_AUDIENCE",
+        "type": "secret_text",
+        "class_name": null
+      },
+      {
+        "name": "OWNER_ACCESS_EMAIL",
+        "type": "secret_text",
+        "class_name": null
+      },
+      {
+        "name": "OWNER_LLM_ENABLED",
+        "type": "plain_text",
+        "class_name": null
+      }
+    ],
+    "flags": [
+      {
+        "name": "AUTONOMOUS_RESEARCH_ENABLED",
+        "text": "1"
+      },
+      {
+        "name": "OWNER_LLM_ENABLED",
+        "text": "1"
+      }
+    ]
+  },
+  "anonymous_requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/fa",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/chat",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/owner",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/en/owner",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/memory",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/operations",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/research/run",
+      "status": 302,
+      "access": true
+    },
+    {
+      "method": "GET",
+      "path": "/market-history.json",
+      "status": 302,
+      "access": true
+    }
+  ],
+  "authenticated": {
+    "persian_and_english_workspace": true,
+    "chat": {
+      "model": "@cf/qwen/qwen3.8-27b",
+      "binding": "native Cloudflare Workers AI",
+      "stored_tools": [
+        "inflation",
+        "calculator"
+      ],
+      "tools_ok": true,
+      "source": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+      "synthetic_real_value_irt": 100000,
+      "transcript_restored_after_reload": true,
+      "follow_up_recovered_synthetic_marker": true,
+      "initial_follow_up_fallback": "hosted_inference_failed"
+    },
+    "research": {
+      "attempt_at": "2026-11-30T08:47:09.204Z",
+      "trigger": "owner started through private UI",
+      "model": "@cf/openai/gpt-oss-120b",
+      "status": "preliminary",
+      "tool": "search_domestic",
+      "stored_source_count": 4,
+      "cited_publisher": "Mehr News Agency",
+      "topic": "Evidence needed to distinguish explanations for the announced Quchan unemployment rate",
+      "article": "https://www.mehrnews.com/news/6957692/"
+    },
+    "market": {
+      "quotes": 15,
+      "world_gold_checked_at": "2026-11-30T08:47:53.059Z",
+      "world_gold_status": "available",
+      "nerkhara_checked_at": "2026-11-30T08:42:53.002Z",
+      "nerkhara_status": "available"
+    }
+  },
+  "remaining": [
+    "First scheduled research and forecast tick after activation",
+    "Seven-day production observation and account billing evidence",
+    "Hosted point-in-time recovery and prospective forecast calibration"
+  ]
+}

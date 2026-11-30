@@ -1,0 +1,317 @@
+{
+  "classification": "exploratory retrospective; same holdout inspected in the initial experiment",
+  "versions": {
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0"
+  },
+  "experiments": [
+    {
+      "target": "usd",
+      "horizon": 1,
+      "train": 1281,
+      "select": 556,
+      "n": 712,
+      "peers": [
+        "gold-18k",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.034724529235801445,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 563.1392809094662,
+          "ridge_cross": 576.1848574467394,
+          "gradient_boosting": 581.3766104984501,
+          "persistence": 559.4691546762591,
+          "AR1": 560.9363146557893,
+          "ETS": 559.4691543608086,
+          "weekly_naive": 1058.385791366907
+        },
+        "holdout": {
+          "ridge_own": 1946.2611356754287,
+          "ridge_cross": 1985.8925568020773,
+          "gradient_boosting": 2026.5394201676022,
+          "persistence": 1910.9035770224716,
+          "AR1": 1900.773457980099,
+          "ETS": 1910.9035815098293,
+          "weekly_naive": 4313.465851207867
+        }
+      },
+      "selected_on_validation": "ETS"
+    },
+    {
+      "target": "usd",
+      "horizon": 7,
+      "train": 1275,
+      "select": 550,
+      "n": 703,
+      "peers": [
+        "gold-18k",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.034724529235801445,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 1121.416301344238,
+          "ridge_cross": 1079.1026510554864,
+          "gradient_boosting": 1164.1129722399348,
+          "persistence": 1163.0585454545453,
+          "AR1": 1164.455863104666,
+          "ETS": 1163.0585451034744,
+          "weekly_naive": 1541.7602727272738
+        },
+        "holdout": {
+          "ridge_own": 4652.844027893423,
+          "ridge_cross": 4730.593253480122,
+          "gradient_boosting": 4776.889683557744,
+          "persistence": 4805.587782446658,
+          "AR1": 4796.375596284068,
+          "ETS": 4805.587786284472,
+          "weekly_naive": 7184.614509900423
+        }
+      },
+      "selected_on_validation": "ridge_cross"
+    },
+    {
+      "target": "usd",
+      "horizon": 30,
+      "train": 1252,
+      "select": 527,
+      "n": 680,
+      "peers": [
+        "gold-18k",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.034724529235801445,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 1997.5577331829857,
+          "ridge_cross": 1952.5089441436505,
+          "gradient_boosting": 2288.2046916891222,
+          "persistence": 2280.356973434535,
+          "AR1": 2280.0968236829794,
+          "ETS": 2280.3569735417677,
+          "weekly_naive": 2508.128605313093
+        },
+        "holdout": {
+          "ridge_own": 10969.564983742495,
+          "ridge_cross": 10847.50108191032,
+          "gradient_boosting": 11749.92690435296,
+          "persistence": 12603.67678767647,
+          "AR1": 12597.82005789206,
+          "ETS": 12603.676790100782,
+          "weekly_naive": 13797.138448264704
+        }
+      },
+      "selected_on_validation": "ridge_cross"
+    },
+    {
+      "target": "usdt",
+      "horizon": 1,
+      "train": 1547,
+      "select": 471,
+      "n": 616,
+      "peers": [
+        "gold-18k",
+        "usd"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.40931229077575193,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 519.2203677506943,
+          "ridge_cross": 482.72489606479866,
+          "gradient_boosting": 464.2379459499854,
+          "persistence": 518.6843858386412,
+          "AR1": 521.159393653575,
+          "ETS": 518.6843866642325,
+          "weekly_naive": 1158.7500528662415
+        },
+        "holdout": {
+          "ridge_own": 2223.8575844454267,
+          "ridge_cross": 2318.299249588769,
+          "gradient_boosting": 2275.166912689515,
+          "persistence": 2253.1789684740265,
+          "AR1": 2240.0931456152966,
+          "ETS": 2253.1789735158645,
+          "weekly_naive": 5174.611510162333
+        }
+      },
+      "selected_on_validation": "gradient_boosting"
+    },
+    {
+      "target": "usdt",
+      "horizon": 7,
+      "train": 1541,
+      "select": 465,
+      "n": 610,
+      "peers": [
+        "gold-18k",
+        "usd"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.40931229077575193,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 1281.5603339313718,
+          "ridge_cross": 1199.2002186664024,
+          "gradient_boosting": 1322.213712660622,
+          "persistence": 1265.3105031612904,
+          "AR1": 1252.849982657671,
+          "ETS": 1265.3105039201907,
+          "weekly_naive": 1712.326652150539
+        },
+        "holdout": {
+          "ridge_own": 5427.13349116859,
+          "ridge_cross": 5491.696678028449,
+          "gradient_boosting": 5587.527650820516,
+          "persistence": 5714.38078762295,
+          "AR1": 5597.6119012878335,
+          "ETS": 5714.380792105324,
+          "weekly_naive": 8130.367115262288
+        }
+      },
+      "selected_on_validation": "ridge_cross"
+    },
+    {
+      "target": "usdt",
+      "horizon": 30,
+      "train": 1518,
+      "select": 442,
+      "n": 587,
+      "peers": [
+        "gold-18k",
+        "usd"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.40931229077575193,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 2158.8612223763034,
+          "ridge_cross": 2140.3279944704605,
+          "gradient_boosting": 3072.53833757307,
+          "persistence": 2290.7601142533945,
+          "AR1": 2294.4108011991166,
+          "ETS": 2290.7601145989815,
+          "weekly_naive": 2535.7523524660637
+        },
+        "holdout": {
+          "ridge_own": 11633.359092414954,
+          "ridge_cross": 11576.86384801666,
+          "gradient_boosting": 12248.175687047746,
+          "persistence": 13272.043623543443,
+          "AR1": 13196.780465632717,
+          "ETS": 13272.043626516994,
+          "weekly_naive": 14481.338224412264
+        }
+      },
+      "selected_on_validation": "ridge_cross"
+    },
+    {
+      "target": "gold-18k",
+      "horizon": 1,
+      "train": 1281,
+      "select": 555,
+      "n": 712,
+      "peers": [
+        "usd",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.06573935210358987,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 22761.339640150403,
+          "ridge_cross": 22846.35030534699,
+          "gradient_boosting": 23347.932118153145,
+          "persistence": 22768.873873873865,
+          "AR1": 22641.656649200602,
+          "ETS": 22768.87390973284,
+          "weekly_naive": 51000.40540540539
+        },
+        "holdout": {
+          "ridge_own": 245185.4495436665,
+          "ridge_cross": 250966.68902250295,
+          "gradient_boosting": 251463.24794333708,
+          "persistence": 245275.05210674152,
+          "AR1": 243213.31883140092,
+          "ETS": 245275.05265509806,
+          "weekly_naive": 531947.2936797739
+        }
+      },
+      "selected_on_validation": "AR1"
+    },
+    {
+      "target": "gold-18k",
+      "horizon": 7,
+      "train": 1275,
+      "select": 549,
+      "n": 702,
+      "peers": [
+        "usd",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.06573935210358987,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 53021.13166335808,
+          "ridge_cross": 53027.34611059466,
+          "gradient_boosting": 54384.933648241815,
+          "persistence": 55019.76320582878,
+          "AR1": 54992.38881953926,
+          "ETS": 55019.763218954366,
+          "weekly_naive": 74178.62932604735
+        },
+        "holdout": {
+          "ridge_own": 573230.5898493518,
+          "ridge_cross": 577676.9833409019,
+          "gradient_boosting": 571863.7799774802,
+          "persistence": 585466.4144871796,
+          "AR1": 584856.4842154382,
+          "ETS": 585466.4146410206,
+          "weekly_naive": 866691.9660968662
+        }
+      },
+      "selected_on_validation": "ridge_own"
+    },
+    {
+      "target": "gold-18k",
+      "horizon": 30,
+      "train": 1252,
+      "select": 526,
+      "n": 679,
+      "peers": [
+        "usd",
+        "usdt"
+      ],
+      "alpha": 0.9999999850988388,
+      "phi": 0.06573935210358987,
+      "mae_toman": {
+        "selection": {
+          "ridge_own": 97596.60519788052,
+          "ridge_cross": 98606.89560193715,
+          "gradient_boosting": 103372.2035406304,
+          "persistence": 115165.48479087453,
+          "AR1": 115107.18446187202,
+          "ETS": 115165.48480316716,
+          "weekly_naive": 128517.7328897339
+        },
+        "holdout": {
+          "ridge_own": 1432352.2599522017,
+          "ridge_cross": 1438434.6830520334,
+          "gradient_boosting": 1404097.4058286268,
+          "persistence": 1590279.7772017673,
+          "AR1": 1589209.491635844,
+          "ETS": 1590279.7774474807,
+          "weekly_naive": 1730187.280927835
+        }
+      },
+      "selected_on_validation": "ridge_own"
+    }
+  ],
+  "elapsed_seconds": 11.81421169999885
+}

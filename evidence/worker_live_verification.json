@@ -1,0 +1,800 @@
+{
+  "base_main": "4de1831673c272cc758745180671640f47174d03",
+  "production_deployed": false,
+  "benchmark_receipt": "hosted_persian_api.json",
+  "workerd_chat": {
+    "observed_at": "2026-11-30T08:25:22.373Z",
+    "model": "@cf/qwen/qwen3.8-27b",
+    "runtime": "workerd via Miniflare",
+    "durable_storage": "SQLite",
+    "provider": "Cloudflare Workers AI model run REST transport",
+    "access": "synthetic owner identity",
+    "calls": [
+      {
+        "status": 200,
+        "seconds": 5.508,
+        "prompt_tokens": 1795,
+        "completion_tokens": 195,
+        "neurons": 130.15908813476562,
+        "requested_tools": [
+          {
+            "name": "inflation",
+            "id": "chatcmpl-tool-8f2608f312e0f7b4"
+          },
+          {
+            "name": "calculator",
+            "id": "chatcmpl-tool-9717a11f1151eeb2"
+          }
+        ],
+        "received_tools": [],
+        "finish_reason": "tool_calls",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 16.616,
+        "prompt_tokens": 2181,
+        "completion_tokens": 486,
+        "neurons": 230.60455322265625,
+        "requested_tools": [],
+        "received_tools": [
+          {
+            "name": "inflation",
+            "id": "chatcmpl-tool-8f2608f312e0f7b4",
+            "period": "1405-07",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "reviewed_official_pdf"
+              }
+            ]
+          },
+          {
+            "name": "calculator",
+            "id": "chatcmpl-tool-9717a11f1151eeb2",
+            "value": 100000,
+            "operation": "real_value",
+            "formula": "a / (1 + b / 100)",
+            "evidence": []
+          }
+        ],
+        "model_output": "\n\n**آخرین تورم رسمی مرکز آمار [E1]:**\n\n- دوره: مهر ۱۴۰۵ (تقویم هجری‌شمسی)\n- سال پایه: ۱۴۰۰\n- شاخص: ۷۶۱٫۸\n- تورم ماهانه: ۴٫۴٪\n- تورم سال‌به‌سال: ۸۸٫۷٪\n- تورم دوازده‌ماهه: ۷۶٫۸٪\n- تاریخ انتشار: ۱۴۰۵/۰۸/۰۵\n- منبع: PDF رسمی مرکز آمار ایران (بررسی‌شده)\n\n---\n\n**قدرت خرید ۱۲۵ هزار تومان با تورم فرضی ۲۵٪:**\n\nفرمول ابزار: `a / (1 + b / 100)`\n\nنتیجه: **۱۰۰٬۰۰۰ تومان**\n\nیعنی اگر تورم ۲۵ درصد باشد، ارزش واقعی ۱۲۵ هزار تومان معادل ۱۰۰ هزار تومان در شرایط پیش از آن تورم است.",
+        "finish_reason": "stop",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 8.789,
+        "prompt_tokens": 2111,
+        "completion_tokens": 182,
+        "neurons": 139.30453491210938,
+        "requested_tools": [],
+        "received_tools": [],
+        "model_output": "\n\nسرو-۷۴۱",
+        "finish_reason": "stop",
+        "prior_synthetic_question": true
+      }
+    ],
+    "anonymous_memory_http": 403,
+    "first_answer": {
+      "status": "answered",
+      "answer": "**آخرین تورم رسمی مرکز آمار [E1]:**\n\n- دوره: مهر ۱۴۰۵ (تقویم هجری‌شمسی)\n- سال پایه: ۱۴۰۰\n- شاخص: ۷۶۱٫۸\n- تورم ماهانه: ۴٫۴٪\n- تورم سال‌به‌سال: ۸۸٫۷٪\n- تورم دوازده‌ماهه: ۷۶٫۸٪\n- تاریخ انتشار: ۱۴۰۵/۰۸/۰۵\n- منبع: PDF رسمی مرکز آمار ایران (بررسی‌شده)\n\n---\n\n**قدرت خرید ۱۲۵ هزار تومان با تورم فرضی ۲۵٪:**\n\nفرمول ابزار: `a / (1 + b / 100)`\n\nنتیجه: **۱۰۰٬۰۰۰ تومان**\n\nیعنی اگر تورم ۲۵ درصد باشد، ارزش واقعی ۱۲۵ هزار تومان معادل ۱۰۰ هزار تومان در شرایط پیش از آن تورم است.",
+      "method": "llm",
+      "model": "@cf/qwen/qwen3.8-27b",
+      "context": null,
+      "citations": [
+        {
+          "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+          "name": "Statistical Center of Iran",
+          "kind": "reviewed_official_pdf",
+          "published_at": "1405-08-05",
+          "payload_sha256": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+          "id": "E1"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+          "name": "Statistical Center of Iran",
+          "kind": "reviewed_official_pdf",
+          "published_at": "1405-08-05",
+          "payload_sha256": "8fafc128110e6820e6e2bb29383f1bea49ed4e18c092766f4fbeceef8d0a8640",
+          "id": "E1"
+        }
+      ],
+      "trace": [
+        {
+          "name": "inflation",
+          "status": "ok",
+          "evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "name": "calculator",
+          "status": "ok",
+          "evidence_ids": []
+        }
+      ]
+    },
+    "profile": {
+      "survived_restart": true,
+      "anonymous_denial": true,
+      "scenario_value_correct": true,
+      "synthetic_profile_excluded_from_model_requests": true
+    },
+    "follow_up": {
+      "status": "unverified",
+      "answer": "سرو-۷۴۱",
+      "method": "llm",
+      "model": "@cf/qwen/qwen3.8-27b",
+      "context": null,
+      "citations": [],
+      "evidence": [],
+      "trace": []
+    },
+    "memory_after_restart": 2,
+    "clear_memory_http": 200,
+    "memory_after_clear": 0,
+    "passed": true
+  },
+  "workerd_publisher_comparison": {
+    "observed_at": "2026-11-30T08:15:35.92Z",
+    "model": "@cf/openai/gpt-oss-120b",
+    "runtime": "workerd via Miniflare",
+    "durable_storage": "SQLite",
+    "provider": "Cloudflare Workers AI model run REST transport",
+    "access": "synthetic owner identity",
+    "calls": [
+      {
+        "status": 200,
+        "seconds": 2.315,
+        "prompt_tokens": 1037,
+        "completion_tokens": 42,
+        "neurons": 35.85890197753906,
+        "requested_tools": [
+          {
+            "name": "search_news",
+            "id": "chatcmpl-tool-b8ff8c8eaac36e18"
+          }
+        ],
+        "received_tools": [],
+        "finish_reason": "tool_calls",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 7.588,
+        "prompt_tokens": 1480,
+        "completion_tokens": 36,
+        "neurons": 49.54518127441406,
+        "requested_tools": [
+          {
+            "name": "search_news",
+            "id": "chatcmpl-tool-a45273e97b6c52a5"
+          }
+        ],
+        "received_tools": [
+          {
+            "name": "search_news",
+            "id": "chatcmpl-tool-b8ff8c8eaac36e18",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "discovery"
+              },
+              {
+                "id": "E2",
+                "kind": "discovery"
+              },
+              {
+                "id": "E3",
+                "kind": "discovery"
+              }
+            ]
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 10.709,
+        "prompt_tokens": 2000,
+        "completion_tokens": 287,
+        "neurons": 83.20417785644531,
+        "requested_tools": [],
+        "received_tools": [
+          {
+            "name": "search_news",
+            "id": "chatcmpl-tool-b8ff8c8eaac36e18",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "discovery"
+              },
+              {
+                "id": "E2",
+                "kind": "discovery"
+              },
+              {
+                "id": "E3",
+                "kind": "discovery"
+              }
+            ]
+          },
+          {
+            "name": "search_news",
+            "id": "chatcmpl-tool-a45273e97b6c52a5",
+            "evidence": [
+              {
+                "id": "E4",
+                "kind": "discovery"
+              },
+              {
+                "id": "E5",
+                "kind": "discovery"
+              },
+              {
+                "id": "E6",
+                "kind": "discovery"
+              }
+            ]
+          }
+        ],
+        "model_output": "- **[E1]** | تاریخ انتشار: ۳۰ نوامبر ۲۰۲۶ | موضوع: «بازار جهانی ارز؛ تضعیف یورو و پوند در برابر تقویت دلار» | منبع: مهر خبر  \n  *پوشش:* این گزارش به **بازار ارزهای خارجی (بازار جهانی)** می‌پردازد؛ یعنی نوسانات دلار، یورو و پوند در بازارهای بین‌المللی و تاثیر آن بر نرخ ارزهای ارزی در ایران.\n\n- **[E6]** | تاریخ انتشار: ۲۵ نوامبر ۲۰۲۶ | موضوع: «تداوم فروش ارز ۱۰ هزار دلار در بانک‌های منتخب» | منبع: ایرنا  \n  *پوشش:* این خبر به **بازار داخلی ارز (بازار حواله و فروش ارز توسط بانک‌های منتخب)** اشاره دارد؛ یعنی سیاست‌های بانک مرکزی برای عرضه ارز به‌صورت ۱۰ هزار دلار در سرفصل «مدیریت بازار ارز» داخل ایران.",
+        "finish_reason": "stop",
+        "prior_synthetic_question": false
+      }
+    ],
+    "anonymous_memory_http": 403,
+    "research": {
+      "status": "answered",
+      "answer": "- **[E1]** | تاریخ انتشار: ۳۰ نوامبر ۲۰۲۶ | موضوع: «بازار جهانی ارز؛ تضعیف یورو و پوند در برابر تقویت دلار» | منبع: مهر خبر  \n  *پوشش:* این گزارش به **بازار ارزهای خارجی (بازار جهانی)** می‌پردازد؛ یعنی نوسانات دلار، یورو و پوند در بازارهای بین‌المللی و تاثیر آن بر نرخ ارزهای ارزی در ایران.\n\n- **[E6]** | تاریخ انتشار: ۲۵ نوامبر ۲۰۲۶ | موضوع: «تداوم فروش ارز ۱۰ هزار دلار در بانک‌های منتخب» | منبع: ایرنا  \n  *پوشش:* این خبر به **بازار داخلی ارز (بازار حواله و فروش ارز توسط بانک‌های منتخب)** اشاره دارد؛ یعنی سیاست‌های بانک مرکزی برای عرضه ارز به‌صورت ۱۰ هزار دلار در سرفصل «مدیریت بازار ارز» داخل ایران.",
+      "method": "llm",
+      "model": "@cf/openai/gpt-oss-120b",
+      "context": null,
+      "citations": [
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7027627/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D8%B1%D8%B2-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AF%D9%84%D8%A7%D8%B1-%D9%88-%D8%AA%D8%B6%D8%B9%DB%8C%D9%81-%DB%8C%D9%88%D8%B1%D9%88-%D9%88-%D9%BE%D9%88%D9%86%D8%AF",
+          "title": "بازار جهانی ارز؛ تضعیف یورو و پوند در برابر تقویت دلار",
+          "summary": "ارزش دلار آمریکا در معاملات روز دوشنبه ۹ آذرماه در نزدیکی بالاترین سطح خود طی ۲۰ ماه گذشته قرار گرفت. در مقابل یورو و پوند تضعیف شدند.",
+          "published_at": "2026-11-30T06:31:26Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "3a1458115a172791b0ec1f9840fdaa283582e75bfbd0eaa06119de8ec19206a2",
+          "id": "E1"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86332136/%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D9%81%D8%B1%D9%88%D8%B4-%D8%A7%D8%B1%D8%B2-%DB%B1%DB%B0-%D9%87%D8%B2%D8%A7%D8%B1-%D8%AF%D9%84%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%A8%D8%A7%D9%86%DA%A9-%D9%87%D8%A7%DB%8C-%D9%85%D9%86%D8%AA%D8%AE%D8%A8",
+          "title": "تداوم فروش ارز ۱۰ هزار دلار در بانک های منتخب",
+          "summary": "تهران- ایرنا- در راستای تداوم اجرای سیاست‌های ارزی بانک مرکزی با هدف مدیریت و تنظیم بازار ارز، عرضه ارز به میزان ۱۰ هزار دلار در سرفصل «مدیریت بازار ارز» ادامه دارد.",
+          "published_at": "2026-11-25T08:00:47Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "c566af5c981a46c9e30949264923d79fd78a7d9eee8db3d7a3caef3614c57fbb",
+          "id": "E6"
+        }
+      ],
+      "evidence": [
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7027627/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D8%B1%D8%B2-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AF%D9%84%D8%A7%D8%B1-%D9%88-%D8%AA%D8%B6%D8%B9%DB%8C%D9%81-%DB%8C%D9%88%D8%B1%D9%88-%D9%88-%D9%BE%D9%88%D9%86%D8%AF",
+          "title": "بازار جهانی ارز؛ تضعیف یورو و پوند در برابر تقویت دلار",
+          "summary": "ارزش دلار آمریکا در معاملات روز دوشنبه ۹ آذرماه در نزدیکی بالاترین سطح خود طی ۲۰ ماه گذشته قرار گرفت. در مقابل یورو و پوند تضعیف شدند.",
+          "published_at": "2026-11-30T06:31:26Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "3a1458115a172791b0ec1f9840fdaa283582e75bfbd0eaa06119de8ec19206a2",
+          "id": "E1"
+        },
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7024604/%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%A7%D8%B1%D8%B2-%D8%AF%D8%B1-%D9%87%D9%81%D8%AA%D9%87-%D8%A7%D9%88%D9%84-%D8%A2%D8%B0%D8%B1-%DA%86%DA%AF%D9%88%D9%86%D9%87-%D8%A8%D8%B3%D8%AA%D9%87-%D8%B4%D8%AF",
+          "title": "پرونده بازار ارز در هفته اول آذر چگونه بسته شد؟",
+          "summary": "بازار حواله ارز در مرکز مبادله ایران در هفته نخست آذرماه، عمدتا با روند افزایشی همراه بود.",
+          "published_at": "2026-11-27T08:45:00Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "3a1458115a172791b0ec1f9840fdaa283582e75bfbd0eaa06119de8ec19206a2",
+          "id": "E2"
+        },
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7024536/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D8%B1%D8%B2-%D8%AA%D9%88%D9%82%D9%81-%D9%85%D9%88%D9%82%D8%AA-%D8%B1%D8%B4%D8%AF-%D8%AF%D9%84%D8%A7%D8%B1",
+          "title": "بازار جهانی ارز؛ توقف موقت رشد دلار",
+          "summary": "شاخص دلار که ارزش این ارز را در برابر سبدی متشکل از شش ارز مهم جهانی اندازه‌گیری می‌کند، در معاملات ابتدایی روز جمعه در سطح ۱۰۳.۸۱ واحد قرار داشت.",
+          "published_at": "2026-11-27T06:53:16Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "3a1458115a172791b0ec1f9840fdaa283582e75bfbd0eaa06119de8ec19206a2",
+          "id": "E3"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86333457/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D8%AC%D9%85%D8%B9-%D8%B5%D8%A7%D8%AF%D8%B1%DA%A9%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%DA%AF%D9%88%D8%B4%D8%AA-%D9%85%D8%B1%D8%BA-%D9%86%D8%B2%D8%AF%DB%8C%DA%A9-%D8%B4%D8%AF-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA-%D8%A8%D8%A7-%D8%A7%D8%B1%D8%B2-%D8%AA%D8%B1%D8%AC%DB%8C%D8%AD%DB%8C",
+          "title": "ایران به جمع صادرکنندگان گوشت مرغ نزدیک شد/تجارت با ارز ترجیحی دیگر تمام شده است",
+          "summary": "تبریز- ایرنا- وزیر جهاد کشاورزی با اشاره به رشد تولید و صادرات محصولات کشاورزی، گفت: صادرات این محصولات از یک میلیارد دلار فراتر رفته و کشور برای نخستین بار در تولید گوشت مرغ به خودکفایی کامل رسیده و به جمع صادرکنندگان این محصول نزدیک شده است.",
+          "published_at": "2026-11-26T16:47:59Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "c566af5c981a46c9e30949264923d79fd78a7d9eee8db3d7a3caef3614c57fbb",
+          "id": "E4"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86333320/%D8%AD%D8%B3%D8%A7%D8%A8-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AA%D8%A8%D8%A7%D8%AF%D9%84-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2%DB%8C-%D9%85%D8%AA%D8%AE%D9%84%D9%81-%D9%85%D8%B3%D8%AF%D9%88%D8%AF-%D8%B4%D8%AF",
+          "title": "حساب سکوهای تبادل رمزارزی متخلف مسدود شد",
+          "summary": "تهران -ایرنا- در چهارچوب بند \"ب\" ماده (۴۲) قانون بانک مرکزی جمهوری اسلامی ایران مصوب سال ۱۴۰۲، تمام حساب‌های بانکی سکوهای تبادل رمزارزی متخلف مسدود شد.",
+          "published_at": "2026-11-26T12:07:25Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "c566af5c981a46c9e30949264923d79fd78a7d9eee8db3d7a3caef3614c57fbb",
+          "id": "E5"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86332136/%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D9%81%D8%B1%D9%88%D8%B4-%D8%A7%D8%B1%D8%B2-%DB%B1%DB%B0-%D9%87%D8%B2%D8%A7%D8%B1-%D8%AF%D9%84%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%A8%D8%A7%D9%86%DA%A9-%D9%87%D8%A7%DB%8C-%D9%85%D9%86%D8%AA%D8%AE%D8%A8",
+          "title": "تداوم فروش ارز ۱۰ هزار دلار در بانک های منتخب",
+          "summary": "تهران- ایرنا- در راستای تداوم اجرای سیاست‌های ارزی بانک مرکزی با هدف مدیریت و تنظیم بازار ارز، عرضه ارز به میزان ۱۰ هزار دلار در سرفصل «مدیریت بازار ارز» ادامه دارد.",
+          "published_at": "2026-11-25T08:00:47Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:15:37.993Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "c566af5c981a46c9e30949264923d79fd78a7d9eee8db3d7a3caef3614c57fbb",
+          "id": "E6"
+        }
+      ],
+      "trace": [
+        {
+          "name": "search_news",
+          "status": "ok",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        },
+        {
+          "name": "search_news",
+          "status": "ok",
+          "evidence_ids": [
+            "E4",
+            "E5",
+            "E6"
+          ]
+        }
+      ]
+    },
+    "clear_memory_http": 200,
+    "memory_after_clear": 0,
+    "passed": true
+  },
+  "workerd_autonomous_research": {
+    "observed_at": "2026-11-30T08:33:19.515Z",
+    "model": "@cf/openai/gpt-oss-120b",
+    "runtime": "workerd via Miniflare",
+    "durable_storage": "SQLite",
+    "provider": "Cloudflare Workers AI model run REST transport",
+    "access": "synthetic owner identity",
+    "calls": [
+      {
+        "status": 200,
+        "seconds": 1.897,
+        "prompt_tokens": 586,
+        "completion_tokens": 48,
+        "neurons": 21.918073654174805,
+        "requested_tools": [
+          {
+            "name": "search_domestic",
+            "args": "{\"query\": \"\\u0646\\u0631\\u062e \\u062a\\u0648\\u0631\\u0645 \\u0627\\u06cc\\u0631\\u0627\\u0646\"}",
+            "id": "chatcmpl-tool-b163c058df6f86af"
+          }
+        ],
+        "received_tools": [],
+        "finish_reason": "tool_calls",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 5.033,
+        "prompt_tokens": 1457,
+        "completion_tokens": 59,
+        "neurons": 50.381553649902344,
+        "requested_tools": [
+          {
+            "name": "search_domestic",
+            "args": "{\"query\": \"\\u0646\\u0631\\u062e \\u0627\\u0631\\u0632\"}",
+            "id": "chatcmpl-tool-ab917d2e12b385db"
+          }
+        ],
+        "received_tools": [
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-b163c058df6f86af",
+            "evidence": [],
+            "providers": [
+              {
+                "source": "mehr",
+                "error": "unexpected_origin_response_404"
+              },
+              {
+                "source": "irna",
+                "error": "unexpected_origin_response_404"
+              }
+            ]
+          }
+        ],
+        "finish_reason": "tool_calls",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 5.793,
+        "prompt_tokens": 2103,
+        "completion_tokens": 228,
+        "neurons": 82.45870208740234,
+        "requested_tools": [],
+        "received_tools": [
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-b163c058df6f86af",
+            "evidence": [],
+            "providers": [
+              {
+                "source": "mehr",
+                "error": "unexpected_origin_response_404"
+              },
+              {
+                "source": "irna",
+                "error": "unexpected_origin_response_404"
+              }
+            ]
+          },
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-ab917d2e12b385db",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "discovery"
+              },
+              {
+                "id": "E2",
+                "kind": "discovery"
+              },
+              {
+                "id": "E3",
+                "kind": "discovery"
+              },
+              {
+                "id": "E4",
+                "kind": "discovery"
+              }
+            ],
+            "providers": [
+              {
+                "query": "نرخ ارز",
+                "source": "mehr",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              },
+              {
+                "query": "نرخ ارز",
+                "source": "irna",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              }
+            ]
+          }
+        ],
+        "model_output": "{\n  \"question\": \"کدام یک از ارزهای زیر در آذر ۲۰۲۶ نسبت به دلار آمریکا کاهش ارزش یافت؟\",\n  \"finding\": \"در گزارش مهر خبرگزاری، یورو و پوند در مقابل دلار تضعیف شدند.\",\n  \"hypotheses\": [\n    \"یورو نسبت به دلار کاهش ارزش یافت\",\n    \"پوند نسبت به دلار کاهش ارزش یافت\"\n  ],\n  \"missing_data\": \"هیچ داده‌ای از گزارش‌های دیگر برای تأیید یا رد این دو فرضیه موجود نیست\",\n  \"next_test\": \"بررسی نرخ‌های رسمی یا بازار آزاد دلار/یورو و دلار/پوند در همان دوره\",\n  \"citation_ids\": [\"E1\"]\n}",
+        "finish_reason": "stop",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 14.482,
+        "prompt_tokens": 2183,
+        "completion_tokens": 315,
+        "neurons": 90.93595886230469,
+        "requested_tools": [],
+        "received_tools": [
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-b163c058df6f86af",
+            "evidence": [],
+            "providers": [
+              {
+                "source": "mehr",
+                "error": "unexpected_origin_response_404"
+              },
+              {
+                "source": "irna",
+                "error": "unexpected_origin_response_404"
+              }
+            ]
+          },
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-ab917d2e12b385db",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "discovery"
+              },
+              {
+                "id": "E2",
+                "kind": "discovery"
+              },
+              {
+                "id": "E3",
+                "kind": "discovery"
+              },
+              {
+                "id": "E4",
+                "kind": "discovery"
+              }
+            ],
+            "providers": [
+              {
+                "query": "نرخ ارز",
+                "source": "mehr",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              },
+              {
+                "query": "نرخ ارز",
+                "source": "irna",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              }
+            ]
+          }
+        ],
+        "model_output": "{\n  \"question\": \"چگونه تحکیم ارزش دلار در بازار جهانی می‌تواند بر روند نرخ ارز ریال در ایران تأثیر بگذارد\",\n  \"finding\": \"در گزارش مهر دربارهٔ تحکیم ارزش دلار نسبت به یورو و پوند، اشاره شده است که دلار در ۲۰ ماه اخیر به بالاترین سطوح خود رسیده است\",\n  \"hypotheses\": [\n    \"تقویت دلار منجر به کاهش ارزش ریال در بازار داخلی می‌شود\",\n    \"مداخلهٔ نهادهای مالی داخلی باعث می‌شود ریال نسبت به دلار ثابت بماند\"\n  ],\n  \"missing_data\": \"اطلاعات عددی دقیق دربارهٔ نرخ ارز ریال در دورهٔ مورد بررسی\",\n  \"next_test\": \"دریافت داده‌های رسمی نرخ ارز ریال در همان بازهٔ زمانی برای مقایسه\",\n  \"citation_ids\": [\"E1\"]\n}",
+        "finish_reason": "stop",
+        "prior_synthetic_question": false
+      },
+      {
+        "status": 200,
+        "seconds": 8.76,
+        "prompt_tokens": 1426,
+        "completion_tokens": 283,
+        "neurons": 64.66791534423828,
+        "requested_tools": [],
+        "received_tools": [
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-b163c058df6f86af",
+            "evidence": [],
+            "providers": [
+              {
+                "source": "mehr",
+                "error": "unexpected_origin_response_404"
+              },
+              {
+                "source": "irna",
+                "error": "unexpected_origin_response_404"
+              }
+            ]
+          },
+          {
+            "name": "search_domestic",
+            "id": "chatcmpl-tool-ab917d2e12b385db",
+            "evidence": [
+              {
+                "id": "E1",
+                "kind": "discovery"
+              },
+              {
+                "id": "E2",
+                "kind": "discovery"
+              },
+              {
+                "id": "E3",
+                "kind": "discovery"
+              },
+              {
+                "id": "E4",
+                "kind": "discovery"
+              }
+            ],
+            "providers": [
+              {
+                "query": "نرخ ارز",
+                "source": "mehr",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              },
+              {
+                "query": "نرخ ارز",
+                "source": "irna",
+                "count": 3,
+                "verification": "publisher_feed_or_index_lead"
+              }
+            ]
+          }
+        ],
+        "model_output": "{\n  \"question\": \"آیا ایران به خودکفایی کامل در تولید گوشت مرغ دست یافته است؟\",\n  \"finding\": \"یک گزارش خبری از ایرنا دربارهٔ نزدیک شدن ایران به جمع صادرکنندگان گوشت مرغ و اشاره به رشد صادرات محصولات کشاورزی ارائه شده است.\",\n  \"hypotheses\": [\n    \"ایران به خودکفایی کامل در تولید گوشت مرغ رسیده است.\",\n    \"ادعای خودکفایی بیش از حد است و کشور هنوز به واردات این محصول وابسته است.\"\n  ],\n  \"missing_data\": \"آمار دقیق میزان تولید، مصرف داخلی و صادرات گوشت مرغ برای تأیید خودکفایی.\",\n  \"next_test\": \"دریافت داده‌های رسمی وزارت جهاد کشاورزی یا آمارهای سازمان تجارت خارجی دربارهٔ تولید، مصرف و صادرات گوشت مرغ.\",\n  \"citation_ids\": [\"E3\"]\n}",
+        "finish_reason": "stop",
+        "prior_synthetic_question": false
+      }
+    ],
+    "anonymous_memory_http": 403,
+    "invocation": {
+      "status": "preliminary",
+      "method": "llm"
+    },
+    "research": {
+      "status": "preliminary",
+      "method": "llm",
+      "model": "@cf/openai/gpt-oss-120b",
+      "context": null,
+      "answer": "آیا ایران به خودکفایی کامل در تولید گوشت مرغ دست یافته است؟\n\nیافتهٔ مقدماتی: یک گزارش خبری از ایرنا دربارهٔ نزدیک شدن ایران به جمع صادرکنندگان گوشت مرغ و اشاره به رشد صادرات محصولات کشاورزی ارائه شده است. [E3]\n\nفرضیه‌ها:\n• ایران به خودکفایی کامل در تولید گوشت مرغ رسیده است.\n• ادعای خودکفایی بیش از حد است و کشور هنوز به واردات این محصول وابسته است.\n\nدادهٔ مفقود: آمار دقیق میزان تولید، مصرف داخلی و صادرات گوشت مرغ برای تأیید خودکفایی.\n\nآزمون بعدی: دریافت داده‌های رسمی وزارت جهاد کشاورزی یا آمارهای سازمان تجارت خارجی دربارهٔ تولید، مصرف و صادرات گوشت مرغ.",
+      "citations": [
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86333457/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D8%AC%D9%85%D8%B9-%D8%B5%D8%A7%D8%AF%D8%B1%DA%A9%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%DA%AF%D9%88%D8%B4%D8%AA-%D9%85%D8%B1%D8%BA-%D9%86%D8%B2%D8%AF%DB%8C%DA%A9-%D8%B4%D8%AF-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA-%D8%A8%D8%A7-%D8%A7%D8%B1%D8%B2-%D8%AA%D8%B1%D8%AC%DB%8C%D8%AD%DB%8C",
+          "title": "ایران به جمع صادرکنندگان گوشت مرغ نزدیک شد/تجارت با ارز ترجیحی دیگر تمام شده است",
+          "summary": "تبریز- ایرنا- وزیر جهاد کشاورزی با اشاره به رشد تولید و صادرات محصولات کشاورزی، گفت: صادرات این محصولات از یک میلیارد دلار فراتر رفته و کشور برای نخستین بار در تولید گوشت مرغ به خودکفایی کامل رسیده و به جمع صادرکنندگان این محصول نزدیک شده است.",
+          "published_at": "2026-11-26T16:47:59Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:33:20.769Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "14cd19d25d65a9232a3d9d5b10ad5b3bc43e554aa7a1023a2349f96eb3d71f99",
+          "id": "E3"
+        }
+      ],
+      "evidence": [
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7027627/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D8%B1%D8%B2-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AF%D9%84%D8%A7%D8%B1-%D9%88-%D8%AA%D8%B6%D8%B9%DB%8C%D9%81-%DB%8C%D9%88%D8%B1%D9%88-%D9%88-%D9%BE%D9%88%D9%86%D8%AF",
+          "title": "بازار جهانی ارز؛ تضعیف یورو و پوند در برابر تقویت دلار",
+          "summary": "ارزش دلار آمریکا در معاملات روز دوشنبه ۹ آذرماه در نزدیکی بالاترین سطح خود طی ۲۰ ماه گذشته قرار گرفت. در مقابل یورو و پوند تضعیف شدند.",
+          "published_at": "2026-11-30T06:31:26Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:33:20.769Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "ee13f7ed238f4f50961987828f91ee7651e06b930073573396d1e7ed24c7bcb7",
+          "id": "E1"
+        },
+        {
+          "name": "Mehr News Agency",
+          "url": "https://www.mehrnews.com/news/7024604/%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%A7%D8%B1%D8%B2-%D8%AF%D8%B1-%D9%87%D9%81%D8%AA%D9%87-%D8%A7%D9%88%D9%84-%D8%A2%D8%B0%D8%B1-%DA%86%DA%AF%D9%88%D9%86%D9%87-%D8%A8%D8%B3%D8%AA%D9%87-%D8%B4%D8%AF",
+          "title": "پرونده بازار ارز در هفته اول آذر چگونه بسته شد؟",
+          "summary": "بازار حواله ارز در مرکز مبادله ایران در هفته نخست آذرماه، عمدتا با روند افزایشی همراه بود.",
+          "published_at": "2026-11-27T08:45:00Z",
+          "kind": "discovery",
+          "upstream": "mehr",
+          "retrieved_at": "2026-11-30T08:33:20.769Z",
+          "search_url": "https://www.mehrnews.com/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "ee13f7ed238f4f50961987828f91ee7651e06b930073573396d1e7ed24c7bcb7",
+          "id": "E2"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86333457/%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D8%AC%D9%85%D8%B9-%D8%B5%D8%A7%D8%AF%D8%B1%DA%A9%D9%86%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%DA%AF%D9%88%D8%B4%D8%AA-%D9%85%D8%B1%D8%BA-%D9%86%D8%B2%D8%AF%DB%8C%DA%A9-%D8%B4%D8%AF-%D8%AA%D8%AC%D8%A7%D8%B1%D8%AA-%D8%A8%D8%A7-%D8%A7%D8%B1%D8%B2-%D8%AA%D8%B1%D8%AC%DB%8C%D8%AD%DB%8C",
+          "title": "ایران به جمع صادرکنندگان گوشت مرغ نزدیک شد/تجارت با ارز ترجیحی دیگر تمام شده است",
+          "summary": "تبریز- ایرنا- وزیر جهاد کشاورزی با اشاره به رشد تولید و صادرات محصولات کشاورزی، گفت: صادرات این محصولات از یک میلیارد دلار فراتر رفته و کشور برای نخستین بار در تولید گوشت مرغ به خودکفایی کامل رسیده و به جمع صادرکنندگان این محصول نزدیک شده است.",
+          "published_at": "2026-11-26T16:47:59Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:33:20.769Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "14cd19d25d65a9232a3d9d5b10ad5b3bc43e554aa7a1023a2349f96eb3d71f99",
+          "id": "E3"
+        },
+        {
+          "name": "Islamic Republic News Agency",
+          "url": "https://www.irna.ir/news/86333320/%D8%AD%D8%B3%D8%A7%D8%A8-%D8%B3%DA%A9%D9%88%D9%87%D8%A7%DB%8C-%D8%AA%D8%A8%D8%A7%D8%AF%D9%84-%D8%B1%D9%85%D8%B2%D8%A7%D8%B1%D8%B2%DB%8C-%D9%85%D8%AA%D8%AE%D9%84%D9%81-%D9%85%D8%B3%D8%AF%D9%88%D8%AF-%D8%B4%D8%AF",
+          "title": "حساب سکوهای تبادل رمزارزی متخلف مسدود شد",
+          "summary": "تهران -ایرنا- در چهارچوب بند \"ب\" ماده (۴۲) قانون بانک مرکزی جمهوری اسلامی ایران مصوب سال ۱۴۰۲، تمام حساب‌های بانکی سکوهای تبادل رمزارزی متخلف مسدود شد.",
+          "published_at": "2026-11-26T12:07:25Z",
+          "kind": "discovery",
+          "upstream": "irna",
+          "retrieved_at": "2026-11-30T08:33:20.769Z",
+          "search_url": "https://www.irna.ir/rss?kw=%D9%86%D8%B1%D8%AE+%D8%A7%D8%B1%D8%B2",
+          "payload_sha256": "14cd19d25d65a9232a3d9d5b10ad5b3bc43e554aa7a1023a2349f96eb3d71f99",
+          "id": "E4"
+        }
+      ],
+      "trace": [
+        {
+          "name": "search_domestic",
+          "status": "ok",
+          "evidence_ids": []
+        },
+        {
+          "name": "search_domestic",
+          "status": "ok",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        }
+      ]
+    },
+    "duplicate": "already_attempted",
+    "clear_memory_http": 200,
+    "memory_after_clear": 0,
+    "passed": true
+  },
+  "isolated_recovery": {
+    "restored": true,
+    "SQLite_digest": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362",
+    "profile_matches": true,
+    "closure_before_copy": true
+  },
+  "edge_ui": {
+    "accepted_persian_digits": true,
+    "persian_and_english_routes": true,
+    "used_synthetic_profile": true,
+    "scenario_real_liquidity_toman": 50815897,
+    "reloaded_persisted_profile": true
+  },
+  "failed_attempts": [
+    {
+      "resolution": "Use empty string content for tool-call messages.",
+      "model": "@cf/openai/gpt-oss-120b",
+      "failure": "HTTP 400 code 5006 when the assistant tool-call message used null content"
+    },
+    {
+      "resolution": "Normalize known citation delimiters and return the actual calculator formula with tool results.",
+      "model": "@cf/openai/gpt-oss-120b",
+      "failure": "Alternative citation brackets and an incorrect intermediate formula occurred despite a real calculator result"
+    },
+    {
+      "resolution": "Retain Qwen as candidate chat model, give source-calendar labels and separately validate structured preliminary research.",
+      "model": "@cf/openai/gpt-oss-120b",
+      "failure": "A later chat response confused the Solar Hijri calendar and the CPI comparison label"
+    },
+    {
+      "resolution": "Rule-based fallback degraded explicitly. A separate live run passed.",
+      "model": "@cf/qwen/qwen3.8-27b",
+      "failure": "HTTP 429 code 3040 when synthesizing successful tool outputs"
+    },
+    {
+      "resolution": "Require structured plans without model-supplied dates or numbers and resolve publisher metadata from actual leads.",
+      "model": "@cf/openai/gpt-oss-120b",
+      "failure": "Early autonomous drafts invented numeric values and publication dates or lacked known source leads"
+    }
+  ],
+  "final_dry_run": {
+    "wrangler": "4.169.1",
+    "gzip_kib": 57.81,
+    "sqlite_classes": [
+      "OfficialCpiArchive",
+      "MarketQuoteArchive",
+      "IntelligenceArchive"
+    ],
+    "deployed": false,
+    "native_binding_declared": true
+  },
+  "remaining": [
+    "Actual Cloudflare native binding and recurring scheduled invocation on an approved deployment",
+    "Prospective calibration and evaluation at operational volume",
+    "Cloudflare hosted point-in-time recovery and zero billed spend over the required observation period"
+  ]
+}

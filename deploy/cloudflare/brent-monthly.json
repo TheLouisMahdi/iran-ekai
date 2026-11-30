@@ -1,0 +1,2379 @@
+{
+  "schema_version": 1,
+  "series": "DCOILBRENTEU",
+  "unit": "USD/barrel",
+  "producer": "U.S. Energy Information Administration",
+  "distributor": "FRED",
+  "retrieved_at": "2026-11-29T09:59:47.547944Z",
+  "availability_status": "latest_only",
+  "payload_sha256": "0dacd2bc58608f9c27d6fc0bc1484750380ff8632a0906d912235453a26cbedf",
+  "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+  "terms": "https://www.eia.gov/about/copyrights_reuse.php",
+  "periods": [
+    {
+      "month": "1987-06",
+      "average": "18.86",
+      "observations": 21
+    },
+    {
+      "month": "1987-07",
+      "average": "19.86",
+      "observations": 23
+    },
+    {
+      "month": "1987-08",
+      "average": "18.98",
+      "observations": 21
+    },
+    {
+      "month": "1987-09",
+      "average": "18.31",
+      "observations": 22
+    },
+    {
+      "month": "1987-10",
+      "average": "18.76",
+      "observations": 22
+    },
+    {
+      "month": "1987-11",
+      "average": "17.78",
+      "observations": 21
+    },
+    {
+      "month": "1987-12",
+      "average": "17.13",
+      "observations": 21
+    },
+    {
+      "month": "1988-01",
+      "average": "16.76",
+      "observations": 17
+    },
+    {
+      "month": "1988-02",
+      "average": "15.73",
+      "observations": 21
+    },
+    {
+      "month": "1988-03",
+      "average": "14.73",
+      "observations": 23
+    },
+    {
+      "month": "1988-04",
+      "average": "16.60",
+      "observations": 19
+    },
+    {
+      "month": "1988-05",
+      "average": "16.31",
+      "observations": 22
+    },
+    {
+      "month": "1988-06",
+      "average": "15.54",
+      "observations": 22
+    },
+    {
+      "month": "1988-07",
+      "average": "14.87",
+      "observations": 20
+    },
+    {
+      "month": "1988-08",
+      "average": "14.89",
+      "observations": 23
+    },
+    {
+      "month": "1988-09",
+      "average": "13.18",
+      "observations": 22
+    },
+    {
+      "month": "1988-10",
+      "average": "12.41",
+      "observations": 21
+    },
+    {
+      "month": "1988-11",
+      "average": "13.02",
+      "observations": 22
+    },
+    {
+      "month": "1988-12",
+      "average": "15.26",
+      "observations": 20
+    },
+    {
+      "month": "1989-01",
+      "average": "17.13",
+      "observations": 20
+    },
+    {
+      "month": "1989-02",
+      "average": "16.89",
+      "observations": 20
+    },
+    {
+      "month": "1989-03",
+      "average": "18.76",
+      "observations": 20
+    },
+    {
+      "month": "1989-04",
+      "average": "20.25",
+      "observations": 18
+    },
+    {
+      "month": "1989-05",
+      "average": "18.63",
+      "observations": 22
+    },
+    {
+      "month": "1989-06",
+      "average": "17.67",
+      "observations": 22
+    },
+    {
+      "month": "1989-07",
+      "average": "17.62",
+      "observations": 21
+    },
+    {
+      "month": "1989-08",
+      "average": "16.77",
+      "observations": 23
+    },
+    {
+      "month": "1989-09",
+      "average": "17.77",
+      "observations": 21
+    },
+    {
+      "month": "1989-10",
+      "average": "18.91",
+      "observations": 22
+    },
+    {
+      "month": "1989-11",
+      "average": "18.73",
+      "observations": 22
+    },
+    {
+      "month": "1989-12",
+      "average": "19.84",
+      "observations": 19
+    },
+    {
+      "month": "1990-01",
+      "average": "21.26",
+      "observations": 20
+    },
+    {
+      "month": "1990-02",
+      "average": "19.81",
+      "observations": 20
+    },
+    {
+      "month": "1990-03",
+      "average": "18.39",
+      "observations": 22
+    },
+    {
+      "month": "1990-04",
+      "average": "16.61",
+      "observations": 19
+    },
+    {
+      "month": "1990-05",
+      "average": "16.35",
+      "observations": 22
+    },
+    {
+      "month": "1990-06",
+      "average": "15.10",
+      "observations": 21
+    },
+    {
+      "month": "1990-07",
+      "average": "17.17",
+      "observations": 22
+    },
+    {
+      "month": "1990-08",
+      "average": "27.17",
+      "observations": 23
+    },
+    {
+      "month": "1990-09",
+      "average": "34.90",
+      "observations": 20
+    },
+    {
+      "month": "1990-10",
+      "average": "36.02",
+      "observations": 23
+    },
+    {
+      "month": "1990-11",
+      "average": "33.07",
+      "observations": 22
+    },
+    {
+      "month": "1990-12",
+      "average": "28.27",
+      "observations": 20
+    },
+    {
+      "month": "1991-01",
+      "average": "23.57",
+      "observations": 22
+    },
+    {
+      "month": "1991-02",
+      "average": "19.54",
+      "observations": 20
+    },
+    {
+      "month": "1991-03",
+      "average": "19.08",
+      "observations": 20
+    },
+    {
+      "month": "1991-04",
+      "average": "19.18",
+      "observations": 22
+    },
+    {
+      "month": "1991-05",
+      "average": "19.19",
+      "observations": 22
+    },
+    {
+      "month": "1991-06",
+      "average": "18.17",
+      "observations": 20
+    },
+    {
+      "month": "1991-07",
+      "average": "19.39",
+      "observations": 22
+    },
+    {
+      "month": "1991-08",
+      "average": "19.79",
+      "observations": 21
+    },
+    {
+      "month": "1991-09",
+      "average": "20.51",
+      "observations": 20
+    },
+    {
+      "month": "1991-10",
+      "average": "22.19",
+      "observations": 21
+    },
+    {
+      "month": "1991-11",
+      "average": "21.11",
+      "observations": 21
+    },
+    {
+      "month": "1991-12",
+      "average": "18.34",
+      "observations": 19
+    },
+    {
+      "month": "1992-01",
+      "average": "18.16",
+      "observations": 21
+    },
+    {
+      "month": "1992-02",
+      "average": "18.05",
+      "observations": 20
+    },
+    {
+      "month": "1992-03",
+      "average": "17.61",
+      "observations": 21
+    },
+    {
+      "month": "1992-04",
+      "average": "18.95",
+      "observations": 18
+    },
+    {
+      "month": "1992-05",
+      "average": "19.88",
+      "observations": 17
+    },
+    {
+      "month": "1992-06",
+      "average": "21.16",
+      "observations": 22
+    },
+    {
+      "month": "1992-07",
+      "average": "20.24",
+      "observations": 22
+    },
+    {
+      "month": "1992-08",
+      "average": "19.74",
+      "observations": 21
+    },
+    {
+      "month": "1992-09",
+      "average": "20.26",
+      "observations": 20
+    },
+    {
+      "month": "1992-10",
+      "average": "20.24",
+      "observations": 21
+    },
+    {
+      "month": "1992-11",
+      "average": "19.21",
+      "observations": 21
+    },
+    {
+      "month": "1992-12",
+      "average": "18.14",
+      "observations": 21
+    },
+    {
+      "month": "1993-01",
+      "average": "17.38",
+      "observations": 19
+    },
+    {
+      "month": "1993-02",
+      "average": "18.47",
+      "observations": 19
+    },
+    {
+      "month": "1993-03",
+      "average": "18.79",
+      "observations": 23
+    },
+    {
+      "month": "1993-04",
+      "average": "18.68",
+      "observations": 19
+    },
+    {
+      "month": "1993-05",
+      "average": "18.51",
+      "observations": 19
+    },
+    {
+      "month": "1993-06",
+      "average": "17.65",
+      "observations": 22
+    },
+    {
+      "month": "1993-07",
+      "average": "16.75",
+      "observations": 16
+    },
+    {
+      "month": "1993-08",
+      "average": "16.72",
+      "observations": 18
+    },
+    {
+      "month": "1993-09",
+      "average": "15.93",
+      "observations": 18
+    },
+    {
+      "month": "1993-10",
+      "average": "16.69",
+      "observations": 14
+    },
+    {
+      "month": "1993-11",
+      "average": "15.11",
+      "observations": 15
+    },
+    {
+      "month": "1993-12",
+      "average": "13.68",
+      "observations": 13
+    },
+    {
+      "month": "1994-01",
+      "average": "14.28",
+      "observations": 15
+    },
+    {
+      "month": "1994-02",
+      "average": "13.66",
+      "observations": 11
+    },
+    {
+      "month": "1994-03",
+      "average": "13.89",
+      "observations": 14
+    },
+    {
+      "month": "1994-04",
+      "average": "15.49",
+      "observations": 9
+    },
+    {
+      "month": "1994-05",
+      "average": "16.18",
+      "observations": 9
+    },
+    {
+      "month": "1994-06",
+      "average": "16.69",
+      "observations": 7
+    },
+    {
+      "month": "1994-07",
+      "average": "17.72",
+      "observations": 9
+    },
+    {
+      "month": "1994-08",
+      "average": "17.02",
+      "observations": 16
+    },
+    {
+      "month": "1994-09",
+      "average": "15.86",
+      "observations": 13
+    },
+    {
+      "month": "1994-10",
+      "average": "16.58",
+      "observations": 11
+    },
+    {
+      "month": "1994-11",
+      "average": "17.19",
+      "observations": 16
+    },
+    {
+      "month": "1994-12",
+      "average": "15.88",
+      "observations": 8
+    },
+    {
+      "month": "1995-01",
+      "average": "16.69",
+      "observations": 7
+    },
+    {
+      "month": "1995-02",
+      "average": "17.17",
+      "observations": 10
+    },
+    {
+      "month": "1995-03",
+      "average": "17.42",
+      "observations": 9
+    },
+    {
+      "month": "1995-04",
+      "average": "18.61",
+      "observations": 8
+    },
+    {
+      "month": "1995-05",
+      "average": "18.39",
+      "observations": 11
+    },
+    {
+      "month": "1995-06",
+      "average": "17.73",
+      "observations": 10
+    },
+    {
+      "month": "1995-07",
+      "average": "15.86",
+      "observations": 11
+    },
+    {
+      "month": "1995-08",
+      "average": "16.06",
+      "observations": 15
+    },
+    {
+      "month": "1995-09",
+      "average": "16.74",
+      "observations": 13
+    },
+    {
+      "month": "1995-10",
+      "average": "16.07",
+      "observations": 13
+    },
+    {
+      "month": "1995-11",
+      "average": "16.94",
+      "observations": 11
+    },
+    {
+      "month": "1995-12",
+      "average": "18.08",
+      "observations": 9
+    },
+    {
+      "month": "1996-01",
+      "average": "18.06",
+      "observations": 14
+    },
+    {
+      "month": "1996-02",
+      "average": "17.97",
+      "observations": 13
+    },
+    {
+      "month": "1996-03",
+      "average": "19.95",
+      "observations": 15
+    },
+    {
+      "month": "1996-04",
+      "average": "20.94",
+      "observations": 17
+    },
+    {
+      "month": "1996-05",
+      "average": "19.15",
+      "observations": 19
+    },
+    {
+      "month": "1996-06",
+      "average": "18.47",
+      "observations": 9
+    },
+    {
+      "month": "1996-07",
+      "average": "19.69",
+      "observations": 14
+    },
+    {
+      "month": "1996-08",
+      "average": "20.33",
+      "observations": 14
+    },
+    {
+      "month": "1996-09",
+      "average": "22.62",
+      "observations": 18
+    },
+    {
+      "month": "1996-10",
+      "average": "24.35",
+      "observations": 14
+    },
+    {
+      "month": "1996-11",
+      "average": "22.79",
+      "observations": 17
+    },
+    {
+      "month": "1996-12",
+      "average": "23.80",
+      "observations": 19
+    },
+    {
+      "month": "1997-01",
+      "average": "23.51",
+      "observations": 19
+    },
+    {
+      "month": "1997-02",
+      "average": "20.83",
+      "observations": 18
+    },
+    {
+      "month": "1997-03",
+      "average": "19.04",
+      "observations": 17
+    },
+    {
+      "month": "1997-04",
+      "average": "17.59",
+      "observations": 18
+    },
+    {
+      "month": "1997-05",
+      "average": "19.04",
+      "observations": 17
+    },
+    {
+      "month": "1997-06",
+      "average": "17.71",
+      "observations": 13
+    },
+    {
+      "month": "1997-07",
+      "average": "18.46",
+      "observations": 18
+    },
+    {
+      "month": "1997-08",
+      "average": "18.47",
+      "observations": 16
+    },
+    {
+      "month": "1997-09",
+      "average": "18.22",
+      "observations": 12
+    },
+    {
+      "month": "1997-10",
+      "average": "19.93",
+      "observations": 14
+    },
+    {
+      "month": "1997-11",
+      "average": "19.24",
+      "observations": 12
+    },
+    {
+      "month": "1997-12",
+      "average": "17.31",
+      "observations": 12
+    },
+    {
+      "month": "1998-01",
+      "average": "15.18",
+      "observations": 19
+    },
+    {
+      "month": "1998-02",
+      "average": "14.26",
+      "observations": 15
+    },
+    {
+      "month": "1998-03",
+      "average": "13.04",
+      "observations": 21
+    },
+    {
+      "month": "1998-04",
+      "average": "13.68",
+      "observations": 7
+    },
+    {
+      "month": "1998-05",
+      "average": "14.42",
+      "observations": 9
+    },
+    {
+      "month": "1998-06",
+      "average": "12.04",
+      "observations": 18
+    },
+    {
+      "month": "1998-07",
+      "average": "12.08",
+      "observations": 18
+    },
+    {
+      "month": "1998-08",
+      "average": "11.80",
+      "observations": 14
+    },
+    {
+      "month": "1998-09",
+      "average": "13.49",
+      "observations": 19
+    },
+    {
+      "month": "1998-10",
+      "average": "12.67",
+      "observations": 17
+    },
+    {
+      "month": "1998-11",
+      "average": "11.00",
+      "observations": 16
+    },
+    {
+      "month": "1998-12",
+      "average": "9.83",
+      "observations": 16
+    },
+    {
+      "month": "1999-01",
+      "average": "11.06",
+      "observations": 14
+    },
+    {
+      "month": "1999-02",
+      "average": "10.28",
+      "observations": 15
+    },
+    {
+      "month": "1999-03",
+      "average": "12.76",
+      "observations": 15
+    },
+    {
+      "month": "1999-04",
+      "average": "15.22",
+      "observations": 14
+    },
+    {
+      "month": "1999-05",
+      "average": "15.44",
+      "observations": 10
+    },
+    {
+      "month": "1999-06",
+      "average": "15.98",
+      "observations": 16
+    },
+    {
+      "month": "1999-07",
+      "average": "19.24",
+      "observations": 14
+    },
+    {
+      "month": "1999-08",
+      "average": "20.14",
+      "observations": 11
+    },
+    {
+      "month": "1999-09",
+      "average": "22.91",
+      "observations": 16
+    },
+    {
+      "month": "1999-10",
+      "average": "21.97",
+      "observations": 15
+    },
+    {
+      "month": "1999-11",
+      "average": "24.62",
+      "observations": 16
+    },
+    {
+      "month": "1999-12",
+      "average": "25.58",
+      "observations": 17
+    },
+    {
+      "month": "2000-01",
+      "average": "25.43",
+      "observations": 18
+    },
+    {
+      "month": "2000-02",
+      "average": "27.77",
+      "observations": 20
+    },
+    {
+      "month": "2000-03",
+      "average": "27.87",
+      "observations": 19
+    },
+    {
+      "month": "2000-04",
+      "average": "22.66",
+      "observations": 15
+    },
+    {
+      "month": "2000-05",
+      "average": "27.62",
+      "observations": 15
+    },
+    {
+      "month": "2000-06",
+      "average": "29.79",
+      "observations": 19
+    },
+    {
+      "month": "2000-07",
+      "average": "29.17",
+      "observations": 18
+    },
+    {
+      "month": "2000-08",
+      "average": "30.00",
+      "observations": 14
+    },
+    {
+      "month": "2000-09",
+      "average": "33.29",
+      "observations": 18
+    },
+    {
+      "month": "2000-10",
+      "average": "30.90",
+      "observations": 19
+    },
+    {
+      "month": "2000-11",
+      "average": "32.77",
+      "observations": 17
+    },
+    {
+      "month": "2000-12",
+      "average": "25.88",
+      "observations": 10
+    },
+    {
+      "month": "2001-01",
+      "average": "25.48",
+      "observations": 14
+    },
+    {
+      "month": "2001-02",
+      "average": "27.31",
+      "observations": 14
+    },
+    {
+      "month": "2001-03",
+      "average": "24.21",
+      "observations": 13
+    },
+    {
+      "month": "2001-04",
+      "average": "25.77",
+      "observations": 20
+    },
+    {
+      "month": "2001-05",
+      "average": "28.31",
+      "observations": 22
+    },
+    {
+      "month": "2001-06",
+      "average": "27.82",
+      "observations": 18
+    },
+    {
+      "month": "2001-07",
+      "average": "24.59",
+      "observations": 20
+    },
+    {
+      "month": "2001-08",
+      "average": "25.58",
+      "observations": 16
+    },
+    {
+      "month": "2001-09",
+      "average": "24.21",
+      "observations": 12
+    },
+    {
+      "month": "2001-10",
+      "average": "20.44",
+      "observations": 16
+    },
+    {
+      "month": "2001-11",
+      "average": "18.75",
+      "observations": 17
+    },
+    {
+      "month": "2001-12",
+      "average": "18.69",
+      "observations": 12
+    },
+    {
+      "month": "2002-01",
+      "average": "19.64",
+      "observations": 18
+    },
+    {
+      "month": "2002-02",
+      "average": "20.04",
+      "observations": 11
+    },
+    {
+      "month": "2002-03",
+      "average": "23.77",
+      "observations": 20
+    },
+    {
+      "month": "2002-04",
+      "average": "25.85",
+      "observations": 21
+    },
+    {
+      "month": "2002-05",
+      "average": "25.46",
+      "observations": 17
+    },
+    {
+      "month": "2002-06",
+      "average": "23.98",
+      "observations": 12
+    },
+    {
+      "month": "2002-07",
+      "average": "25.69",
+      "observations": 17
+    },
+    {
+      "month": "2002-08",
+      "average": "26.50",
+      "observations": 17
+    },
+    {
+      "month": "2002-09",
+      "average": "28.32",
+      "observations": 17
+    },
+    {
+      "month": "2002-10",
+      "average": "27.76",
+      "observations": 16
+    },
+    {
+      "month": "2002-11",
+      "average": "24.65",
+      "observations": 10
+    },
+    {
+      "month": "2002-12",
+      "average": "28.09",
+      "observations": 18
+    },
+    {
+      "month": "2003-01",
+      "average": "31.18",
+      "observations": 22
+    },
+    {
+      "month": "2003-02",
+      "average": "32.64",
+      "observations": 16
+    },
+    {
+      "month": "2003-03",
+      "average": "30.74",
+      "observations": 20
+    },
+    {
+      "month": "2003-04",
+      "average": "25.29",
+      "observations": 17
+    },
+    {
+      "month": "2003-05",
+      "average": "26.05",
+      "observations": 19
+    },
+    {
+      "month": "2003-06",
+      "average": "27.56",
+      "observations": 15
+    },
+    {
+      "month": "2003-07",
+      "average": "28.24",
+      "observations": 15
+    },
+    {
+      "month": "2003-08",
+      "average": "29.88",
+      "observations": 20
+    },
+    {
+      "month": "2003-09",
+      "average": "27.28",
+      "observations": 17
+    },
+    {
+      "month": "2003-10",
+      "average": "29.62",
+      "observations": 20
+    },
+    {
+      "month": "2003-11",
+      "average": "28.78",
+      "observations": 16
+    },
+    {
+      "month": "2003-12",
+      "average": "29.79",
+      "observations": 19
+    },
+    {
+      "month": "2004-01",
+      "average": "31.41",
+      "observations": 15
+    },
+    {
+      "month": "2004-02",
+      "average": "31.07",
+      "observations": 12
+    },
+    {
+      "month": "2004-03",
+      "average": "33.57",
+      "observations": 21
+    },
+    {
+      "month": "2004-04",
+      "average": "33.43",
+      "observations": 17
+    },
+    {
+      "month": "2004-05",
+      "average": "37.52",
+      "observations": 19
+    },
+    {
+      "month": "2004-06",
+      "average": "35.21",
+      "observations": 21
+    },
+    {
+      "month": "2004-07",
+      "average": "38.22",
+      "observations": 22
+    },
+    {
+      "month": "2004-08",
+      "average": "42.80",
+      "observations": 20
+    },
+    {
+      "month": "2004-09",
+      "average": "43.72",
+      "observations": 18
+    },
+    {
+      "month": "2004-10",
+      "average": "49.78",
+      "observations": 21
+    },
+    {
+      "month": "2004-11",
+      "average": "43.11",
+      "observations": 22
+    },
+    {
+      "month": "2004-12",
+      "average": "39.63",
+      "observations": 22
+    },
+    {
+      "month": "2005-01",
+      "average": "44.39",
+      "observations": 18
+    },
+    {
+      "month": "2005-02",
+      "average": "45.63",
+      "observations": 19
+    },
+    {
+      "month": "2005-03",
+      "average": "53.46",
+      "observations": 12
+    },
+    {
+      "month": "2005-04",
+      "average": "52.34",
+      "observations": 13
+    },
+    {
+      "month": "2005-05",
+      "average": "48.48",
+      "observations": 18
+    },
+    {
+      "month": "2005-06",
+      "average": "54.37",
+      "observations": 20
+    },
+    {
+      "month": "2005-07",
+      "average": "57.45",
+      "observations": 20
+    },
+    {
+      "month": "2005-08",
+      "average": "63.98",
+      "observations": 23
+    },
+    {
+      "month": "2005-09",
+      "average": "63.07",
+      "observations": 20
+    },
+    {
+      "month": "2005-10",
+      "average": "58.52",
+      "observations": 20
+    },
+    {
+      "month": "2005-11",
+      "average": "55.18",
+      "observations": 20
+    },
+    {
+      "month": "2005-12",
+      "average": "56.86",
+      "observations": 21
+    },
+    {
+      "month": "2006-01",
+      "average": "63.15",
+      "observations": 18
+    },
+    {
+      "month": "2006-02",
+      "average": "60.09",
+      "observations": 19
+    },
+    {
+      "month": "2006-03",
+      "average": "61.32",
+      "observations": 9
+    },
+    {
+      "month": "2006-04",
+      "average": "71.40",
+      "observations": 13
+    },
+    {
+      "month": "2006-05",
+      "average": "69.54",
+      "observations": 20
+    },
+    {
+      "month": "2006-06",
+      "average": "68.56",
+      "observations": 22
+    },
+    {
+      "month": "2006-07",
+      "average": "73.67",
+      "observations": 21
+    },
+    {
+      "month": "2006-08",
+      "average": "73.23",
+      "observations": 23
+    },
+    {
+      "month": "2006-09",
+      "average": "61.96",
+      "observations": 21
+    },
+    {
+      "month": "2006-10",
+      "average": "57.81",
+      "observations": 22
+    },
+    {
+      "month": "2006-11",
+      "average": "58.76",
+      "observations": 22
+    },
+    {
+      "month": "2006-12",
+      "average": "62.47",
+      "observations": 19
+    },
+    {
+      "month": "2007-01",
+      "average": "53.68",
+      "observations": 21
+    },
+    {
+      "month": "2007-02",
+      "average": "57.48",
+      "observations": 17
+    },
+    {
+      "month": "2007-03",
+      "average": "62.16",
+      "observations": 21
+    },
+    {
+      "month": "2007-04",
+      "average": "67.49",
+      "observations": 19
+    },
+    {
+      "month": "2007-05",
+      "average": "67.21",
+      "observations": 22
+    },
+    {
+      "month": "2007-06",
+      "average": "71.05",
+      "observations": 21
+    },
+    {
+      "month": "2007-07",
+      "average": "76.93",
+      "observations": 21
+    },
+    {
+      "month": "2007-08",
+      "average": "70.76",
+      "observations": 23
+    },
+    {
+      "month": "2007-09",
+      "average": "77.17",
+      "observations": 19
+    },
+    {
+      "month": "2007-10",
+      "average": "82.34",
+      "observations": 23
+    },
+    {
+      "month": "2007-11",
+      "average": "92.41",
+      "observations": 21
+    },
+    {
+      "month": "2007-12",
+      "average": "90.93",
+      "observations": 19
+    },
+    {
+      "month": "2008-01",
+      "average": "92.18",
+      "observations": 21
+    },
+    {
+      "month": "2008-02",
+      "average": "94.99",
+      "observations": 20
+    },
+    {
+      "month": "2008-03",
+      "average": "103.64",
+      "observations": 20
+    },
+    {
+      "month": "2008-04",
+      "average": "109.07",
+      "observations": 22
+    },
+    {
+      "month": "2008-05",
+      "average": "122.80",
+      "observations": 21
+    },
+    {
+      "month": "2008-06",
+      "average": "132.32",
+      "observations": 21
+    },
+    {
+      "month": "2008-07",
+      "average": "132.72",
+      "observations": 22
+    },
+    {
+      "month": "2008-08",
+      "average": "113.24",
+      "observations": 21
+    },
+    {
+      "month": "2008-09",
+      "average": "97.23",
+      "observations": 21
+    },
+    {
+      "month": "2008-10",
+      "average": "71.58",
+      "observations": 23
+    },
+    {
+      "month": "2008-11",
+      "average": "52.45",
+      "observations": 19
+    },
+    {
+      "month": "2008-12",
+      "average": "39.95",
+      "observations": 22
+    },
+    {
+      "month": "2009-01",
+      "average": "43.44",
+      "observations": 20
+    },
+    {
+      "month": "2009-02",
+      "average": "43.32",
+      "observations": 19
+    },
+    {
+      "month": "2009-03",
+      "average": "46.54",
+      "observations": 22
+    },
+    {
+      "month": "2009-04",
+      "average": "50.18",
+      "observations": 21
+    },
+    {
+      "month": "2009-05",
+      "average": "57.30",
+      "observations": 20
+    },
+    {
+      "month": "2009-06",
+      "average": "68.61",
+      "observations": 22
+    },
+    {
+      "month": "2009-07",
+      "average": "64.44",
+      "observations": 22
+    },
+    {
+      "month": "2009-08",
+      "average": "72.51",
+      "observations": 21
+    },
+    {
+      "month": "2009-09",
+      "average": "67.65",
+      "observations": 21
+    },
+    {
+      "month": "2009-10",
+      "average": "72.77",
+      "observations": 22
+    },
+    {
+      "month": "2009-11",
+      "average": "76.66",
+      "observations": 20
+    },
+    {
+      "month": "2009-12",
+      "average": "74.46",
+      "observations": 22
+    },
+    {
+      "month": "2010-01",
+      "average": "76.17",
+      "observations": 19
+    },
+    {
+      "month": "2010-02",
+      "average": "73.75",
+      "observations": 19
+    },
+    {
+      "month": "2010-03",
+      "average": "78.83",
+      "observations": 23
+    },
+    {
+      "month": "2010-04",
+      "average": "84.82",
+      "observations": 21
+    },
+    {
+      "month": "2010-05",
+      "average": "75.95",
+      "observations": 20
+    },
+    {
+      "month": "2010-06",
+      "average": "74.76",
+      "observations": 22
+    },
+    {
+      "month": "2010-07",
+      "average": "75.58",
+      "observations": 21
+    },
+    {
+      "month": "2010-08",
+      "average": "77.04",
+      "observations": 22
+    },
+    {
+      "month": "2010-09",
+      "average": "77.84",
+      "observations": 21
+    },
+    {
+      "month": "2010-10",
+      "average": "82.66",
+      "observations": 21
+    },
+    {
+      "month": "2010-11",
+      "average": "85.27",
+      "observations": 21
+    },
+    {
+      "month": "2010-12",
+      "average": "91.45",
+      "observations": 22
+    },
+    {
+      "month": "2011-01",
+      "average": "96.52",
+      "observations": 20
+    },
+    {
+      "month": "2011-02",
+      "average": "103.72",
+      "observations": 19
+    },
+    {
+      "month": "2011-03",
+      "average": "114.64",
+      "observations": 23
+    },
+    {
+      "month": "2011-04",
+      "average": "123.26",
+      "observations": 18
+    },
+    {
+      "month": "2011-05",
+      "average": "114.99",
+      "observations": 21
+    },
+    {
+      "month": "2011-06",
+      "average": "113.83",
+      "observations": 22
+    },
+    {
+      "month": "2011-07",
+      "average": "116.97",
+      "observations": 20
+    },
+    {
+      "month": "2011-08",
+      "average": "110.22",
+      "observations": 22
+    },
+    {
+      "month": "2011-09",
+      "average": "112.83",
+      "observations": 21
+    },
+    {
+      "month": "2011-10",
+      "average": "109.55",
+      "observations": 21
+    },
+    {
+      "month": "2011-11",
+      "average": "110.77",
+      "observations": 21
+    },
+    {
+      "month": "2011-12",
+      "average": "107.87",
+      "observations": 20
+    },
+    {
+      "month": "2012-01",
+      "average": "110.69",
+      "observations": 20
+    },
+    {
+      "month": "2012-02",
+      "average": "119.33",
+      "observations": 20
+    },
+    {
+      "month": "2012-03",
+      "average": "125.45",
+      "observations": 22
+    },
+    {
+      "month": "2012-04",
+      "average": "119.42",
+      "observations": 18
+    },
+    {
+      "month": "2012-05",
+      "average": "110.34",
+      "observations": 21
+    },
+    {
+      "month": "2012-06",
+      "average": "95.16",
+      "observations": 21
+    },
+    {
+      "month": "2012-07",
+      "average": "102.62",
+      "observations": 21
+    },
+    {
+      "month": "2012-08",
+      "average": "113.36",
+      "observations": 23
+    },
+    {
+      "month": "2012-09",
+      "average": "112.86",
+      "observations": 19
+    },
+    {
+      "month": "2012-10",
+      "average": "111.71",
+      "observations": 23
+    },
+    {
+      "month": "2012-11",
+      "average": "109.06",
+      "observations": 21
+    },
+    {
+      "month": "2012-12",
+      "average": "109.49",
+      "observations": 20
+    },
+    {
+      "month": "2013-01",
+      "average": "112.96",
+      "observations": 21
+    },
+    {
+      "month": "2013-02",
+      "average": "116.05",
+      "observations": 19
+    },
+    {
+      "month": "2013-03",
+      "average": "108.47",
+      "observations": 20
+    },
+    {
+      "month": "2013-04",
+      "average": "102.25",
+      "observations": 22
+    },
+    {
+      "month": "2013-05",
+      "average": "102.56",
+      "observations": 22
+    },
+    {
+      "month": "2013-06",
+      "average": "102.92",
+      "observations": 20
+    },
+    {
+      "month": "2013-07",
+      "average": "107.93",
+      "observations": 22
+    },
+    {
+      "month": "2013-08",
+      "average": "111.28",
+      "observations": 22
+    },
+    {
+      "month": "2013-09",
+      "average": "111.60",
+      "observations": 20
+    },
+    {
+      "month": "2013-10",
+      "average": "109.08",
+      "observations": 23
+    },
+    {
+      "month": "2013-11",
+      "average": "107.79",
+      "observations": 20
+    },
+    {
+      "month": "2013-12",
+      "average": "110.76",
+      "observations": 21
+    },
+    {
+      "month": "2014-01",
+      "average": "108.12",
+      "observations": 22
+    },
+    {
+      "month": "2014-02",
+      "average": "108.90",
+      "observations": 19
+    },
+    {
+      "month": "2014-03",
+      "average": "107.48",
+      "observations": 21
+    },
+    {
+      "month": "2014-04",
+      "average": "107.76",
+      "observations": 21
+    },
+    {
+      "month": "2014-05",
+      "average": "109.54",
+      "observations": 22
+    },
+    {
+      "month": "2014-06",
+      "average": "111.80",
+      "observations": 21
+    },
+    {
+      "month": "2014-07",
+      "average": "106.77",
+      "observations": 22
+    },
+    {
+      "month": "2014-08",
+      "average": "101.61",
+      "observations": 21
+    },
+    {
+      "month": "2014-09",
+      "average": "97.09",
+      "observations": 21
+    },
+    {
+      "month": "2014-10",
+      "average": "87.47",
+      "observations": 22
+    },
+    {
+      "month": "2014-11",
+      "average": "79.44",
+      "observations": 19
+    },
+    {
+      "month": "2014-12",
+      "average": "62.34",
+      "observations": 22
+    },
+    {
+      "month": "2015-01",
+      "average": "47.76",
+      "observations": 20
+    },
+    {
+      "month": "2015-02",
+      "average": "58.10",
+      "observations": 20
+    },
+    {
+      "month": "2015-03",
+      "average": "55.89",
+      "observations": 22
+    },
+    {
+      "month": "2015-04",
+      "average": "59.52",
+      "observations": 21
+    },
+    {
+      "month": "2015-05",
+      "average": "64.08",
+      "observations": 20
+    },
+    {
+      "month": "2015-06",
+      "average": "61.48",
+      "observations": 22
+    },
+    {
+      "month": "2015-07",
+      "average": "56.56",
+      "observations": 23
+    },
+    {
+      "month": "2015-08",
+      "average": "46.52",
+      "observations": 20
+    },
+    {
+      "month": "2015-09",
+      "average": "47.62",
+      "observations": 22
+    },
+    {
+      "month": "2015-10",
+      "average": "48.43",
+      "observations": 22
+    },
+    {
+      "month": "2015-11",
+      "average": "44.27",
+      "observations": 21
+    },
+    {
+      "month": "2015-12",
+      "average": "38.01",
+      "observations": 22
+    },
+    {
+      "month": "2016-01",
+      "average": "30.70",
+      "observations": 20
+    },
+    {
+      "month": "2016-02",
+      "average": "32.18",
+      "observations": 20
+    },
+    {
+      "month": "2016-03",
+      "average": "38.21",
+      "observations": 22
+    },
+    {
+      "month": "2016-04",
+      "average": "41.58",
+      "observations": 21
+    },
+    {
+      "month": "2016-05",
+      "average": "46.74",
+      "observations": 21
+    },
+    {
+      "month": "2016-06",
+      "average": "48.25",
+      "observations": 22
+    },
+    {
+      "month": "2016-07",
+      "average": "44.95",
+      "observations": 21
+    },
+    {
+      "month": "2016-08",
+      "average": "45.84",
+      "observations": 23
+    },
+    {
+      "month": "2016-09",
+      "average": "46.57",
+      "observations": 22
+    },
+    {
+      "month": "2016-10",
+      "average": "49.52",
+      "observations": 21
+    },
+    {
+      "month": "2016-11",
+      "average": "44.73",
+      "observations": 22
+    },
+    {
+      "month": "2016-12",
+      "average": "53.31",
+      "observations": 20
+    },
+    {
+      "month": "2017-01",
+      "average": "54.58",
+      "observations": 21
+    },
+    {
+      "month": "2017-02",
+      "average": "54.87",
+      "observations": 20
+    },
+    {
+      "month": "2017-03",
+      "average": "51.59",
+      "observations": 23
+    },
+    {
+      "month": "2017-04",
+      "average": "52.31",
+      "observations": 19
+    },
+    {
+      "month": "2017-05",
+      "average": "50.33",
+      "observations": 23
+    },
+    {
+      "month": "2017-06",
+      "average": "46.37",
+      "observations": 22
+    },
+    {
+      "month": "2017-07",
+      "average": "48.48",
+      "observations": 21
+    },
+    {
+      "month": "2017-08",
+      "average": "51.70",
+      "observations": 23
+    },
+    {
+      "month": "2017-09",
+      "average": "56.15",
+      "observations": 21
+    },
+    {
+      "month": "2017-10",
+      "average": "57.51",
+      "observations": 22
+    },
+    {
+      "month": "2017-11",
+      "average": "62.71",
+      "observations": 22
+    },
+    {
+      "month": "2017-12",
+      "average": "64.37",
+      "observations": 19
+    },
+    {
+      "month": "2018-01",
+      "average": "69.08",
+      "observations": 22
+    },
+    {
+      "month": "2018-02",
+      "average": "65.32",
+      "observations": 20
+    },
+    {
+      "month": "2018-03",
+      "average": "66.02",
+      "observations": 21
+    },
+    {
+      "month": "2018-04",
+      "average": "72.11",
+      "observations": 20
+    },
+    {
+      "month": "2018-05",
+      "average": "76.98",
+      "observations": 21
+    },
+    {
+      "month": "2018-06",
+      "average": "74.40",
+      "observations": 21
+    },
+    {
+      "month": "2018-07",
+      "average": "74.25",
+      "observations": 22
+    },
+    {
+      "month": "2018-08",
+      "average": "72.53",
+      "observations": 23
+    },
+    {
+      "month": "2018-09",
+      "average": "78.89",
+      "observations": 20
+    },
+    {
+      "month": "2018-10",
+      "average": "81.03",
+      "observations": 23
+    },
+    {
+      "month": "2018-11",
+      "average": "64.75",
+      "observations": 22
+    },
+    {
+      "month": "2018-12",
+      "average": "57.36",
+      "observations": 17
+    },
+    {
+      "month": "2019-01",
+      "average": "59.41",
+      "observations": 22
+    },
+    {
+      "month": "2019-02",
+      "average": "63.96",
+      "observations": 20
+    },
+    {
+      "month": "2019-03",
+      "average": "66.14",
+      "observations": 21
+    },
+    {
+      "month": "2019-04",
+      "average": "71.23",
+      "observations": 21
+    },
+    {
+      "month": "2019-05",
+      "average": "71.32",
+      "observations": 22
+    },
+    {
+      "month": "2019-06",
+      "average": "64.22",
+      "observations": 20
+    },
+    {
+      "month": "2019-07",
+      "average": "63.92",
+      "observations": 23
+    },
+    {
+      "month": "2019-08",
+      "average": "59.04",
+      "observations": 22
+    },
+    {
+      "month": "2019-09",
+      "average": "62.83",
+      "observations": 21
+    },
+    {
+      "month": "2019-10",
+      "average": "59.71",
+      "observations": 23
+    },
+    {
+      "month": "2019-11",
+      "average": "63.21",
+      "observations": 21
+    },
+    {
+      "month": "2019-12",
+      "average": "67.22",
+      "observations": 21
+    },
+    {
+      "month": "2020-01",
+      "average": "63.65",
+      "observations": 22
+    },
+    {
+      "month": "2020-02",
+      "average": "55.66",
+      "observations": 20
+    },
+    {
+      "month": "2020-03",
+      "average": "32.01",
+      "observations": 22
+    },
+    {
+      "month": "2020-04",
+      "average": "18.38",
+      "observations": 20
+    },
+    {
+      "month": "2020-05",
+      "average": "29.38",
+      "observations": 19
+    },
+    {
+      "month": "2020-06",
+      "average": "40.27",
+      "observations": 22
+    },
+    {
+      "month": "2020-07",
+      "average": "43.24",
+      "observations": 23
+    },
+    {
+      "month": "2020-08",
+      "average": "44.74",
+      "observations": 20
+    },
+    {
+      "month": "2020-09",
+      "average": "40.91",
+      "observations": 22
+    },
+    {
+      "month": "2020-10",
+      "average": "40.19",
+      "observations": 22
+    },
+    {
+      "month": "2020-11",
+      "average": "42.69",
+      "observations": 21
+    },
+    {
+      "month": "2020-12",
+      "average": "49.99",
+      "observations": 22
+    },
+    {
+      "month": "2021-01",
+      "average": "54.77",
+      "observations": 20
+    },
+    {
+      "month": "2021-02",
+      "average": "62.28",
+      "observations": 20
+    },
+    {
+      "month": "2021-03",
+      "average": "65.41",
+      "observations": 23
+    },
+    {
+      "month": "2021-04",
+      "average": "64.81",
+      "observations": 20
+    },
+    {
+      "month": "2021-05",
+      "average": "68.53",
+      "observations": 19
+    },
+    {
+      "month": "2021-06",
+      "average": "73.16",
+      "observations": 22
+    },
+    {
+      "month": "2021-07",
+      "average": "75.17",
+      "observations": 22
+    },
+    {
+      "month": "2021-08",
+      "average": "70.75",
+      "observations": 21
+    },
+    {
+      "month": "2021-09",
+      "average": "74.49",
+      "observations": 22
+    },
+    {
+      "month": "2021-10",
+      "average": "83.54",
+      "observations": 21
+    },
+    {
+      "month": "2021-11",
+      "average": "81.05",
+      "observations": 22
+    },
+    {
+      "month": "2021-12",
+      "average": "74.17",
+      "observations": 21
+    },
+    {
+      "month": "2022-01",
+      "average": "86.51",
+      "observations": 21
+    },
+    {
+      "month": "2022-02",
+      "average": "97.13",
+      "observations": 20
+    },
+    {
+      "month": "2022-03",
+      "average": "117.25",
+      "observations": 23
+    },
+    {
+      "month": "2022-04",
+      "average": "104.58",
+      "observations": 19
+    },
+    {
+      "month": "2022-05",
+      "average": "113.34",
+      "observations": 21
+    },
+    {
+      "month": "2022-06",
+      "average": "122.71",
+      "observations": 21
+    },
+    {
+      "month": "2022-07",
+      "average": "111.93",
+      "observations": 21
+    },
+    {
+      "month": "2022-08",
+      "average": "100.45",
+      "observations": 22
+    },
+    {
+      "month": "2022-09",
+      "average": "89.76",
+      "observations": 21
+    },
+    {
+      "month": "2022-10",
+      "average": "93.33",
+      "observations": 21
+    },
+    {
+      "month": "2022-11",
+      "average": "91.42",
+      "observations": 22
+    },
+    {
+      "month": "2022-12",
+      "average": "80.92",
+      "observations": 20
+    },
+    {
+      "month": "2023-01",
+      "average": "82.50",
+      "observations": 21
+    },
+    {
+      "month": "2023-02",
+      "average": "82.58",
+      "observations": 20
+    },
+    {
+      "month": "2023-03",
+      "average": "78.43",
+      "observations": 23
+    },
+    {
+      "month": "2023-04",
+      "average": "84.64",
+      "observations": 18
+    },
+    {
+      "month": "2023-05",
+      "average": "75.47",
+      "observations": 20
+    },
+    {
+      "month": "2023-06",
+      "average": "74.84",
+      "observations": 22
+    },
+    {
+      "month": "2023-07",
+      "average": "80.11",
+      "observations": 21
+    },
+    {
+      "month": "2023-08",
+      "average": "86.15",
+      "observations": 22
+    },
+    {
+      "month": "2023-09",
+      "average": "93.72",
+      "observations": 21
+    },
+    {
+      "month": "2023-10",
+      "average": "90.60",
+      "observations": 22
+    },
+    {
+      "month": "2023-11",
+      "average": "82.94",
+      "observations": 22
+    },
+    {
+      "month": "2023-12",
+      "average": "77.63",
+      "observations": 19
+    },
+    {
+      "month": "2024-01",
+      "average": "80.12",
+      "observations": 22
+    },
+    {
+      "month": "2024-02",
+      "average": "83.48",
+      "observations": 21
+    },
+    {
+      "month": "2024-03",
+      "average": "85.41",
+      "observations": 20
+    },
+    {
+      "month": "2024-04",
+      "average": "89.94",
+      "observations": 21
+    },
+    {
+      "month": "2024-05",
+      "average": "81.75",
+      "observations": 21
+    },
+    {
+      "month": "2024-06",
+      "average": "82.25",
+      "observations": 20
+    },
+    {
+      "month": "2024-07",
+      "average": "85.15",
+      "observations": 23
+    },
+    {
+      "month": "2024-08",
+      "average": "80.36",
+      "observations": 21
+    },
+    {
+      "month": "2024-09",
+      "average": "74.02",
+      "observations": 21
+    },
+    {
+      "month": "2024-10",
+      "average": "75.63",
+      "observations": 23
+    },
+    {
+      "month": "2024-11",
+      "average": "74.35",
+      "observations": 21
+    },
+    {
+      "month": "2024-12",
+      "average": "73.86",
+      "observations": 20
+    },
+    {
+      "month": "2025-01",
+      "average": "79.27",
+      "observations": 22
+    },
+    {
+      "month": "2025-02",
+      "average": "75.44",
+      "observations": 20
+    },
+    {
+      "month": "2025-03",
+      "average": "72.73",
+      "observations": 21
+    },
+    {
+      "month": "2025-04",
+      "average": "68.13",
+      "observations": 20
+    },
+    {
+      "month": "2025-05",
+      "average": "64.45",
+      "observations": 20
+    },
+    {
+      "month": "2025-06",
+      "average": "71.44",
+      "observations": 21
+    },
+    {
+      "month": "2025-07",
+      "average": "71.04",
+      "observations": 23
+    },
+    {
+      "month": "2025-08",
+      "average": "67.87",
+      "observations": 20
+    },
+    {
+      "month": "2025-09",
+      "average": "67.99",
+      "observations": 22
+    },
+    {
+      "month": "2025-10",
+      "average": "64.54",
+      "observations": 23
+    },
+    {
+      "month": "2025-11",
+      "average": "63.80",
+      "observations": 20
+    },
+    {
+      "month": "2025-12",
+      "average": "62.54",
+      "observations": 21
+    },
+    {
+      "month": "2026-01",
+      "average": "66.60",
+      "observations": 21
+    },
+    {
+      "month": "2026-02",
+      "average": "70.89",
+      "observations": 20
+    },
+    {
+      "month": "2026-03",
+      "average": "103.13",
+      "observations": 22
+    },
+    {
+      "month": "2026-04",
+      "average": "117.29",
+      "observations": 20
+    },
+    {
+      "month": "2026-05",
+      "average": "107.14",
+      "observations": 19
+    },
+    {
+      "month": "2026-06",
+      "average": "85.40",
+      "observations": 22
+    },
+    {
+      "month": "2026-07",
+      "average": "83.76",
+      "observations": 23
+    },
+    {
+      "month": "2026-08",
+      "average": "91.08",
+      "observations": 20
+    },
+    {
+      "month": "2026-09",
+      "average": "114.16",
+      "observations": 22
+    },
+    {
+      "month": "2026-10",
+      "average": "123.93",
+      "observations": 22
+    }
+  ]
+}

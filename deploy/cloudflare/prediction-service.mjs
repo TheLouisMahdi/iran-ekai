@@ -1,0 +1,111 @@
+import { reviewPerformance } from "./prediction-monitor.mjs";
+import { eventContext } from "./prediction-context.mjs";
+import models from "./prediction-models.json" with {type:"json"};
+import { dayMs, dayLabel, targets, horizons, readSeries, features, infer, historyUrl } from "./prediction-core.mjs";
+import { download, sha256, failureCode } from "./retrieval.mjs";
+
+export function issueRecords(target, body, receivedMs, issuedMs, digest) {
+  const day = Math.floor(issuedMs/dayMs);
+  const {prices,generated}=readSeries(body,target,receivedMs);
+  const origin=day-1;
+  if (Math.floor(receivedMs/dayMs)!==day || issuedMs<receivedMs || Date.parse(generated)<day*dayMs ||
+      receivedMs<Date.parse(models.sources[target].retrieved)) throw Error("stale_vintage");
+  const f=features(prices,origin);
+  if (!f) throw Error("insufficient_contiguous_history");
+  const evidence={url:historyUrl(target),generated,retrieved_at:new Date(receivedMs).toISOString(),sha256:digest,
+    origin_day:dayLabel(origin),market_status:"indicative", unit:target==="gold-18k"?"toman/gram": "toman/"+target.toUpperCase()};
+  const rows=horizons.map(h=>{
+    const fit=models.models[target][h];
+    const forecast=infer(f,h,fit);
+    return {id:[dayLabel(day),target,h,models.version].join(":"),target,horizon_days:h,target_day:dayLabel(day+h),
+      issued_at:new Date(issuedMs).toISOString(),cutoff:evidence.retrieved_at,model:models.version,feature_version:models.feature_version,
+      event_ids:eventContext(target,receivedMs).map(e=>e.id),evidence,features:f,...forecast,performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
+      validity:"experimental", invalidation:["source_method_change","trading_status_change","distribution_shift"]};
+  });
+  return {rows,prices,evidence};
+}
+
+export async function updatePredictions(storage,target) {
+  if (!targets.includes(target)) return Response.json({error:"unknown_target"},{status:400});
+  const now=Date.now();
+  const key="prediction-status:"+target;
+  const prior=await storage.get(key);
+  if(prior?.status==="issued" && prior.day===dayLabel(Math.floor(now/dayMs))){
+    const newlyKnown=eventContext(target,now).filter(e=>Date.parse(e.known_at)>prior.at);
+    if(newlyKnown.length) await storage.transaction(async tx=>{
+      for(const event of newlyKnown){
+        const revisionKey="revision:"+prior.day+":"+target+":"+event.id;
+        if(!await tx.get(revisionKey)) await tx.put(revisionKey,{target,origin_day:prior.day,event,
+          recorded_at:new Date(now).toISOString(),revision:"interpretation_only",numerical_effect:null,
+          reason:"No validated event impact coefficient",issue_ids:horizons.map(h=>[prior.day,target,h,models.version].join(":"))});
+      }
+    });
+  }
+  if (prior?.day===dayLabel(Math.floor(now/dayMs)) && prior.status==="issued" || prior && now-prior.at<600000) return Response.json(prior);
+  let state;
+  try {
+    const bytes=await download(historyUrl(target),1000000,12000,/^application\/json\b/i);
+    const received=Date.now();
+    const digest=await sha256(bytes);
+    const body=JSON.parse(new TextDecoder().decode(bytes));
+    const {prices,generated}=readSeries(body,target,received);
+    // Score due issues separately, even if the latest feature window has gaps.
+    await storage.transaction(async tx=>{
+      const pending=await tx.list({prefix:"pending:"+target+":",limit:250});
+      for (const [index,record] of pending) {
+        if (Date.parse(record.target_day)>=Math.floor(Date.parse(generated)/dayMs)*dayMs) continue;
+        const actual=prices.get(Date.parse(record.target_day)/dayMs);
+        const score={id:record.id, target, target_day:record.target_day,point:record.point,model:record.model,
+          origin:record.features.level, issued_at:record.issued_at, horizon_days:record.horizon_days, regime:record.regime,
+          observed_at:new Date(received).toISOString(),sha256:digest,
+          candidate_errors:actual===undefined?null:Object.fromEntries(Object.entries(record.candidates).map(([k,p])=>[k,Math.abs(p-actual)])),
+          covered80:actual===undefined?null:actual>=record.intervals[80][0] && actual<=record.intervals[80][1],
+          actual:actual??null,status:actual===undefined?"missing_observation":"scored",
+          error:actual===undefined?null:record.point-actual};
+        if (!await tx.get("score:"+record.id)) {
+          await tx.put("score:"+record.id,score);
+          await tx.put("evaluation:"+target+":"+record.horizon_days+":"+record.target_day,score);
+        }
+        await tx.delete(index);
+      }
+    });
+    const issued=Date.now();
+    const {rows}=issueRecords(target,body,received,issued,digest);
+    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued};
+    await storage.transaction(async tx=>{
+      for(const row of rows) {
+        if(await tx.get("issue:"+row.id)) continue;
+        await tx.put("issue:"+row.id,row);
+        await tx.put("pending:"+target+":"+row.target_day+":"+row.id,row);
+      }
+      if(new Date(issued).getUTCDate()===1){
+        for(const h of horizons){
+          const reviewKey="review:"+state.day+":"+target+":"+h;
+          if(await tx.get(reviewKey))continue;
+          const past=await tx.list({prefix:"evaluation:"+target+":"+h+":",reverse:true,limit:400});
+          await tx.put(reviewKey,{target,horizon_days:h,at:issued,model:models.version,...reviewPerformance([...past.values()],h,models.version)});
+        }
+      }
+      await tx.put(key,state);
+    });
+  } catch(error) {
+    state={target,day:dayLabel(Math.floor(now/dayMs)),status:"unavailable",reason:failureCode(error),at:now};
+    await storage.put(key,state);
+  }
+  return Response.json(state);
+}
+
+export async function predictionLedger(storage) {
+  const [issues,scores,status,revisions,reviews]=await Promise.all(["issue:","score:","prediction-status:","revision:","review:"].map(prefix=>
+    storage.list({prefix,reverse:true,limit:60})));
+  return {version:models.version,as_of:new Date().toISOString(),issues:[...issues.values()],scores:[...scores.values()],status:[...status.values()],revisions:[...revisions.values()],reviews:[...reviews.values()]};
+}
+
+export function selectPrediction(book,target,horizon) {
+  const day=new Date().toISOString().slice(0,10);
+  const row=book.issues?.find(r=>r.target===target && r.horizon_days===horizon && r.issued_at.slice(0,10)===day && r.model===models.version);
+  if(!row) return {status:"unavailable",reason:horizons.includes(horizon)?"no_fresh_issue":"unsupported_horizon"};
+  return {status:"experimental",id:row.id,target,horizon_days:horizon,target_day:row.target_day,point:row.point,
+    evidence:row.evidence,model:row.model,regime:row.regime,intervals:row.intervals,interval_status:row.interval_status,
+    historical_coverage:row.performance.coverage,holdout_n:row.performance.n,baseline_mae:row.performance.mae.persistence,model_mae:row.performance.mae.ensemble};
+}

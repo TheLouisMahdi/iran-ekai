@@ -1,0 +1,93 @@
+[
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "Nixtla/statsforecast",
+    "pushed": "2026-11-23T21:14:45Z",
+    "source": "https://github.com/Nixtla/statsforecast"
+  },
+  {
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "name": "statsmodels/statsmodels",
+    "pushed": "2026-11-30T09:31:15Z",
+    "source": "https://github.com/statsmodels/statsmodels"
+  },
+  {
+    "archived": false,
+    "license": "MIT",
+    "name": "lightgbm-org/LightGBM",
+    "pushed": "2026-11-30T03:25:27Z",
+    "source": "https://github.com/lightgbm-org/LightGBM"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "dmlc/xgboost",
+    "pushed": "2026-11-29T06:04:07Z",
+    "source": "https://github.com/dmlc/xgboost"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "catboost/catboost",
+    "pushed": "2026-11-29T18:00:47Z",
+    "source": "https://github.com/catboost/catboost"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "Nixtla/neuralforecast",
+    "pushed": "2026-11-24T16:30:32Z",
+    "source": "https://github.com/Nixtla/neuralforecast"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "google-research/timesfm",
+    "pushed": "2026-11-13T04:53:12Z",
+    "source": "https://github.com/google-research/timesfm"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "amazon-science/chronos-forecasting",
+    "pushed": "2026-11-27T08:21:26Z",
+    "source": "https://github.com/amazon-science/chronos-forecasting"
+  },
+  {
+    "archived": false,
+    "license": "MIT",
+    "name": "sktime/pytorch-forecasting",
+    "pushed": "2026-11-28T19:04:17Z",
+    "source": "https://github.com/sktime/pytorch-forecasting"
+  },
+  {
+    "archived": false,
+    "license": "Apache-2.0",
+    "name": "yuqinie98/PatchTST",
+    "pushed": "2024-08-12T13:12:51Z",
+    "source": "https://github.com/yuqinie98/PatchTST"
+  },
+  {
+    "archived": false,
+    "license": "NOASSERTION",
+    "name": "bashtage/arch",
+    "pushed": "2026-11-21T20:59:05Z",
+    "source": "https://github.com/bashtage/arch"
+  },
+  {
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "name": "hmmlearn/hmmlearn",
+    "pushed": "2024-10-31T09:14:35Z",
+    "source": "https://github.com/hmmlearn/hmmlearn"
+  },
+  {
+    "archived": false,
+    "license": "NOASSERTION",
+    "name": "pymc-devs/pymc",
+    "pushed": "2026-11-25T16:32:47Z",
+    "source": "https://github.com/pymc-devs/pymc"
+  }
+]
