@@ -53,3 +53,40 @@ test("a numerical prediction with no model receipt is withheld in Persian",async
   assert.doesNotMatch(r.answer,/۹۸/);
   assert.equal(r.status,"unverified");
 });
+
+test("rolling challenger uses only available receipts and scores its issued distribution",async()=>{
+  const {shadowForecast,scoreShadow}=await import("./prediction-shadow.mjs");
+  const row={target:"usd",model:models.version,horizon_days:1,issued_at:"2030-05-02T10:00:00Z",point:150,
+    regime:"lower",features:{level:150,volatility:.02},candidates:{persistence:150,drift:151}};
+  const outcomes=Array.from({length:60},(_,i)=>({target:"usd",model:models.version,horizon_days:1,
+    status:"scored",observed_at:"2030-04-30T00:00:00Z",target_day:dayLabel(Date.parse("2030-01-01")/dayMs+i),
+    regime:"lower",origin:100,candidate_errors:{persistence:2,drift:1},scaled_residual:.25}));
+  const shadow=shadowForecast(row,outcomes);
+  assert.equal(shadow.candidate,"drift");assert.equal(shadow.live_n,60);
+  assert.deepEqual(shadow,shadowForecast(row,[...outcomes,{...outcomes[0],observed_at:"2035-01-01T00:00:00Z"}]));
+  assert.equal(shadowForecast({...row,issued_at:"2001-01-01T00:00:00Z"},[]),null);
+  const actual=152, n=shadow.ensemble.length;
+  const absolute=shadow.ensemble.reduce((s,x)=>s+Math.abs(x-actual),0)/n;
+  const pair=shadow.ensemble.reduce((s,x)=>s+shadow.ensemble.reduce((v,y)=>v+Math.abs(x-y),0),0)/(2*n*n);
+  assert.ok(Math.abs(scoreShadow(shadow,actual,150).crps-(absolute-pair))<1e-8);
+});
+test("research reads only an article discovered at the publisher in the current turn",async()=>{
+  const {createTools}=await import("./agent-tools.mjs");
+  const lead={kind:"discovery",id:"E1",url:"https://www.mehrnews.com/news/7654321/story",upstream:"mehr",title:"مسکن"};
+  let reads=0;
+  const tools=createTools({search:true,download:async()=>{reads++;return new TextEncoder().encode('<div class="item-text"><p>A sufficiently long attributed paragraph on housing prices.</p></div>');}},new Date(),[lead]);
+  await assert.rejects(tools.read_domestic_article.run({evidence_id:"E2"}));assert.equal(reads,0);
+  const article=await tools.read_domestic_article.run({evidence_id:"E1"});
+  assert.equal(reads,1);assert.equal(article.evidence[0].kind,"publisher_article");assert.equal(article.evidence[0].payload_sha256.length,64);
+});
+test("issued-tool receipt replaces made-up forecast values even with a valid citation",async()=>{
+  const source={url:"https://nerkhara.com/en/api/",unit:"toman/USD",retrieved_at:"2030-01-01"};
+  const row={id:"observed-id",target:"usd",horizon_days:7,target_day:"2030-01-08",point:12345,evidence:source,
+    intervals:{80:[11000,13000]},performance:{coverage:{80:.62},n:100,mae:{ensemble:15,persistence:16}}};
+  let round=0;
+  const inference={model:"fixture",complete:async()=>round++?{content:"The point is 88888 with 99% confidence [E1]."}:
+    {tool_calls:[{function:{name:"quantitative_forecast",arguments:JSON.stringify({target:"usd",horizon_days:7})}}]}};
+  const r=await runAgent({inference,sources:{prediction:async()=>row},question:"Forecast USD for seven days.",lang:"en"});
+  assert.equal(r.method,"tool_receipt");assert.match(r.answer,/12,345/);assert.doesNotMatch(r.answer,/88888|99%/);
+  assert.equal(r.citations[0].id,"E1");
+});

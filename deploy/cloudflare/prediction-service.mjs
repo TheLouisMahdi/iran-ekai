@@ -1,3 +1,4 @@
+import { shadowForecast, scoreShadow } from "./prediction-shadow.mjs";
 import { reviewPerformance } from "./prediction-monitor.mjs";
 import { eventContext } from "./prediction-context.mjs";
 import models from "./prediction-models.json" with {type:"json"};
@@ -73,6 +74,8 @@ export async function updatePredictions(storage,target) {
           observed_at:new Date(received).toISOString(),sha256:digest,
           candidate_errors:actual===undefined?null:Object.fromEntries(Object.entries(record.candidates).map(([k,p])=>[k,Math.abs(p-actual)])),
           covered80:actual===undefined?null:actual>=record.intervals[80][0] && actual<=record.intervals[80][1],
+          scaled_residual:actual===undefined?null:Math.log(actual/record.point)/Math.max(.001,record.features.volatility),
+          shadow_score:actual===undefined?null:scoreShadow(record.shadow,actual,record.features.level),
           actual:actual??null,status:actual===undefined?"missing_observation":"scored",
           error:actual===undefined?null:record.point-actual};
         const receipt=(retry?"backfill:":"score:")+record.id;
@@ -90,6 +93,8 @@ export async function updatePredictions(storage,target) {
     await storage.transaction(async tx=>{
       for(const row of rows) {
         if(await tx.get("issue:"+row.id)) continue;
+        const past=await tx.list({prefix:"evaluation:"+target+":"+row.horizon_days+":",reverse:true,limit:250});
+        row.shadow=shadowForecast(row,[...past.values()]);
         await tx.put("issue:"+row.id,row);
         await tx.put("pending:"+target+":"+row.target_day+":"+row.id,row);
       }

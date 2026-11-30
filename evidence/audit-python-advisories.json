@@ -1,0 +1,77 @@
+[
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "ids": []
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "ids": []
+  },
+  {
+    "name": "et_xmlfile",
+    "version": "2.0.0",
+    "ids": []
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "ids": []
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "ids": []
+  },
+  {
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "ids": []
+  },
+  {
+    "name": "persiantools",
+    "version": "6.2.0",
+    "ids": []
+  },
+  {
+    "name": "pypdf",
+    "version": "7.2.0",
+    "ids": []
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "ids": []
+  },
+  {
+    "name": "rfc3339-validator",
+    "version": "0.1.4",
+    "ids": []
+  },
+  {
+    "name": "rfc3986-validator",
+    "version": "0.1.1",
+    "ids": []
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "ids": []
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "ids": []
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "ids": []
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "ids": []
+  }
+]

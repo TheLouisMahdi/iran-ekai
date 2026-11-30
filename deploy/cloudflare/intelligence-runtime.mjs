@@ -75,6 +75,7 @@ export async function runResearch(env, sources, now = new Date()) {
   if (claim.status !== "granted") return { status: claim.status };
   const question = "ابتدا با ابزار search_domestic و یک کلیدواژهٔ کوتاه عمومی درباره اقتصاد ایران در مهر و ایرنا جست‌وجو کن. " +
     "از گزارش‌های واقعی یک سؤال آزمودنی انتخاب کن. هم‌موضوع نبودن دو گزارش به معنی تناقض نیست. " +
+    "بعد از یافتن گزارش مرتبط، متن آن را با read_domestic_article و شناسهٔ مدرک بخوان. نتیجهٔ مبتنی بر تیتر را مقدماتی بدان. " +
     "بعد از جست‌وجو فقط یک شیء JSON با کلیدهای question, finding, hypotheses, missing_data, next_test, citation_ids بده. " +
     "hypotheses آرایهٔ دو فرضیهٔ رقیب و citation_ids آرایهٔ شناسه‌هایی مثل E1 است. باقی کلیدها رشته‌های کوتاه فارسی‌اند. " +
     "در رشته‌ها رقم و تاریخ ننویس. سامانه اطلاعات دقیق گزارش را از خود منبع نمایش می‌دهد. یافتهٔ مقدماتی را از فرضیه جدا کن.";

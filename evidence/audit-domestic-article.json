@@ -1,0 +1,53 @@
+{
+  "scope": "Workstation network; real search and publisher text, no hosted synthesis",
+  "receipts": [
+    {
+      "source": "mehr",
+      "query": "مسکن",
+      "at": "2026-11-30T10:56:32.310Z",
+      "discovery_count": 3,
+      "lead": {
+        "name": "Mehr News Agency",
+        "url": "https://www.mehrnews.com/news/7027986/%D8%AA%D8%AD%D9%88%DB%8C%D9%84-%DB%B2%DB%B1-%D9%88%D8%A7%D8%AD%D8%AF-%D9%85%D8%B3%DA%A9%D9%88%D9%86%DB%8C-%D8%A8%D9%87-%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%D8%AD%D8%AA-%D8%AD%D9%85%D8%A7%DB%8C%D8%AA-%DA%A9%D9%85%DB%8C%D8%AA%D9%87-%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86",
+        "title": "تحویل ۲۱ واحد مسکونی به خانواده‌های تحت حمایت کمیته امداد استان سمنان",
+        "summary": "مهدیشهر- مدیرکل کمیته امداد استان سمنان از تحویل ۲۱ واحد مسکونی به خانواده‌های تحت پوشش خبر داد و گفت: ۷۹۱ واحد مسکونی دیگر نیز در نقاط مختلف استان در حال احداث است.",
+        "published_at": "2026-11-30T10:11:41.000Z",
+        "kind": "discovery",
+        "upstream": "mehr",
+        "retrieved_at": "2026-11-30T10:56:32.311Z",
+        "search_url": "https://www.mehrnews.com/rss?kw=%D9%85%D8%B3%DA%A9%D9%86",
+        "payload_sha256": "48a6ef5591e19ab96ccefabbdcb90ed69d04e2e60a057e5b9495133bef7e2301"
+      },
+      "article": {
+        "url": "https://www.mehrnews.com/news/7027986/%D8%AA%D8%AD%D9%88%DB%8C%D9%84-%DB%B2%DB%B1-%D9%88%D8%A7%D8%AD%D8%AF-%D9%85%D8%B3%DA%A9%D9%88%D9%86%DB%8C-%D8%A8%D9%87-%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%D9%87-%D9%87%D8%A7%DB%8C-%D8%AA%D8%AD%D8%AA-%D8%AD%D9%85%D8%A7%DB%8C%D8%AA-%DA%A9%D9%85%DB%8C%D8%AA%D9%87-%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86",
+        "name": "Mehr News Agency",
+        "title": "تحویل ۲۱ واحد مسکونی به خانواده‌های تحت حمایت کمیته امداد استان سمنان",
+        "kind": "publisher_article",
+        "upstream": "mehr",
+        "published_at": "2026-11-30T10:11:41.000Z",
+        "retrieved_at": "2026-11-30T10:56:33.201Z",
+        "payload_sha256": "fdb1473861b3bea69203e206e240993e0465f56a7bf4e57b9f8c7a53a958e763"
+      },
+      "excerpt_length": 742
+    },
+    {
+      "source": "irna",
+      "query": "مسکن",
+      "at": "2026-11-30T10:56:33.202Z",
+      "discovery_count": 3,
+      "lead": {
+        "name": "Islamic Republic News Agency",
+        "url": "https://www.irna.ir/news/86336502/%D8%AA%D8%B9%DB%8C%DB%8C%D9%86-%D8%AA%DA%A9%D9%84%DB%8C%D9%81-%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D8%AA%D8%B9%D8%A7%D9%88%D9%86%DB%8C-%D9%85%D8%B3%DA%A9%D9%86-%D9%81%D8%B1%D9%87%D9%86%DA%AF%DB%8C%D8%A7%D9%86-%D9%81%D8%B1%D8%AF%DB%8C%D8%B3-%D8%AF%D8%B1-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%DA%A9%D8%A7%D8%B1",
+        "title": "تعیین تکلیف اراضی تعاونی مسکن فرهنگیان فردیس در دستور کار",
+        "summary": "کرج - ایرنا - معاون هماهنگی امور عمرانی استانداری البرز از اتخاذ تدابیر ویژه برای تعیین تکلیف اراضی متعلق به تعاونی مسکن فرهنگیان در شهرک وحدت فردیس خبر داد.",
+        "published_at": "2026-11-30T09:02:48.000Z",
+        "kind": "discovery",
+        "upstream": "irna",
+        "retrieved_at": "2026-11-30T10:56:33.202Z",
+        "search_url": "https://www.irna.ir/rss?kw=%D9%85%D8%B3%DA%A9%D9%86",
+        "payload_sha256": "a62ca45788c744fd248ce6d87d42ddca1eb1b62fc10c54d695cc6444346cacd0"
+      },
+      "error": "article_text_unavailable"
+    }
+  ]
+}

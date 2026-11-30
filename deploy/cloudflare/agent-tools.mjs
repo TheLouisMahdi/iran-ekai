@@ -6,7 +6,7 @@ import snapshot from "./snapshot.json" with { type: "json" };
 import brent from "./brent-monthly.json" with { type: "json" };
 import { instruments } from "./market-quotes.mjs";
 import { marketSources } from "./assistant.mjs";
-import { searchNews } from "./research-search.mjs";
+import { searchNews, readDomesticArticle } from "./research-search.mjs";
 import { failureCode } from "./retrieval.mjs";
 import { months } from "./persian.mjs";
 
@@ -72,7 +72,7 @@ export const mechanisms = {
     url: "https://www.imf.org/en/Data/Statistics/cpi-manual", name: "Consumer Price Index Manual" },
 };
 
-export function createTools(sources, now) {
+export function createTools(sources, now, evidence = []) {
   const tools = {
     calculator: tool("calculator", "Compute arithmetic or purchasing power. percent_change uses a=old, b=new. real_value uses b=inflation percent. Set b=0 for rial/toman conversion.",
       { operation: calculation, a: num, b: num }, async ({ operation, a, b }) => {
@@ -137,6 +137,8 @@ export function createTools(sources, now) {
       }),
   };
   if (sources.search) {
+    tools.read_domestic_article = tool("read_domestic_article","Read an excerpt from the original Mehr or IRNA article discovered in this turn. Supply the exact evidence ID.",
+      {evidence_id:{type:"string"}},async ({evidence_id})=>readDomesticArticle(evidence.find(item=>item.id===evidence_id),sources.download));
     tools.search_news = tool("search_news", "Search public economic keywords. Search Mehr and IRNA in Persian for Iranian coverage. GDELT uses English translated indexing. Results are leads.",
       { query: { type: "string" }, source: { type: "string", enum: ["mehr", "irna", "gdelt"] } },
       args => searchNews(args, now, sources.download));
