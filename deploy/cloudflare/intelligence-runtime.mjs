@@ -45,7 +45,7 @@ export async function answerWithIntelligence(env, question, sources, { useModel,
     } }).catch(() => null);
   }
   if (result.method === "unavailable") throw new Error("evidence_unavailable");
-  if (result.method === "llm" && stored?.status !== "stored") return fallback("memory_unavailable");
+  if (["llm","tool_receipt"].includes(result.method) && stored?.status !== "stored") return fallback("memory_unavailable");
   return result;
 }
 

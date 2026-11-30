@@ -1,5 +1,5 @@
 import { indicativeTether } from "./prediction-context.mjs";
-import { selectPrediction } from "./prediction-service.mjs";
+import { selectPrediction, compactPrediction } from "./prediction-service.mjs";
 import { conditionalPurchasingPower } from "./prediction-core.mjs";
 import events from "../../data/phase02/iran-events.json" with { type: "json" };
 import snapshot from "./snapshot.json" with { type: "json" };
@@ -149,14 +149,14 @@ export function createTools(sources, now) {
         return result({ providers }, runs.flatMap(run => run.status === "fulfilled" ? run.value.evidence.slice(0, 2) : []));
       });
   }
-  if (sources.predictions) {
+  if (sources.prediction || sources.predictions) {
     tools.suspended_usdt_reference = tool("suspended_usdt_reference","Indicative local USDT valuation using synchronized USD/toman and international USDT/USD. Does not indicate trading permission or executable prices.",{},async ()=>{
       const row=await indicativeTether(await sources.market());
       return result(row,row.status==="indicative_only"?[marketSources.nerkhara,{name:"Coinbase Exchange USDT/USD",url:"https://api.exchange.coinbase.com/products/USDT-USD/ticker",published_at:row.international_time}]:[]);
     });
     tools.quantitative_forecast = tool("quantitative_forecast","Look up an issued numerical UTC daily indicative forecast, its exact unit, origin and empirical coverage. No intraday execution forecasts.",
       {target:{type:"string",enum:["usd","usdt","gold-18k"]},horizon_days:{type:"integer"}},async ({target,horizon_days})=>{
-        const row=selectPrediction(await sources.predictions(),target,horizon_days);
+        const row=sources.prediction ? compactPrediction(await sources.prediction(target,horizon_days)) : selectPrediction(await sources.predictions(),target,horizon_days);
         return result(row,row.evidence?[{name:"NerkhAra · "+row.id,url:row.evidence.url,kind:"experimental_forecast",retrieved_at:row.evidence.retrieved_at}]:[]);
       });
     tools.inflation_scenario = tool("inflation_scenario","Conditional purchasing power at user-specified inflation rates for 3, 6, 12 or 24 months. Rates are assumptions.",

@@ -70,6 +70,36 @@ function researchPlan(answer, evidence) {
     "آزمون بعدی: " + nextTest].join("\n\n"), citations };
 }
 
+function quantitativeAnswer(receipts, question, answer, lang) {
+  const fa = lang === "fa";
+  const forecast = /forecast|predict|outlook|پیش[‌\s-]?بینی|فردا|هفته[‌\s]+(?:بعد|آینده)/iu;
+  const probability = /probabilit|confidence|chance|likelihood|احتمال|اطمینان/iu;
+  const numeric = /\p{Nd}/u.test(answer.replace(/\[E\d+\]/g, ""));
+  if (!receipts.length && !(numeric && forecast.test(question+" "+answer)) &&
+      !(probability.test(answer) && /[%٪]|percent|درصد/iu.test(answer))) return null;
+  const lines = [], ids = [];
+  const fmt = new Intl.NumberFormat(fa?"fa-IR":"en", {maximumFractionDigits:2});
+  for (const {name,data,evidence} of receipts) {
+    if (name === "quantitative_forecast" && data.status === "experimental") {
+      const mark = evidence.map(item=>"["+item.id+"]").join(" ");
+      ids.push(...evidence.map(item=>item.id));
+      const unit = fa ? (data.target==="gold-18k"?"تومان برای هر گرم":"تومان برای هر "+(data.target==="usd"?"دلار":"تتر")) : data.evidence.unit;
+      const range = data.intervals[80].map(n=>fmt.format(n)).join(" – ");
+      lines.push((fa?"برآورد آزمایشی":"Experimental estimate")+" · "+data.target_day+" UTC · "+fmt.format(data.point)+" "+unit+" "+mark,
+        (fa?"دامنهٔ اسمی ۸۰٪":"Nominal 80% interval")+" · "+range+" "+unit,
+        (fa?"پوشش در آزمون تاریخی":"Retrospective coverage")+" · "+fmt.format(data.historical_coverage[80]*100)+"% (n="+data.holdout_n+")",
+        (fa?"شناسهٔ پیش‌بینی":"Forecast ID")+" · "+data.id);
+    }
+    if (name === "inflation_scenario" && Array.isArray(data)) {
+      for(const row of data) lines.push((fa?"با فرض تورم سالانهٔ ":"Assumed annual inflation ")+fmt.format(row.annual_inflation_percent)+"% · "+
+        fmt.format(row.years)+(fa?" سال · قدرت خرید ":" years · purchasing power ")+fmt.format(row.purchasing_power)+(fa?" تومان امروز":" today's toman"));
+    }
+  }
+  if (!lines.length) lines.push(fa?"برای این درخواست برآورد عددی قابل استناد پیدا نشد.":"No supported numerical estimate was retrieved for this request.");
+  if (probability.test(question+" "+answer)) lines.push(fa?"برای این درخواست احتمال عددی معتبر در دسترس نیست.":"No validated numerical probability is available for this request.");
+  return {answer:lines.join("\n\n"),ids};
+}
+
 export async function runAgent({ inference, sources, question, lang, history = [], research = false, now = new Date() }) {
   const tools = createTools(sources, now);
   if (research && !tools.search_domestic) throw new Error("research_search_unavailable");
@@ -84,6 +114,7 @@ export async function runAgent({ inference, sources, question, lang, history = [
   ];
   const evidence = [];
   const trace = [];
+  const receipts = [];
   let calls = 0;
   for (let round = 0; round < 5; round++) {
     const nextTools = research && round === 0 ? [tools.search_domestic.definition] : definitions;
@@ -110,6 +141,9 @@ export async function runAgent({ inference, sources, question, lang, history = [
           continue;
         }
       }
+      const receipt=quantitativeAnswer(receipts,question,answer,lang);
+      if(receipt) return {status:receipt.ids.length || receipts.some(r=>r.name==="inflation_scenario" && !r.data?.error)?"answered":"unverified",answer:receipt.answer,
+        method:"tool_receipt",model:inference.model,context:null,citations:evidence.filter(item=>receipt.ids.includes(item.id)),evidence,trace};
       const known = new Set(evidence.map(item => item.id));
       const used = new Set([...answer.matchAll(/\[(E\d+)\]/g)].map(match => match[1]));
       if ([...used].some(id => !known.has(id)) || (evidence.length && used.size === 0)) {
@@ -139,6 +173,7 @@ export async function runAgent({ inference, sources, question, lang, history = [
       } catch (error) {
         output = { error: failureCode(error) };
       }
+      if (["quantitative_forecast","inflation_scenario"].includes(name)) receipts.push({name,data:output.data??{error:output.error},evidence:output.evidence??[]});
       trace.push({ name, status: output.error ? "unavailable" : "ok",
         evidence_ids: output.evidence?.map(item => item.id) ?? [], ...(output.error && { reason: output.error }) });
       messages.push({ role: "tool", tool_call_id: call.id, name, content: JSON.stringify(output) });

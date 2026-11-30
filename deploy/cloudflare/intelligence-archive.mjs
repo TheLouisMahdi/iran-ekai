@@ -1,3 +1,4 @@
+import { targets } from "./prediction-core.mjs";
 import { lookupIssue } from "./prediction-query.mjs";
 import { updatePredictions, predictionLedger } from "./prediction-service.mjs";
 const leaseDuration = 120_000;
@@ -118,7 +119,7 @@ export class IntelligenceArchive {
         await tx.put(key, record);
         const entries = [...(await tx.list({ prefix, reverse: true, limit: 61 })).keys()];
         if (entries.length > 60) await tx.delete(entries.slice(60));
-        if (lease.kind === "chat" && record.result.method === "llm") {
+        if (lease.kind === "chat" && ["llm","tool_receipt"].includes(record.result.method)) {
           const history = await tx.get("model-history") ?? [];
           await tx.put("model-history", [...history, { question: record.question, answer: record.result.answer }].slice(-4));
         }
@@ -205,6 +206,7 @@ export class IntelligenceArchive {
       if (path === "/lookup-prediction") return Response.json(await lookupIssue(this.storage,input));
       if (path === "/update-prediction") {
         const target=input?.target;
+        if (!targets.includes(target)) return Response.json({error:"unknown_target"},{status:400});
         if (!this.predictionJobs.has(target)) this.predictionJobs.set(target, updatePredictions(this.storage,target)
           .then(response=>response.json()).finally(()=>{this.predictionJobs.delete(target);this.cachedBook=null;}));
         return Response.json(await this.predictionJobs.get(target));

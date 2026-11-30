@@ -149,7 +149,13 @@ async function chatResponse(request, url, env) {
 }
 
 const evidenceSources = env => ({ official: () => officialState(env), market: () => marketState(env),
-  history: () => marketHistory(env), predictions: async () => (await intelligenceRequest(env,"/prediction-ledger")).json() });
+  history: () => marketHistory(env), prediction: async (target, days) => {
+    if (![1,3,7,14,30].includes(days) || !["usd","usdt","gold-18k"].includes(target)) return {status:"unavailable",reason:"unsupported_forecast"};
+    const q=forecastQuery(new URLSearchParams({target,horizon:days===1?"24h":days+"d"}));
+    const response=await intelligenceRequest(env,"/lookup-prediction",q);
+    if(!response.ok) throw Error("prediction_storage_unavailable");
+    return response.json();
+  } });
 const isChatOrigin = (request, url) => request.headers.get("Origin") === url.origin &&
   request.headers.get("X-Ekai-Chat") === "1";
 const intelligenceRoutes = {

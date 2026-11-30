@@ -113,9 +113,9 @@ function message(role, body, label) {
 
 function showAnswer(result) {
   if (typeof result?.answer !== "string") return;
-  const bubble = message("assistant", result.answer, result.method === "deterministic_evidence"
+  const bubble = message("assistant", result.answer, ["deterministic_evidence","tool_receipt"].includes(result.method)
     ? text("پاسخ داده‌ای", "Data answer") : text("دستیار", "Assistant"));
-  if (result.status === "unverified" && !result.trace?.some(step => step.status === "ok")) {
+  if (result.status === "unverified" && !result.trace?.some(step => step.name === "calculator" && step.status === "ok")) {
     const note = document.createElement("p");
     note.className = "evidence-note";
     note.textContent = text("این پاسخ با منبعی تأیید نشده است.", "This answer has no verified supporting source.");

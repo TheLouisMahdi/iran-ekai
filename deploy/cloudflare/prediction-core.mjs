@@ -58,15 +58,22 @@ export function infer(f, horizon, fit) {
   const center = Object.entries(weights).reduce((sum, [id, weight]) => sum + candidates[id] * weight, 0);
   const level = r => f.level * Math.exp(center + r);
   const bounds = fit.quantiles;
-  return { regime, point: level(0), median: level(bounds[50]), expected: level(Math.log(fit.meanResidualFactor)),
+  const prediction = { regime, point: level(0), median: level(bounds[50]), expected: level(Math.log(fit.meanResidualFactor)),
     intervals: Object.fromEntries([[50,25,75],[80,10,90],[95,2.5,97.5]].map(([p,l,u]) => [p,[level(bounds[l]),level(bounds[u])]])),
     candidates: Object.fromEntries(Object.entries(candidates).map(([id,r]) => [id, f.level * Math.exp(r)])),
     weights };
+  const levels = [prediction.point, prediction.median, prediction.expected, ...Object.values(prediction.intervals).flat(), ...Object.values(prediction.candidates)];
+  if (!levels.every(value => Number.isFinite(value) && value > 0)) throw Error("invalid_forecast_level");
+  return prediction;
 }
 
 export function conditionalPurchasingPower(principal, annualRates, years) {
   if (!(Number.isFinite(principal) && principal > 0) || ![0.25,0.5,1,2].includes(years) ||
       !Array.isArray(annualRates) || annualRates.length < 1 || annualRates.length > 6 ||
       annualRates.some(r => !Number.isFinite(r) || r <= -100 || r > 1000)) throw Error("invalid_scenario");
-  return annualRates.map(rate => ({ annual_inflation_percent: rate, years, purchasing_power: principal / (1 + rate / 100) ** years }));
+  return annualRates.map(rate => {
+    const purchasing_power = principal / (1 + rate / 100) ** years;
+    if (!Number.isFinite(purchasing_power) || purchasing_power <= 0) throw Error("invalid_scenario");
+    return { annual_inflation_percent: rate, years, purchasing_power };
+  });
 }
