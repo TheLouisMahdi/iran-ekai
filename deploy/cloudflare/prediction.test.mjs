@@ -1,3 +1,4 @@
+import { lookupIssue } from "./prediction-query.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { features, dayLabel, dayMs, readSeries, conditionalPurchasingPower } from "./prediction-core.mjs";
@@ -55,4 +56,25 @@ test("research tools return a conditional calculation and abstain for unsupporte
   assert.equal((await tools.quantitative_forecast.run({target:"usdt",horizon_days:0})).data.status,"unavailable");
   assert.equal(conditionalPurchasingPower(100,[25],2)[0].purchasing_power,64);
   assert.throws(()=>conditionalPurchasingPower(100,[-100],1));
+});
+
+test("older issues receive a separately dated probability without rewriting the original", async t => {
+  const time = origin * dayMs + 7200000;
+  t.mock.method(Date, "now", () => time);
+  const source = feed(origin);
+  source.points.unshift(...Array.from({length:264}, (_, i) => [dayLabel(origin - 365 + i), 12000 + (origin - 365 + i) % 149]));
+  source.first = source.points[0][0];
+  t.mock.method(globalThis, "fetch", async () => Response.json(source));
+  const prior = issueRecords("usd", source, time - 1, time - 1, "captured").rows.find(row => row.horizon_days === 7);
+  delete prior.direction_probability;
+  const day = dayLabel(origin);
+  const map = new Map([["issue:" + prior.id, structuredClone(prior)],
+    ["prediction-status:usd", { status:"issued", day, at:time - 1, shadow_version:"volatility-window-v1" }]]);
+  const storage = { get:key => map.get(key), put:(key,value) => map.set(key,structuredClone(value)),
+    list:({prefix}) => new Map([...map].filter(([key]) => key.startsWith(prefix))), transaction:fn => fn(storage) };
+  await updatePredictions(storage, "usd");
+  assert.deepEqual(map.get("issue:" + prior.id), prior);
+  const query = { target:"usd", days:7, day, cutoff:new Date(time - 1).toISOString() };
+  assert.equal((await lookupIssue(storage, query)).direction_probability, undefined);
+  assert.ok((await lookupIssue(storage, { ...query, cutoff:new Date(time).toISOString() })).direction_probability.up > 0);
 });

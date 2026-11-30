@@ -25,6 +25,13 @@ export async function answerWithIntelligence(env, question, sources, { useModel,
   const fallback = async reason => ({ ...((await structured(recent)) ?? await answerQuestion(question, sources)),
     forecast_context: topic(recent), ...(reason && { fallback_reason: reason }) });
   if (!useModel) return fallback();
+  const direct = await structured(recent);
+  if (direct) {
+    const result = { ...direct, forecast_context:topic(recent) };
+    const saved = await archiveJson(env, "/save-forecast-turn", { question:question.question, lang:question.lang, result })
+      .catch(() => null);
+    return saved?.status === "stored" ? result : { ...result, fallback_reason:"memory_unavailable" };
+  }
   const inference = ownerInferenceEnabled(env) && workersInference(env.AI, env.INTELLIGENCE_MODEL);
   if (!inference) return fallback("inference_disabled");
 

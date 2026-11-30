@@ -136,22 +136,28 @@ export class IntelligenceArchive {
     });
   }
 
+  async storeChatTurn(tx, record, at, id) {
+    await tx.put("turn:" + at + ":" + id, record);
+    const entries = [...(await tx.list({ prefix:"turn:", reverse:true, limit:61 })).keys()];
+    if (entries.length > 60) await tx.delete(entries.slice(60));
+    if (["llm", "tool_receipt", "forecast_analysis"].includes(record.result.method)) {
+      const history = await tx.get("model-history") ?? [];
+      await tx.put("model-history", [...history, { question:record.question, answer:record.result.answer }].slice(-4));
+    }
+  }
+
   finish({ ticket, record }) {
     return this.storage.transaction(async tx => {
       const lease = await tx.get("lease");
       if (!lease || lease.ticket !== ticket) return { status: "expired" };
       if(record && lease.kind==="evaluation"){
         await finishEvaluation(tx,lease.task,record);
-      }else if (record) {
-        const prefix = lease.kind === "chat" ? "turn:" : "report:";
-        const key = `${prefix}${new Date(lease.at).toISOString()}:${ticket}`;
-        await tx.put(key, record);
-        const entries = [...(await tx.list({ prefix, reverse: true, limit: 61 })).keys()];
+      } else if (record && lease.kind === "chat") {
+        await this.storeChatTurn(tx, record, new Date(lease.at).toISOString(), ticket);
+      } else if (record) {
+        await tx.put("report:" + new Date(lease.at).toISOString() + ":" + ticket, record);
+        const entries = [...(await tx.list({ prefix:"report:", reverse:true, limit:61 })).keys()];
         if (entries.length > 60) await tx.delete(entries.slice(60));
-        if (lease.kind === "chat" && ["llm","tool_receipt","forecast_analysis"].includes(record.result.method)) {
-          const history = await tx.get("model-history") ?? [];
-          await tx.put("model-history", [...history, { question: record.question, answer: record.result.answer }].slice(-4));
-        }
       }
       await tx.delete("lease");
       return { status: "stored" };
@@ -247,6 +253,13 @@ export class IntelligenceArchive {
         const state=await this.predictionJobs.get(target);
         if(path==="/scheduled-prediction")await recordScheduledCheck(this.storage,target,input.scheduled_at,state,Date.now());
         return Response.json(state);
+      }
+      if (path === "/save-forecast-turn") {
+        if (input?.result?.method !== "forecast_analysis" || typeof input.question !== "string" ||
+            typeof input.result.answer !== "string") return Response.json({ status:"invalid" }, { status:400 });
+        const date = new Date().toISOString();
+        await this.storage.transaction(tx => this.storeChatTurn(tx, { ...input, date }, date, crypto.randomUUID()));
+        return Response.json({ status:"stored" });
       }
       if (path === "/claim") return Response.json(await this.claim(input));
       if (path === "/finish") return Response.json(await this.finish(input));

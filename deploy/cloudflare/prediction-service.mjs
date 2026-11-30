@@ -7,6 +7,44 @@ import models from "./prediction-models.json" with {type:"json"};
 import { dayMs, dayLabel, targets, horizons, readSeries, features, infer, historyUrl } from "./prediction-core.mjs";
 import { download, sha256, failureCode } from "./retrieval.mjs";
 
+function directionEstimate(prices, origin, horizon, target) {
+  const validation = directionValidation.results[target][horizon];
+  const up = validation?.accepted && directionValidation.source_model === models.version
+    ? rollingDirection(prices, origin, horizon) : null;
+  return up === null ? null : { version:directionValidation.version, up,
+    event:"target_utc_daily_average_above_origin_daily_average", validation };
+}
+
+async function getHistory(target) {
+  const bytes = await download(historyUrl(target), 1_000_000, 12_000, /^application\/json\b/i);
+  const received = Date.now();
+  const digest = await sha256(bytes);
+  const body = JSON.parse(new TextDecoder().decode(bytes));
+  return { received, digest, series:readSeries(body, target, received) };
+}
+
+async function refreshIssueDirection(storage, target, prior, now) {
+  const { received, digest, series } = await getHistory(target);
+  const origin = Date.parse(prior.day) / dayMs - 1;
+  if (Date.parse(series.generated) < Date.parse(prior.day) || dayLabel(Math.floor(received / dayMs)) !== prior.day) {
+    throw Error("stale_vintage");
+  }
+  await storage.transaction(async tx => {
+    const records = await tx.list({ prefix:"issue:" + prior.day + ":" + target + ":" });
+    for (const row of records.values()) {
+      if (row.model !== models.version || Object.hasOwn(row, "direction_probability") ||
+          Date.parse(row.target_day) <= received || series.prices.get(origin) !== row.features.level) continue;
+      const key = "direction:" + row.id;
+      if (await tx.get(key)) continue;
+      const estimate = directionEstimate(series.prices, origin, row.horizon_days, target);
+      if (estimate) await tx.put(key, { ...estimate, issued_at:new Date(received).toISOString(),
+        evidence:{ ...row.evidence, sha256:digest, generated:series.generated, retrieved_at:new Date(received).toISOString() } });
+    }
+  });
+  prior.direction_checked_at = now;
+  prior.direction_version = directionValidation.version;
+}
+
 export function issueRecords(target, body, receivedMs, issuedMs, digest) {
   return issueFromSeries(target, readSeries(body,target,receivedMs), receivedMs, issuedMs, digest);
 }
@@ -24,10 +62,7 @@ function issueFromSeries(target, {prices,generated}, receivedMs, issuedMs, diges
   const rows=horizons.map(h=>{
     const fit=models.models[target][h];
     const forecast=infer(f,h,fit);
-    const validation=directionValidation.results[target][h];
-    const up=validation?.accepted && directionValidation.source_model===models.version ? rollingDirection(prices,origin,h) : null;
-    const direction_probability=up===null ? null : {version:directionValidation.version, up,
-      event:"target_utc_daily_average_above_origin_daily_average", validation};
+    const direction_probability=directionEstimate(prices,origin,h,target);
     return {id:[dayLabel(day),target,h,models.version].join(":"),target,horizon_days:h,target_day:dayLabel(day+h),
       issued_at:new Date(issuedMs).toISOString(),cutoff:evidence.retrieved_at,model:models.version,feature_version:models.feature_version,
       event_ids:eventIds,evidence,features:f,...forecast,direction_probability,performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
@@ -54,6 +89,11 @@ export async function updatePredictions(storage,target) {
       prior.shadow_version=shadowVersion;
       await tx.put(key,prior);
     });
+    if (prior.direction_version !== directionValidation.version && now - (prior.direction_checked_at ?? 0) >= 600_000) {
+      try { await refreshIssueDirection(storage, target, prior, now); }
+      catch { prior.direction_checked_at = now; }
+      await storage.put(key, prior);
+    }
     const newlyKnown=eventContext(target,now).filter(e=>Date.parse(e.known_at)>prior.at);
     if(newlyKnown.length) await storage.transaction(async tx=>{
       for(const event of newlyKnown){
@@ -67,11 +107,7 @@ export async function updatePredictions(storage,target) {
   if (prior?.day===dayLabel(Math.floor(now/dayMs)) && prior.status==="issued" || prior && now-prior.at<600000) return Response.json(prior);
   let state;
   try {
-    const bytes=await download(historyUrl(target),1000000,12000,/^application\/json\b/i);
-    const received=Date.now();
-    const digest=await sha256(bytes);
-    const body=JSON.parse(new TextDecoder().decode(bytes));
-    const series=readSeries(body,target,received);
+    const { received, digest, series } = await getHistory(target);
     const {prices,generated}=series;
     // Score due issues separately, even if the latest feature window has gaps.
     await storage.transaction(async tx=>{
@@ -87,14 +123,15 @@ export async function updatePredictions(storage,target) {
           if(received-Date.parse(record.target_day)>30*dayMs) await tx.delete(index);
           continue;
         }
+        const direction = record.direction_probability ?? await tx.get("direction:" + record.id);
         const score={id:record.id, target, target_day:record.target_day,point:record.point,model:record.model,
           origin:record.features.level, issued_at:record.issued_at, horizon_days:record.horizon_days, regime:record.regime,
           observed_at:new Date(received).toISOString(),sha256:digest,
           candidate_errors:actual===undefined?null:Object.fromEntries(Object.entries(record.candidates).map(([k,p])=>[k,Math.abs(p-actual)])),
           covered80:actual===undefined?null:actual>=record.intervals[80][0] && actual<=record.intervals[80][1],
           scaled_residual:actual===undefined?null:Math.log(actual/record.point)/Math.max(.001,record.features.volatility),
-          direction_brier:actual!==undefined && record.direction_probability ?
-            (record.direction_probability.up-Number(actual>record.features.level))**2 : null,
+          direction_brier:actual!==undefined && direction ?
+            (direction.up-Number(actual>record.features.level))**2 : null,
           shadow_score:actual===undefined?null:scoreShadow(record.shadow??await tx.get("shadow:"+record.id),actual,record.features.level),
           actual:actual??null,status:actual===undefined?"missing_observation":"scored",
           error:actual===undefined?null:record.point-actual};
@@ -109,7 +146,7 @@ export async function updatePredictions(storage,target) {
     });
     const issued=Date.now();
     const {rows}=issueFromSeries(target,series,received,issued,digest);
-    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued,shadow_version:shadowVersion};
+    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued,shadow_version:shadowVersion,direction_version:directionValidation.version};
     await storage.transaction(async tx=>{
       for(const row of rows) {
         if(await tx.get("issue:"+row.id)) continue;
