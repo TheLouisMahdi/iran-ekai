@@ -1,5 +1,7 @@
 # iran'eka'i
 
+[داشبورد عمومی بازار](https://thelouismahdi.github.io/iran-ekai/) · [Public market dashboard in English](https://thelouismahdi.github.io/iran-ekai/en.html)
+
 [Independent production audit](INDEPENDENT_AUDIT.md) · [Current release acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Owner evaluation progress](https://iran-ekai-archive-pilot.poimu80.workers.dev/api/evaluation)
 
 The private forecast workspace issues experimental daily predictions for Iranian USD, USDT and 18K gold. [Forecast architecture](PREDICTION_ARCHITECTURE.md) · [Measured acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Calibration](FORECAST_CALIBRATION_REPORT.md).
@@ -7,11 +9,11 @@ The private forecast workspace issues experimental daily predictions for Iranian
 **Intelligence Beyond Economics.**  
 Technical identifier `iran-ekai`.
 
-The verified checkpoint provides a local Persian and English dashboard, an attributed SQLite archive, a research watcher and search, a forecast ledger, and an optional owner console. The owner console provides a purchasing power calculator, evidence search and the recorded forecast ledger. The repository and hosted dashboard are private. [Acceptance report](FINAL_ACCEPTANCE_REPORT.md)
+The verified checkpoint provides a local Persian and English dashboard, an attributed SQLite archive, a research watcher and search, a forecast ledger, and an optional owner console. The owner console provides a purchasing power calculator, evidence search and the recorded forecast ledger. The repository and GitHub Pages market dashboard are public. The Cloudflare owner dashboard requires sign-in. [Acceptance report](FINAL_ACCEPTANCE_REPORT.md)
 
 The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
 
-The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages is disabled. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
+The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages publishes the public market dashboard. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
 
 ## Start the dashboard
 

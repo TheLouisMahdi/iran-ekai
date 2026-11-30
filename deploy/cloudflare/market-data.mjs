@@ -1,0 +1,90 @@
+const minute = 60_000;
+
+export const instruments = {
+  usd: ["US dollar", "دلار آمریکا", "currency"],
+  eur: ["Euro", "یورو", "currency"],
+  aed: ["UAE dirham", "درهم امارات", "currency"],
+  gbp: ["British pound", "پوند بریتانیا", "currency"],
+  try: ["Turkish lira", "لیر ترکیه", "currency"],
+  cny: ["Chinese yuan", "یوان چین", "currency"],
+  usdt: ["Tether", "تتر", "currency"],
+  "gold-18k": ["18K gold · gram", "گرم طلای ۱۸ عیار", "gold"],
+  "gold-24k": ["24K gold · gram", "گرم طلای ۲۴ عیار", "gold"],
+  "gold-mesghal": ["Melted gold · mesghal", "مثقال طلای آب‌شده", "gold"],
+  "coin-emami": ["Emami coin", "سکه امامی", "coin"],
+  "coin-bahar-azadi": ["Bahar Azadi coin", "سکه بهار آزادی", "coin"],
+  "coin-half": ["Half coin", "نیم‌سکه", "coin"],
+  "coin-quarter": ["Quarter coin", "ربع‌سکه", "coin"],
+  xau: ["World gold · troy ounce", "اونس تروا طلای جهانی", "metal"],
+};
+const localMethods = new Set(["average", "derived", "lead", "volume-weighted"]);
+export const initialMarketState = { quotes: {}, providers: {} };
+
+function publisherClock(value, zoneImplied = false) {
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z?$/.test(value) ||
+      (!zoneImplied && !value.endsWith("Z"))) throw new Error("invalid_market_timestamp");
+  const stamp = Date.parse(value.endsWith("Z") ? value : value + "Z");
+  if (!Number.isFinite(stamp)) throw new Error("invalid_market_timestamp");
+  return stamp;
+}
+
+function observedPrice(value, maximum) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= maximum;
+}
+
+export function parseDomestic(data, captured) {
+  if (data?.api !== "nerkhara/v1" || data.documentation !== "https://nerkhara.com/en/api/" ||
+      !Array.isArray(data.items) || data.items.length > 150 || typeof data.stale !== "boolean") {
+    throw new Error("invalid_domestic_quote_feed");
+  }
+  const generated = publisherClock(data.generated_utc, true);
+  if (generated > captured) throw new Error("future_domestic_quote_feed");
+  const result = {};
+  const seen = new Set();
+  for (const entry of data.items) {
+    const id = entry?.id;
+    if (!Object.hasOwn(instruments, id) || id === "xau") continue;
+    if (seen.has(id)) throw new Error("duplicate_domestic_quote");
+    seen.add(id);
+    if (entry.family !== instruments[id][2] || entry.unit !== "IRT" ||
+        typeof entry.stale !== "boolean" || !localMethods.has(entry.method) ||
+        !observedPrice(entry.price, 1e12)) continue;
+    let updated;
+    try {
+      updated = publisherClock(entry.updated_utc, true);
+    } catch {
+      continue;
+    }
+    if (updated > generated) continue;
+    result[id] = {
+      value: entry.price, unit: "IRT", source: "nerkhara", method: entry.method,
+      publisher_updated_at: new Date(updated).toISOString(), provider_stale: data.stale || entry.stale,
+      captured_at: new Date(captured).toISOString(),
+      kind: "indicative", trading_status: "unknown",
+    };
+  }
+  if (!Object.keys(result).length) throw new Error("no_valid_domestic_quotes");
+  return result;
+}
+
+export function parseWorldGold(data, captured) {
+  if (data?.symbol !== "XAU" || data.currency !== "USD" || !observedPrice(data.price, 1e7)) {
+    throw new Error("invalid_world_gold_quote");
+  }
+  const updated = publisherClock(data.updatedAt);
+  if (updated > captured) throw new Error("future_world_gold_quote");
+  return { xau: {
+    value: data.price, unit: "USD", source: "gold-api.com", method: "reported_spot",
+    publisher_updated_at: new Date(updated).toISOString(), provider_stale: false,
+    captured_at: new Date(captured).toISOString(),
+    kind: "spot_reference", trading_status: "unknown",
+  } };
+}
+
+export function marketView(state, now = Date.now()) {
+  return { providers: state.providers, quotes: Object.fromEntries(Object.entries(state.quotes).map(([id, quote]) => {
+    const limit = (id === "xau" ? 4 : 25) * minute;
+    return [id, { ...quote, stale: quote.provider_stale || now - Date.parse(quote.publisher_updated_at) > limit }];
+  })) };
+}
