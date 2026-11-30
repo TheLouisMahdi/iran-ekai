@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": "central-bank-iran",
+    "at": "2026-11-30T11:13:29.556Z",
+    "url": "https://www.cbi.ir/ExRates/rates_fa.aspx",
+    "status": 200,
+    "title": "نرخ ارز",
+    "table_tags": 1,
+    "bytes_sampled": 140781,
+    "hash": "9ca3880f9f567c29eba873df087c4004b2a1c6330cebc7bbac8a36f6b2af963c"
+  },
+  {
+    "source_id": "tsetmc",
+    "at": "2026-11-30T11:13:30.209Z",
+    "url": "https://www.tsetmc.com/",
+    "error": "TimeoutError"
+  },
+  {
+    "source_id": "iran-mercantile-exchange",
+    "at": "2026-11-30T11:13:34.219Z",
+    "url": "https://dataapi.ime.co.ir/api/CDC/CDCContracts",
+    "error": "TimeoutError"
+  },
+  {
+    "source_id": "iran-exchange-center",
+    "at": "2026-11-30T11:13:38.221Z",
+    "url": "https://www.ice.ir/",
+    "status": 403,
+    "title": "دسترسی خارج از محدوده",
+    "table_tags": 0,
+    "bytes_sampled": 205338,
+    "hash": "76ab140b49dab9383e467530db32569cbbabc4fbf08dadfb0da808c661a4b50a"
+  },
+  {
+    "source_id": "torob",
+    "at": "2026-11-30T11:13:39.238Z",
+    "url": "https://torob.com/",
+    "status": 200,
+    "title": "ترب | بهترین قیمت بازار",
+    "table_tags": 0,
+    "bytes_sampled": 24278,
+    "hash": "d00079be2b8cbc5816d3398320afb5709be00e7df831f6de792543b0902bb636"
+  },
+  {
+    "source_id": "statistical-center-iran",
+    "at": "2026-11-30T11:13:39.747Z",
+    "url": "https://amar.org.ir/",
+    "error": "ECONNRESET"
+  }
+]

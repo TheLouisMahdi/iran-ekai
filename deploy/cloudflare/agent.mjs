@@ -70,10 +70,27 @@ function researchPlan(answer, evidence) {
     "آزمون بعدی: " + nextTest].join("\n\n"), citations };
 }
 
+function numberTokens(text) {
+  const normalized=String(text).replace(/[۰-۹٠-٩]/g,c=>String("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".indexOf(c)%10))
+    .replace(/(?<=\d)[٬,](?=\d{3}(?:\D|$))/g,"").replace(/٫/g,".");
+  return [...normalized.matchAll(/\d+(?:\.\d+)?/g)].map(m=>Number(m[0]));
+}
+
+function factualNumbers(value, known) {
+  if(Array.isArray(value)){for(const v of value)factualNumbers(v,known);return;}
+  if(value && typeof value==="object"){
+    for(const [key,v] of Object.entries(value)){
+      if(!/url|sha256|digest|^id$|^model$/.test(key))factualNumbers(v,known);
+    }
+  } else if(typeof value==="number" || typeof value==="string"){
+    for(const n of numberTokens(value))known.add(n);
+  }
+}
+
 function quantitativeAnswer(receipts, question, answer, lang) {
   const fa = lang === "fa";
   const forecast = /forecast|predict|outlook|پیش[‌\s-]?بینی|فردا|هفته[‌\s]+(?:بعد|آینده)/iu;
-  const probability = /probabilit|confidence|chance|likelihood|احتمال|اطمینان/iu;
+  const probability = /probabilit|confidence|chance|likelihood|odds|confiden|certain|شانس|مطمئن|احتمال|اطمینان/iu;
   const numeric = /\p{Nd}/u.test(answer.replace(/\[E\d+\]/g, ""));
   if (!receipts.length && !(numeric && forecast.test(question+" "+answer)) &&
       !(probability.test(answer) && /[%٪]|percent|درصد/iu.test(answer))) return null;
@@ -120,6 +137,7 @@ export async function runAgent({ inference, sources, question, lang, history = [
   ];
   const trace = [];
   const receipts = [];
+  const numericEvidence = new Set();
   let calls = 0;
   for (let round = 0; round < 5; round++) {
     const nextTools = research && round === 0 ? [tools.search_domestic.definition] : definitions;
@@ -155,6 +173,16 @@ export async function runAgent({ inference, sources, question, lang, history = [
         throw new Error("invalid_evidence_references");
       }
       const citations = evidence.filter(item => used.has(item.id));
+      const urls=[...answer.matchAll(/https?:\/\/[^\s)\]<>]+/gi)].map(m=>m[0].replace(/[.,،。]+$/u,""));
+      if(urls.some(url=>!citations.some(item=>item.url===url)))throw Error("invalid_evidence_references");
+      const prose=answer.replace(/\[E\d+\]|https?:\/\/[^\s)\]]+/g,"").replace(/^\s*\p{Nd}+[.)]\s+/gmu,"");
+      if(numberTokens(prose).some(n=>!numericEvidence.has(n))){
+        if(round<3 && calls<6){
+          messages.push({role:"user",content:"For every number use a tool or remove the unsupported claim. Use evidence IDs for sources."});
+          continue;
+        }
+        throw Error("unsupported_numeric_claim");
+      }
       return { status: evidence.length ? "answered" : "unverified", answer, method: "llm",
         model: inference.model, context: null, citations, evidence, trace };
     }
@@ -175,6 +203,8 @@ export async function runAgent({ inference, sources, question, lang, history = [
         output = { data: result.data, evidence: citations.map(modelEvidence) };
         if (new TextEncoder().encode(JSON.stringify(output)).length > 8_192) throw new Error("tool_result_too_large");
         evidence.push(...citations);
+        factualNumbers(result.data,numericEvidence);
+        factualNumbers(citations,numericEvidence);
       } catch (error) {
         output = { error: failureCode(error) };
       }

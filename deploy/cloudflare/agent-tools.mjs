@@ -62,6 +62,10 @@ function brentWindow(from, to) {
 }
 
 export const mechanisms = {
+  cbi_remittance: {mechanism:"The CBI table reports the remittance rate based on the previous working day in the exchange centre remittance hall.",
+    alternative:"Composition and timing of the trades can shift the published rate even with unchanged intervention policy.",
+    test:"Align the trading day, market and unit. Check intervention announcements and volumes before attributing a change to central bank action.",
+    url:"https://www.cbi.ir/ExRates/rates_fa.aspx", name:"Central Bank of Iran · remittance exchange rates"},
   exchange_rate: { mechanism: "Depreciation can raise local-currency import costs. Pass-through depends on currency regime, pricing, lags and policy.",
     alternative: "Monetary expansion or a common supply shock can move both inflation and exchange rates.",
     test: "Compare import exposure and CPI categories across comparable time windows and plausible controls.",

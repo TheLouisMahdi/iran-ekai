@@ -112,3 +112,11 @@ test("challenger recorded later cannot appear at the earlier original issue time
   assert.equal((await lookupIssue(storage,q)).shadow,null);
   assert.deepEqual((await lookupIssue(storage,{...q,cutoff:shadow.issued_at})).shadow,shadow);
 });
+
+test("news citations cannot legitimize unrelated links or unsupported numerical claims",async()=>{
+  const call={tool_calls:[{function:{name:"knowledge",arguments:JSON.stringify({topic:"cbi_remittance"})}}]};
+  for(const content of ["شاهد منتشرشده [E1] https://example.org/unrelated","نرخ ۹۹۹۹ ریال است [E1]"]){
+    let i=0;const inference={model:"fixture",complete:async()=>i++?{content}:call};
+    await assert.rejects(runAgent({inference,sources:{},question:"سیاست ارزی را توضیح بده.",lang:"fa"}),/invalid_evidence_references|unsupported_numeric_claim/);
+  }
+});

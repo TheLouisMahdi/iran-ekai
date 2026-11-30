@@ -30,5 +30,5 @@ try{
 }catch(e){reference={status:"unavailable",reason:failureCode(e)};}
 const receipt={measured:new Date().toISOString(),transport:"Single local Node process; live upstream download, validation and inference, no issue committed",
   batch_elapsed_ms:elapsed,batch,valuation_sources:paths,reference};
-fs.writeFileSync("evidence/prediction-live-probe.json",JSON.stringify(receipt,null,2)+"\n");
+fs.writeFileSync(process.argv[2]??"evidence/prediction-live-probe.json",JSON.stringify(receipt,null,2)+"\n");
 console.log(JSON.stringify(receipt));

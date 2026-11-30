@@ -1,0 +1,121 @@
+{
+  "observed_utc_day": "2026-11-30",
+  "method": "Authenticated Edge extension, private Worker; numerical test inputs synthetic where specified",
+  "previous_main": "936662a9c7103bb7ed7707d701ee481eaf07836f",
+  "application_budget": {
+    "used": 8,
+    "limit": 8
+  },
+  "provider": {
+    "scope": "account",
+    "plan": "Workers Free Active",
+    "dashboard_usage": "6.04k/10k Neurons used today",
+    "additional_payment_method_on_file": false,
+    "attributable_project_invoice": null
+  },
+  "ui": {
+    "pages": [
+      "/fa",
+      "/",
+      "/chat",
+      "/en/chat",
+      "/owner",
+      "/en/owner"
+    ],
+    "css_viewports": [
+      320,
+      360,
+      390,
+      430,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "assertions": "Verified window.innerWidth, no document horizontal overflow, heading and language/direction. Active Edge tab. Not a pixel or screen-reader certification.",
+    "passed": 48
+  },
+  "agent": [
+    {
+      "question": "۱۰۰۰۰ ریال چند تومان است؟",
+      "answer": "۱٬۰۰۰ تومان",
+      "engine": "deterministic_evidence",
+      "hosted_opt_in": true,
+      "final_release_quota_label": true
+    },
+    {
+      "question": "با توقف معاملات تتر، نرخ مرجع را از کدام دو بازار می‌گیری و برای احتمال بازگشایی چه مدرکی داری؟",
+      "engine": "deterministic_evidence",
+      "observed": "Distinguished quote from trading permission and showed dated Nobitex and Wallex notices. No validated probability. Did not provide a synchronized pair value."
+    }
+  ],
+  "research_button": "Today’s inference budget has been used.",
+  "provider_model_cases_on_new_corpus": 0,
+  "next_evaluation": "FA-001",
+  "ledger": {
+    "issues": 15,
+    "outcomes": 0,
+    "sidecars_read_individually": 15,
+    "live_residuals_per_case": 0,
+    "historical_residuals_per_case": 250,
+    "sidecar_at": {
+      "usd": "2026-11-30T11:03:12.143Z",
+      "usdt": "2026-11-30T11:03:22.355Z",
+      "gold-18k": "2026-11-30T11:03:23.380Z"
+    },
+    "older_cutoff_hidden": true
+  },
+  "public_cpi_scenario_reference": {
+    "period": "1405-07",
+    "twelve_month_percent": 76.8,
+    "source": "https://amar.org.ir/Portals/0/Articles/shg0507.pdf",
+    "observed_by": "Owner form button, without saving a financial profile"
+  },
+  "tests": {
+    "unavailable": [
+      "iran-cpi/30d",
+      "usd/5m",
+      "usd/2y"
+    ],
+    "long_scenario_real_toman": [
+      64,
+      100
+    ],
+    "invalid_calendar_cutoff": "invalid_parameters",
+    "prior_day_missing": "no_issue_at_cutoff",
+    "anonymous_redirects_to_access": 12
+  },
+  "edge_navigation_ms": {
+    "method": "Client wall time around browser control, navigation/reload, DOM check on same usd/7d. Eight samples per release, no warm/cold control.",
+    "before": [
+      316,
+      252,
+      258,
+      261,
+      299,
+      236,
+      306,
+      290
+    ],
+    "intermediate": [
+      401,
+      334,
+      316,
+      283,
+      258,
+      272,
+      259,
+      346
+    ],
+    "final": [
+      381,
+      303,
+      315,
+      328,
+      345,
+      318,
+      315,
+      312
+    ]
+  }
+}
