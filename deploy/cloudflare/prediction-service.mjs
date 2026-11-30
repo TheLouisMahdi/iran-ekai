@@ -1,3 +1,5 @@
+import { barrierHorizons, barrierOffsets, barrierVersion, dailyPeakRatio, exceedanceProbability, historicalPeaks } from "./barrier-model.mjs";
+import barrierValidation from "./barrier-validation.json" with {type:"json"};
 import { rollingDirection } from "./direction-model.mjs";
 import directionValidation from "./direction-validation.json" with {type:"json"};
 import { shadowForecast, scoreShadow, shadowVersion } from "./prediction-shadow.mjs";
@@ -15,6 +17,13 @@ function directionEstimate(prices, origin, horizon, target) {
     event:"target_utc_daily_average_above_origin_daily_average", validation };
 }
 
+function barrierDistribution(prices, origin, horizon, target) {
+  if (!barrierValidation.results[target]?.[horizon]?.some(row => row.accepted) ||
+      barrierValidation.source_model !== models.version) return null;
+  const ratios = historicalPeaks(prices, origin, horizon);
+  return ratios.length >= 50 ? { version:barrierVersion, ratios } : null;
+}
+
 async function getHistory(target) {
   const bytes = await download(historyUrl(target), 1_000_000, 12_000, /^application\/json\b/i);
   const received = Date.now();
@@ -23,7 +32,7 @@ async function getHistory(target) {
   return { received, digest, series:readSeries(body, target, received) };
 }
 
-async function refreshIssueDirection(storage, target, prior, now) {
+async function refreshIssueProbabilities(storage, target, prior, now) {
   const { received, digest, series } = await getHistory(target);
   const origin = Date.parse(prior.day) / dayMs - 1;
   if (Date.parse(series.generated) < Date.parse(prior.day) || dayLabel(Math.floor(received / dayMs)) !== prior.day) {
@@ -32,17 +41,25 @@ async function refreshIssueDirection(storage, target, prior, now) {
   await storage.transaction(async tx => {
     const records = await tx.list({ prefix:"issue:" + prior.day + ":" + target + ":" });
     for (const row of records.values()) {
-      if (row.model !== models.version || Object.hasOwn(row, "direction_probability") ||
+      if (row.model !== models.version ||
           Date.parse(row.target_day) <= received || series.prices.get(origin) !== row.features.level) continue;
-      const key = "direction:" + row.id;
-      if (await tx.get(key)) continue;
-      const estimate = directionEstimate(series.prices, origin, row.horizon_days, target);
-      if (estimate) await tx.put(key, { ...estimate, issued_at:new Date(received).toISOString(),
-        evidence:{ ...row.evidence, sha256:digest, generated:series.generated, retrieved_at:new Date(received).toISOString() } });
+      const issued_at = new Date(received).toISOString();
+      const evidence = { ...row.evidence, sha256:digest, generated:series.generated, retrieved_at:issued_at };
+      const directionKey = "direction:" + row.id;
+      if (!Object.hasOwn(row, "direction_probability") && !await tx.get(directionKey)) {
+        const estimate = directionEstimate(series.prices, origin, row.horizon_days, target);
+        if (estimate) await tx.put(directionKey, { ...estimate, issued_at, evidence });
+      }
+      const barrierKey = "barrier:" + row.id;
+      if (barrierHorizons.includes(row.horizon_days) && !Object.hasOwn(row, "barrier_distribution") && !await tx.get(barrierKey)) {
+        const distribution = barrierDistribution(series.prices, origin, row.horizon_days, target);
+        await tx.put(barrierKey, { distribution, issued_at, evidence });
+      }
     }
   });
   prior.direction_checked_at = now;
   prior.direction_version = directionValidation.version;
+  prior.barrier_version = barrierVersion;
 }
 
 export function issueRecords(target, body, receivedMs, issuedMs, digest) {
@@ -65,7 +82,8 @@ function issueFromSeries(target, {prices,generated}, receivedMs, issuedMs, diges
     const direction_probability=directionEstimate(prices,origin,h,target);
     return {id:[dayLabel(day),target,h,models.version].join(":"),target,horizon_days:h,target_day:dayLabel(day+h),
       issued_at:new Date(issuedMs).toISOString(),cutoff:evidence.retrieved_at,model:models.version,feature_version:models.feature_version,
-      event_ids:eventIds,evidence,features:f,...forecast,direction_probability,performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
+      event_ids:eventIds,evidence,features:f,...forecast,direction_probability,
+      barrier_distribution:barrierDistribution(prices,origin,h,target),performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
       validity:"experimental", invalidation:["source_method_change","trading_status_change","distribution_shift"]};
   });
   return {rows,prices,evidence};
@@ -89,8 +107,8 @@ export async function updatePredictions(storage,target) {
       prior.shadow_version=shadowVersion;
       await tx.put(key,prior);
     });
-    if (prior.direction_version !== directionValidation.version && now - (prior.direction_checked_at ?? 0) >= 600_000) {
-      try { await refreshIssueDirection(storage, target, prior, now); }
+    if ((prior.direction_version !== directionValidation.version || prior.barrier_version !== barrierVersion) && now - (prior.direction_checked_at ?? 0) >= 600_000) {
+      try { await refreshIssueProbabilities(storage, target, prior, now); }
       catch { prior.direction_checked_at = now; }
       await storage.put(key, prior);
     }
@@ -124,6 +142,11 @@ export async function updatePredictions(storage,target) {
           continue;
         }
         const direction = record.direction_probability ?? await tx.get("direction:" + record.id);
+        const barrier = record.barrier_distribution ?? (await tx.get("barrier:" + record.id))?.distribution;
+        const peak = barrier ? dailyPeakRatio(prices, Date.parse(record.evidence.origin_day) / dayMs, record.horizon_days) : null;
+        const barrier_scores = peak === null ? null : Object.fromEntries(barrierOffsets
+          .filter(offset => barrierValidation.results[target]?.[record.horizon_days]?.some(row => row.offset === offset && row.accepted))
+          .map(offset => [offset, (exceedanceProbability(barrier.ratios, 1 + offset) - Number(peak > 1 + offset)) ** 2]));
         const score={id:record.id, target, target_day:record.target_day,point:record.point,model:record.model,
           origin:record.features.level, issued_at:record.issued_at, horizon_days:record.horizon_days, regime:record.regime,
           observed_at:new Date(received).toISOString(),sha256:digest,
@@ -132,6 +155,7 @@ export async function updatePredictions(storage,target) {
           scaled_residual:actual===undefined?null:Math.log(actual/record.point)/Math.max(.001,record.features.volatility),
           direction_brier:actual!==undefined && direction ?
             (direction.up-Number(actual>record.features.level))**2 : null,
+          barrier_scores,
           shadow_score:actual===undefined?null:scoreShadow(record.shadow??await tx.get("shadow:"+record.id),actual,record.features.level),
           actual:actual??null,status:actual===undefined?"missing_observation":"scored",
           error:actual===undefined?null:record.point-actual};
@@ -146,7 +170,7 @@ export async function updatePredictions(storage,target) {
     });
     const issued=Date.now();
     const {rows}=issueFromSeries(target,series,received,issued,digest);
-    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued,shadow_version:shadowVersion,direction_version:directionValidation.version};
+    state={target,day:dayLabel(Math.floor(issued/dayMs)),status:"issued",at:issued,shadow_version:shadowVersion,direction_version:directionValidation.version,barrier_version:barrierVersion};
     await storage.transaction(async tx=>{
       for(const row of rows) {
         if(await tx.get("issue:"+row.id)) continue;

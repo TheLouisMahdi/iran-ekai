@@ -116,7 +116,7 @@ export default {
     if (!question || !validHistory(history)) return json({ error: "invalid_question" }, 400);
 
     const sources = { market, official: async () => ({ latest: official }), history: async () => [],
-      prediction: (target, horizon) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon) };
+      prediction: (target, horizon, threshold) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon, threshold) };
     const forecast = await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context);
     const forecast_context = conversationTopic(question.question, history, question.context, payload.forecast_context);
     if (forecast) return json({ ...forecast, forecast_context });
