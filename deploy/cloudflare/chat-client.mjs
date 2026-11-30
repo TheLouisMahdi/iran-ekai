@@ -12,8 +12,27 @@ const clear = document.getElementById("clear-memory");
 const language = document.documentElement.lang;
 const text = (fa, en) => language === "fa" ? fa : en;
 let context = null;
+let forecastTopic = null;
+
+function remember(question, answer) {
+  recentTurns = [...recentTurns, { question: question.slice(0, 320), answer: answer.slice(0, 500) }].slice(-3);
+}
+
+function requestBody(question) {
+  const payload = { question, lang: language, context, forecast_context: forecastTopic, history: recentTurns.slice() };
+  if (!guest) {
+    payload.use_model = model?.checked ?? false;
+    payload.allow_search = search?.checked ?? false;
+  }
+  let body = JSON.stringify(payload);
+  while (payload.history.length && new TextEncoder().encode(body).length > 4096) {
+    payload.history.shift();
+    body = JSON.stringify(payload);
+  }
+  return body;
+}
 const guest = form.dataset.guest === "true";
-let guestHistory = [];
+let recentTurns = [];
 
 function httpsLink(value) {
   if (typeof value !== "string" || !URL.canParse(value)) return false;
@@ -116,7 +135,8 @@ function message(role, body, label) {
 function showAnswer(result) {
   if (typeof result?.answer !== "string") return;
   const bubble = message("assistant", result.answer, ["deterministic_evidence","tool_receipt"].includes(result.method)
-    ? text("پاسخ داده‌ای", "Data answer") : text("دستیار", "Assistant"));
+    ? text("پاسخ داده‌ای", "Data answer") : result.method === "forecast_analysis"
+      ? text("تحلیل پیش‌بینی", "Forecast analysis") : text("دستیار", "Assistant"));
   if (result.status === "unverified" && !result.calculation_verified && !result.trace?.some(step => step.name === "calculator" && step.status === "ok")) {
     const note = document.createElement("p");
     note.className = "evidence-note";
@@ -163,6 +183,8 @@ async function loadMemory() {
       message("user", record.question);
       showAnswer(record.result);
       context = record.result.context;
+      forecastTopic = record.result.forecast_context ?? null;
+      remember(record.question, record.result.answer);
     }
   } catch {
     status.textContent = text("گفت‌وگوی ذخیره‌شده در دسترس نیست.", "Saved conversation is unavailable.");
@@ -179,6 +201,8 @@ clear?.addEventListener("click", async () => {
     if (!response.ok) throw new Error("unavailable");
     transcript.replaceChildren();
     context = null;
+    recentTurns = [];
+    forecastTopic = null;
     status.textContent = text("گفت‌وگو پاک شد.", "Saved conversation cleared.");
   } catch {
     status.textContent = text("پاک کردن انجام نشد. دوباره تلاش کنید.", "Could not clear the conversation. Try again.");
@@ -207,13 +231,13 @@ form.addEventListener("submit", async event => {
   try {
     const response = await fetch(form.action, { method: "POST", redirect: "error", credentials: guest ? "omit" : "same-origin",
       headers: { "Content-Type": "application/json", "X-Ekai-Chat": "1" },
-      body: JSON.stringify(guest ? { question, lang: language, context, history: guestHistory } :
-        { question, lang: language, context, use_model: model?.checked ?? false, allow_search: search?.checked ?? false }) });
+      body: requestBody(question) });
     if (response.status === 429) throw new Error("rate_limited");
     if (!response.ok) throw new Error("unavailable");
     const result = await response.json();
-    if (guest) guestHistory = [{ question: question.slice(0, 320), answer: result.answer.slice(0, 500) }];
+    remember(question, result.answer);
     context = result.context;
+    forecastTopic = result.forecast_context ?? null;
     showAnswer(result);
     status.textContent = result.fallback_reason === "daily_budget_exhausted"
       ? text("سهمیهٔ پاسخ هوشمند امروز مصرف شده است. این پاسخ از داده‌های موجود است.", "Today’s AI budget is exhausted. This answer uses the available data.")

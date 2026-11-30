@@ -1,3 +1,5 @@
+import { rollingDirection } from "./direction-model.mjs";
+import directionValidation from "./direction-validation.json" with {type:"json"};
 import { shadowForecast, scoreShadow, shadowVersion } from "./prediction-shadow.mjs";
 import { reviewPerformance } from "./prediction-monitor.mjs";
 import { eventContext } from "./prediction-context.mjs";
@@ -22,9 +24,13 @@ function issueFromSeries(target, {prices,generated}, receivedMs, issuedMs, diges
   const rows=horizons.map(h=>{
     const fit=models.models[target][h];
     const forecast=infer(f,h,fit);
+    const validation=directionValidation.results[target][h];
+    const up=validation?.accepted && directionValidation.source_model===models.version ? rollingDirection(prices,origin,h) : null;
+    const direction_probability=up===null ? null : {version:directionValidation.version, up,
+      event:"target_utc_daily_average_above_origin_daily_average", validation};
     return {id:[dayLabel(day),target,h,models.version].join(":"),target,horizon_days:h,target_day:dayLabel(day+h),
       issued_at:new Date(issuedMs).toISOString(),cutoff:evidence.retrieved_at,model:models.version,feature_version:models.feature_version,
-      event_ids:eventIds,evidence,features:f,...forecast,performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
+      event_ids:eventIds,evidence,features:f,...forecast,direction_probability,performance:fit.performance,interval_status:"retrospective_empirical_uncalibrated",
       validity:"experimental", invalidation:["source_method_change","trading_status_change","distribution_shift"]};
   });
   return {rows,prices,evidence};
@@ -87,6 +93,8 @@ export async function updatePredictions(storage,target) {
           candidate_errors:actual===undefined?null:Object.fromEntries(Object.entries(record.candidates).map(([k,p])=>[k,Math.abs(p-actual)])),
           covered80:actual===undefined?null:actual>=record.intervals[80][0] && actual<=record.intervals[80][1],
           scaled_residual:actual===undefined?null:Math.log(actual/record.point)/Math.max(.001,record.features.volatility),
+          direction_brier:actual!==undefined && record.direction_probability ?
+            (record.direction_probability.up-Number(actual>record.features.level))**2 : null,
           shadow_score:actual===undefined?null:scoreShadow(record.shadow??await tx.get("shadow:"+record.id),actual,record.features.level),
           actual:actual??null,status:actual===undefined?"missing_observation":"scored",
           error:actual===undefined?null:record.point-actual};
@@ -143,6 +151,6 @@ export function selectPrediction(book,target,horizon) {
 export function compactPrediction(row) {
   if (!row?.evidence) return {status:"unavailable",reason:row?.reason??"no_fresh_issue"};
   return {status:"experimental",id:row.id,target:row.target,horizon_days:row.horizon_days,target_day:row.target_day,point:row.point,
-    evidence:row.evidence,model:row.model,regime:row.regime,intervals:row.intervals,interval_status:row.interval_status,
+    reference:row.features?.level,direction_probability:row.direction_probability??null,evidence:row.evidence,model:row.model,regime:row.regime,intervals:row.intervals,interval_status:row.interval_status,
     historical_coverage:row.performance.coverage,holdout_n:row.performance.n,baseline_mae:row.performance.mae.persistence,model_mae:row.performance.mae.ensemble};
 }

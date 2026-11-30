@@ -1,3 +1,7 @@
+import { currentPrediction, forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
+import { targets } from "./prediction-core.mjs";
+import { lookupIssue } from "./prediction-query.mjs";
+import { updatePredictions } from "./prediction-service.mjs";
 import { runAgent, workersInference } from "./agent.mjs";
 import { answerQuestion, parseQuestion } from "./assistant.mjs";
 import { collectMarketSource } from "./market-quotes.mjs";
@@ -28,6 +32,34 @@ export class GuestBudget {
   }
 }
 
+// This namespace contains public-price forecasts and scores only.
+export class GuestForecast {
+  constructor(ctx) {
+    this.storage = ctx.storage;
+    this.jobs = new Map();
+  }
+
+  async fetch(request) {
+    const input = await request.json();
+    const path = new URL(request.url).pathname;
+    if (path === "/lookup-prediction") return Response.json(await lookupIssue(this.storage, input));
+    if (path !== "/update-prediction" || !targets.includes(input.target)) return new Response(null, { status:404 });
+    if (!this.jobs.has(input.target)) this.jobs.set(input.target, updatePredictions(this.storage, input.target)
+      .then(result => result.json()).finally(() => this.jobs.delete(input.target)));
+    return Response.json(await this.jobs.get(input.target));
+  }
+}
+
+async function forecastArchive(env, path, payload) {
+  const stub = env.GUEST_FORECAST?.getByName("public-forecasts");
+  if (!stub) throw Error("archive_unavailable");
+  const response = await stub.fetch("https://forecast.invalid" + path, {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload),
+  });
+  if (!response.ok) throw Error("archive_unavailable");
+  return response.json();
+}
+
 async function market() {
   const rows = await Promise.all(feeds.map(async ([name, url, parse, seconds]) => {
     try {
@@ -49,12 +81,15 @@ async function market() {
 }
 
 function validHistory(history) {
-  return Array.isArray(history) && history.length <= 1 && history.every(row =>
+  return Array.isArray(history) && history.length <= 3 && history.every(row =>
     typeof row?.question === "string" && row.question.length <= 320 &&
     typeof row.answer === "string" && row.answer.length <= 500);
 }
 
 export default {
+  async scheduled(_event, env) {
+    await Promise.all(targets.map(target => forecastArchive(env, "/update-prediction", { target })));
+  },
   async fetch(request, env) {
     const headers = {
       "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", Vary: "Origin",
@@ -80,7 +115,11 @@ export default {
     const history = payload?.history ?? [];
     if (!question || !validHistory(history)) return json({ error: "invalid_question" }, 400);
 
-    const sources = { market, official: async () => ({ latest: official }), history: async () => [] };
+    const sources = { market, official: async () => ({ latest: official }), history: async () => [],
+      prediction: (target, horizon) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon) };
+    const forecast = await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context);
+    const forecast_context = conversationTopic(question.question, history, question.context, payload.forecast_context);
+    if (forecast) return json({ ...forecast, forecast_context });
     let result;
     let exhausted = false;
     try {
@@ -100,7 +139,7 @@ export default {
       result.fallback_reason = exhausted ? "daily_budget_exhausted" : "inference_unavailable";
     }
     const { answer, citations, method, status, context, fallback_reason } = result;
-    return json({ answer, citations, method, status, context, fallback_reason,
+    return json({ answer, citations, method, status, context, forecast_context, fallback_reason,
       calculation_verified: result.trace?.some(step => step.name === "calculator" && step.status === "ok") });
   },
 };

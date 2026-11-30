@@ -4,8 +4,8 @@
 
 | Surface | Host | Scope |
 |---|---|---|
-| Public markets and guest chat | GitHub Pages | `chat.html` and `en-chat.html` submit directly to the dedicated guest Worker. The interface keeps one bounded prior turn in volatile browser memory for follow-ups. |
-| Guest inference | `iran-ekai-public-assistant` | Only `POST /api/chat` and its CORS preflight. No owner storage bindings or service credentials. Anonymous requests are throttled per visitor IP at the edge. A separate Durable Object stores only the UTC date and daily inference-call count. At forty calls the assistant falls back to labeled public data answers. |
+| Public markets and guest chat | GitHub Pages | `chat.html` and `en-chat.html` submit directly to the dedicated guest Worker. The interface keeps up to three bounded prior turns and the active forecast topic in volatile browser memory for follow-ups. |
+| Guest inference | `iran-ekai-public-assistant` | Only `POST /api/chat` and its CORS preflight. No owner storage bindings or service credentials. Anonymous requests are throttled per visitor IP at the edge. Separate Durable Objects count daily inference calls and keep a public-data forecast ledger. Neither stores guest messages. At forty calls the assistant falls back to labeled public data answers. |
 | Owner dashboard and chat | Existing Cloudflare Worker and owner-only Access policy | `/chat` is Persian, `/en/chat` is English and `POST /api/chat` answers with citations and explicit data gaps. |
 | Market history | Existing MarketQuoteArchive SQLite Durable Object | `/market-history.json` returns up to 31 captured daily samples. |
 | Python system of record | Existing Python and SQLite runtime | Research index, forecasting, official document imports and historically versioned data keep their existing interfaces. |

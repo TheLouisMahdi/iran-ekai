@@ -1,3 +1,4 @@
+import { currentPrediction } from "./forecast-chat.mjs";
 import { readJson } from "./request-json.mjs";
 import { cpiRows } from "./ui-cpi-rows.mjs";
 import {scheduledEvaluation} from "./evaluation.mjs";
@@ -113,20 +114,20 @@ async function chatResponse(request, url, env) {
       (payload.allow_search !== undefined && typeof payload.allow_search !== "boolean")) return json({ error: "invalid_question" }, 400);
   try {
     return json(await answerWithIntelligence(env, question, evidenceSources(env),
-      { useModel: payload.use_model === true, search: payload.allow_search === true }));
+      { useModel: payload.use_model === true, search: payload.allow_search === true,
+        savedTopic: payload.forecast_context, recent: Array.isArray(payload.history) ? payload.history.filter(row => typeof row?.question === "string" &&
+          row.question.length <= 320 && typeof row.answer === "string" && row.answer.length <= 500).slice(-3) : [] }));
   } catch {
     return json({ error: "evidence_unavailable" }, 503);
   }
 }
 
 const evidenceSources = env => ({ official: () => officialState(env), market: () => marketState(env),
-  history: () => marketHistory(env), prediction: async (target, days) => {
-    if (![1,3,7,14,30].includes(days) || !["usd","usdt","gold-18k"].includes(target)) return {status:"unavailable",reason:"unsupported_forecast"};
-    const q=forecastQuery(new URLSearchParams({target,horizon:days===1?"24h":days+"d"}));
-    const response=await intelligenceRequest(env,"/lookup-prediction",q);
-    if(!response.ok) throw Error("prediction_storage_unavailable");
+  history: () => marketHistory(env), prediction: (target, days) => currentPrediction(async (path, input) => {
+    const response = await intelligenceRequest(env, path, input);
+    if (!response.ok) throw Error("prediction_storage_unavailable");
     return response.json();
-  } });
+  }, target, days) });
 const isChatOrigin = (request, url) => request.headers.get("Origin") === url.origin &&
   request.headers.get("X-Ekai-Chat") === "1";
 const intelligenceRoutes = {

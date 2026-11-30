@@ -148,7 +148,7 @@ export class IntelligenceArchive {
         await tx.put(key, record);
         const entries = [...(await tx.list({ prefix, reverse: true, limit: 61 })).keys()];
         if (entries.length > 60) await tx.delete(entries.slice(60));
-        if (lease.kind === "chat" && ["llm","tool_receipt"].includes(record.result.method)) {
+        if (lease.kind === "chat" && ["llm","tool_receipt","forecast_analysis"].includes(record.result.method)) {
           const history = await tx.get("model-history") ?? [];
           await tx.put("model-history", [...history, { question: record.question, answer: record.result.answer }].slice(-4));
         }

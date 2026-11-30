@@ -10,7 +10,7 @@ export const marketSources = {
 const topics = {
   "gold-mesghal": /آب شده|مثقال|melted gold|mesghal/u,
   "gold-24k": /24\s*(?:عیار|k)/u,
-  "gold-18k": /18\s*(?:عیار|k)|قیمت طلا|طلا چند|gold price|gram of gold/u,
+  "gold-18k": /18\s*(?:عیار|k)|(?<![\p{L}])طلا(?:ی)?(?![\p{L}])|\bgold\b/u,
   "coin-emami": /امامی|emami/u,
   "coin-bahar-azadi": /بهار آزادی|bahar azadi/u,
   "coin-half": /نیم\s*سکه|half coin/u,
@@ -25,6 +25,13 @@ const topics = {
   cny: /یوان|\bcny\b|yuan/u,
 };
 const followup = /^(?:و\s*)?(?:تازه[‌ ]است|منبع(?:ش)?|کی|به روزه|به ریال|تغییرش|دیروز|هفته پیش|what about it|source|how fresh|in rials|yesterday|last week)[؟?\s]*$/u;
+
+export function assetReferences(q) {
+  const matches = Object.keys(topics).map(id => [id, q.search(topics[id])])
+    .filter(([, position]) => position >= 0).sort((a, b) => a[1] - b[1]).map(([id]) => id);
+  return matches.includes("xau") || matches.includes("gold-24k") || matches.includes("gold-mesghal")
+    ? matches.filter(id => id !== "gold-18k" || /18\s*(?:عیار|k)/u.test(q)) : matches;
+}
 
 export function parseQuestion(payload) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
@@ -52,8 +59,7 @@ function route({ question, context }) {
   }
   const conversion = q.match(/(?:^|\s)(\d+(?:[٬,]\d{3})*(?:\.\d+)?)\s*(ریال|تومان|rials?|tomans?)\s+(?:چند\s*|به\s*|to\s*)(ریال|تومان|rials?|tomans?)/u);
   if (conversion) return { type: "convert", conversion };
-  const ids = Object.keys(topics).map(id => [id, q.search(topics[id])])
-    .filter(([, position]) => position >= 0).sort((a, b) => a[1] - b[1]).map(([id]) => id);
+  const ids = assetReferences(q);
   if (/آرشیو|تاریخچه|گزارش روزانه|daily report|archive/u.test(q) && ids.length === 0) return { type: "report" };
   if (!ids.length && context && followup.test(q)) ids.push(context);
   if (!ids.length) return { type: "unsupported" };
