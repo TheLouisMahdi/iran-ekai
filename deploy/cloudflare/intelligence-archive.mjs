@@ -1,3 +1,4 @@
+import {evaluationPrefix,nextEvaluation,finishEvaluation} from "./evaluation.mjs";
 import { targets } from "./prediction-core.mjs";
 import { lookupIssue } from "./prediction-query.mjs";
 import { updatePredictions, predictionLedger } from "./prediction-service.mjs";
@@ -112,7 +113,7 @@ export class IntelligenceArchive {
     this.predictionJobs = new Map();
   }
 
-  claim({ kind, at }) {
+  claim({ kind, at, slot }) {
     return this.storage.transaction(async tx => {
       const lease = await tx.get("lease");
       if (lease && at - lease.at < leaseDuration) return { status: "busy" };
@@ -121,10 +122,17 @@ export class IntelligenceArchive {
       const used = quota?.day === day ? quota.used : 0;
       if (used >= dailyTurns) return { status: "daily_budget_exhausted" };
       if (kind === "research" && (await tx.get("research-day")) === day) return { status: "already_attempted" };
+      let task;
+      if(kind==="evaluation"){
+        if(used>=dailyTurns-2 || !Number.isInteger(slot) || await tx.get(evaluationPrefix+"slot")===slot) return {status:"reserved_or_duplicate"};
+        task=nextEvaluation(await tx.get(evaluationPrefix+"cursor"));
+        if(!task)return {status:"complete"};
+        await tx.put(evaluationPrefix+"slot",slot);
+      }
       const ticket = crypto.randomUUID();
-      await tx.put({ lease: { ticket, kind, at }, quota: { day, used: used + 1 },
+      await tx.put({ lease: { ticket, kind, at, ...(task && {task}) }, quota: { day, used: used + 1 },
         ...(kind === "research" ? { "research-day": day } : {}) });
-      return { status: "granted", ticket, history: kind === "chat" ? (await tx.get("model-history") ?? []) : [] };
+      return { status: "granted", ticket, ...(task && {task}), history: kind === "chat" ? (await tx.get("model-history") ?? []) : [] };
     });
   }
 
@@ -132,7 +140,9 @@ export class IntelligenceArchive {
     return this.storage.transaction(async tx => {
       const lease = await tx.get("lease");
       if (!lease || lease.ticket !== ticket) return { status: "expired" };
-      if (record) {
+      if(record && lease.kind==="evaluation"){
+        await finishEvaluation(tx,lease.task,record);
+      }else if (record) {
         const prefix = lease.kind === "chat" ? "turn:" : "report:";
         const key = `${prefix}${new Date(lease.at).toISOString()}:${ticket}`;
         await tx.put(key, record);
@@ -222,6 +232,12 @@ export class IntelligenceArchive {
     }
     if (request.method === "POST") {
       const input = await request.json();
+      if(path==="/evaluation-results"){
+        if(input.id && !/^FA-\d{3}$/.test(input.id))return Response.json({error:"invalid_case"},{status:400});
+        const cursor=(await this.storage.get(evaluationPrefix+"cursor"))??{index:0,step:0};
+        const records=input.id ? [...(await this.storage.list({prefix:evaluationPrefix+input.id+":"})).values()] : undefined;
+        return Response.json({suite:"fa-v1",completed_cases:cursor.index,next_case:nextEvaluation(cursor)?.id??null,records});
+      }
       if (path === "/lookup-prediction") return Response.json(await lookupIssue(this.storage,input));
       if (path === "/update-prediction" || path === "/scheduled-prediction") {
         const target=input?.target;

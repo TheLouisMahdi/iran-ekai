@@ -252,3 +252,26 @@ test("daily forecasts retain independent candidates and alerts log transitions o
   assert.equal((await (await review()).json()).status, "accepted");
   assert.equal((await review()).status, 409);
 });
+
+test("scheduled Persian suite shares quota, isolates private memory and retains ungraded attempts",async t=>{
+  const {scheduledEvaluation}=await import("./evaluation.mjs");
+  const store=new MemoryStorage();
+  await store.put("model-history",[{question:"private context",answer:"private answer"}]);
+  let calls=0;
+  const env=testEnv(async (_model,input)=>{
+    assert.doesNotMatch(JSON.stringify(input.messages),/private context|private answer/);
+    calls++;return returnMessage({content:"نمونهٔ پاسخ"});
+  },store);
+  const namespace=env.INTELLIGENCE.getByName("owner-v1");
+  const ask=async(path,body)=>(await namespace.fetch("https://intelligence.invalid"+path,{method:"POST",body:JSON.stringify(body)})).json();
+  let at=Date.parse("2026-12-02T23:50:00Z");
+  t.mock.method(Date,"now",()=>at);
+  await scheduledEvaluation(env,{},ask,at);await scheduledEvaluation(env,{},ask,at);
+  assert.equal(calls,1);
+  const read=await ask("/evaluation-results",{id:"FA-001"});
+  assert.equal(read.records.length,1);assert.equal(read.records[0].grade,"ungraded");assert.equal(read.next_case,"FA-002");
+  assert.equal((await store.list({prefix:"turn:"})).size,0);
+  assert.equal((await store.get("model-history"))[0].question,"private context");
+  at+=60000;await store.put("quota",{day:"2026-12-02",used:6});await scheduledEvaluation(env,{},ask,at);
+  assert.equal(calls,1);assert.equal((await store.get("quota")).used,6);
+});

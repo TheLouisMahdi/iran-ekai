@@ -6,10 +6,11 @@ import suite from "../research/persian-evaluation.json" with {type:"json"};
 const [caseId,out]=process.argv.slice(2);
 const scenario=suite.cases.find(c=>c.id===caseId);
 const root=fileURLToPath(new URL("../",import.meta.url));
-if(!scenario || !out || !path.isAbsolute(out) || !path.relative(root,out).startsWith(".."+path.sep) ||
+const relative=out?path.relative(root,out):"";
+if(!scenario || !out || !path.isAbsolute(out) || !(path.isAbsolute(relative) || relative.startsWith(".."+path.sep)) ||
    fs.existsSync(out) || !process.env.EKAI_ACCESS_JWT) throw Error("Provide case ID, a new absolute private output path outside the checkout and an authorized Access JWT.");
 const origin="https://iran-ekai-archive-pilot.poimu80.workers.dev";
-const headers={"Cf-Access-Token":process.env.EKAI_ACCESS_JWT,"Cookie":"CF_Authorization="+process.env.EKAI_ACCESS_JWT};
+const headers={"Cookie":"CF_Authorization="+process.env.EKAI_ACCESS_JWT};
 const run={case:caseId,started:new Date().toISOString(),turns:[],grade:"ungraded"};
 async function json(route,options={}){
   const r=await fetch(origin+route,{redirect:"manual",headers:{...headers,...(options.headers??{})},method:options.method,body:options.body,signal:AbortSignal.timeout(125000)});
