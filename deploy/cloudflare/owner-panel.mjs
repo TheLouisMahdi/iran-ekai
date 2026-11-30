@@ -206,6 +206,17 @@ function research(rows) {
 function operations(data) {
   const panel = document.getElementById("ops-status");
   panel.replaceChildren(element("p", t.quota + " " + data.usage.used + "/" + data.usage.limit));
+  if(data.observations?.length){
+    const fa=document.documentElement.lang==="fa";
+    const details=element("details","");
+    details.append(element("summary",fa?"اجرای زمان‌بندی‌شدهٔ پیش‌بینی‌ها (UTC)":"Scheduled forecast checks (UTC)"));
+    for(const day of data.observations){
+      const checks=Object.values(day.checks);
+      const success=checks.filter(c=>c.status==="issued" && c.issue_day===day.day).length;
+      details.append(element("p",day.day+" · "+(fa?"ثبت‌شده ":"observed ")+number.format(checks.length)+"/12 · "+(fa?"با پیش‌بینی روز ":"with current issue ")+number.format(success)));
+    }
+    panel.append(details);
+  }
   if (data.research) panel.append(element("p", t.researchLatest + " · " + data.research.at +
     (data.research.status === "unavailable" ? " · " + t.researchFailed : "")));
   const alerts = data.alerts;

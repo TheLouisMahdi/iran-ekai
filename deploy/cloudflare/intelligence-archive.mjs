@@ -87,6 +87,25 @@ export function profileScenario(profile, annualInflation) {
     guidance: cashFlow <= 0 ? "stabilize_cash_flow" : available < targetBuffer ? "build_liquidity" : "review_goal_scenarios" };
 }
 
+export async function recordScheduledCheck(storage, target, scheduled, result, now) {
+  const slot=new Date(scheduled);
+  if (!Number.isFinite(slot.getTime()) || slot.getTime()>now || now-slot.getTime()>86400000 ||
+      slot.getUTCHours()%6!==0 || ["usd","usdt","gold-18k"][slot.getUTCMinutes()-10]!==target) return;
+  const day=slot.toISOString().slice(0,10);
+  const key="observation:"+day;
+  const label=slot.getUTCHours()+"-"+target;
+  await storage.transaction(async tx=>{
+    const row=await tx.get(key)??{day,checks:{}};
+    if(Object.hasOwn(row.checks,label)) return;
+    row.checks[label]={scheduled_at:slot.toISOString(),observed_at:new Date(now).toISOString(),
+      status:result.status,reason:result.reason??null,issue_day:result.day??null};
+    await tx.put(key,row);
+    const expired=new Date(scheduled-90*86400000).toISOString().slice(0,10);
+    const old=await tx.list({prefix:"observation:",limit:1});
+    for(const [k] of old) if(k<"observation:"+expired)await tx.delete(k);
+  });
+}
+
 export class IntelligenceArchive {
   constructor(state) {
     this.storage = state.storage;
@@ -194,22 +213,24 @@ export class IntelligenceArchive {
       if (path === "/profile") return Response.json(await this.storage.get("profile") ?? null);
       if (path === "/operations") {
         const day = new Date().toISOString().slice(0, 10);
-        const [quota, alerts, reports] = await Promise.all([this.storage.get("quota"), this.storage.get("alerts"),
-          this.storage.list({ prefix: "report:", reverse: true, limit: 1 })]);
+        const [quota, alerts, reports, observations] = await Promise.all([this.storage.get("quota"), this.storage.get("alerts"),
+          this.storage.list({ prefix: "report:", reverse: true, limit: 1 }), this.storage.list({prefix:"observation:",reverse:true,limit:8})]);
         const report = [...reports.values()][0];
-        return Response.json({ usage: { day, used: quota?.day === day ? quota.used : 0, limit: dailyTurns },
+        return Response.json({ observations:[...observations.values()], usage: { day, used: quota?.day === day ? quota.used : 0, limit: dailyTurns },
           research: report ? { at: report.date, status: report.result.status } : null, alerts: alerts ?? null });
       }
     }
     if (request.method === "POST") {
       const input = await request.json();
       if (path === "/lookup-prediction") return Response.json(await lookupIssue(this.storage,input));
-      if (path === "/update-prediction") {
+      if (path === "/update-prediction" || path === "/scheduled-prediction") {
         const target=input?.target;
         if (!targets.includes(target)) return Response.json({error:"unknown_target"},{status:400});
         if (!this.predictionJobs.has(target)) this.predictionJobs.set(target, updatePredictions(this.storage,target)
           .then(response=>response.json()).finally(()=>{this.predictionJobs.delete(target);this.cachedBook=null;}));
-        return Response.json(await this.predictionJobs.get(target));
+        const state=await this.predictionJobs.get(target);
+        if(path==="/scheduled-prediction")await recordScheduledCheck(this.storage,target,input.scheduled_at,state,Date.now());
+        return Response.json(state);
       }
       if (path === "/claim") return Response.json(await this.claim(input));
       if (path === "/finish") return Response.json(await this.finish(input));

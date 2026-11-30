@@ -235,7 +235,7 @@ export default {
       const slot = new Date(controller.scheduledTime);
       if (env.INTELLIGENCE && slot.getUTCHours() % 6 === 0 && slot.getUTCMinutes() >= 10 && slot.getUTCMinutes() <= 12) {
         const target = ["usd","usdt","gold-18k"][slot.getUTCMinutes()-10];
-        const update = await intelligenceRequest(env,"/update-prediction",{target});
+        const update = await intelligenceRequest(env,"/scheduled-prediction",{target,scheduled_at:controller.scheduledTime});
         if (!update.ok) throw Error("prediction_update_failed");
       }
       if (slot.getUTCHours() === 15 && slot.getUTCMinutes() === 45) {

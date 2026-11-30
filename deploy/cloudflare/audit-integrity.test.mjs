@@ -90,3 +90,16 @@ test("issued-tool receipt replaces made-up forecast values even with a valid cit
   assert.equal(r.method,"tool_receipt");assert.match(r.answer,/12,345/);assert.doesNotMatch(r.answer,/88888|99%/);
   assert.equal(r.citations[0].id,"E1");
 });
+
+test("unattended receipts count distinct scheduler slots only",async()=>{
+  const {recordScheduledCheck}=await import("./intelligence-archive.mjs");
+  const map=new Map();
+  const storage={get:k=>map.get(k),put:(k,v)=>map.set(k,v),delete:k=>map.delete(k),list:()=>map,transaction:f=>f(storage)};
+  const at=Date.parse("2026-12-02T06:10:00Z");
+  const state={status:"issued",day:"2026-12-02"};
+  await recordScheduledCheck(storage,"usd",at,state,at+1500);
+  await recordScheduledCheck(storage,"usd",at,state,at+2300);
+  await recordScheduledCheck(storage,"usdt",at,state,at+2300);
+  const checks=[...map.values()][0].checks;
+  assert.equal(Object.keys(checks).length,1);assert.equal(checks["6-usd"].observed_at,new Date(at+1500).toISOString());
+});
