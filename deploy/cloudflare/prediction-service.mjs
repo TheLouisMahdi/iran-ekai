@@ -24,7 +24,7 @@ function barrierDistribution(prices, origin, horizon, target) {
   return ratios.length >= 50 ? { version:barrierVersion, ratios } : null;
 }
 
-async function getHistory(target) {
+export async function getPriceHistory(target) {
   const bytes = await download(historyUrl(target), 1_000_000, 12_000, /^application\/json\b/i);
   const received = Date.now();
   const digest = await sha256(bytes);
@@ -33,7 +33,7 @@ async function getHistory(target) {
 }
 
 async function refreshIssueProbabilities(storage, target, prior, now) {
-  const { received, digest, series } = await getHistory(target);
+  const { received, digest, series } = await getPriceHistory(target);
   const origin = Date.parse(prior.day) / dayMs - 1;
   if (Date.parse(series.generated) < Date.parse(prior.day) || dayLabel(Math.floor(received / dayMs)) !== prior.day) {
     throw Error("stale_vintage");
@@ -125,7 +125,7 @@ export async function updatePredictions(storage,target) {
   if (prior?.day===dayLabel(Math.floor(now/dayMs)) && prior.status==="issued" || prior && now-prior.at<600000) return Response.json(prior);
   let state;
   try {
-    const { received, digest, series } = await getHistory(target);
+    const { received, digest, series } = await getPriceHistory(target);
     const {prices,generated}=series;
     // Score due issues separately, even if the latest feature window has gaps.
     await storage.transaction(async tx=>{
