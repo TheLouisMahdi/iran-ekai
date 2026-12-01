@@ -1,0 +1,376 @@
+{
+  "bookkeeping": {
+    "keywords": [
+      "ثبت سند",
+      "ثبت حسابداری",
+      "بدهکار",
+      "بستانکار",
+      "دفتر کل",
+      "تراز آزمایشی",
+      "journal entry",
+      "bookkeeping",
+      "debit",
+      "credit",
+      "trial balance"
+    ],
+    "title": {
+      "fa": "ثبت دوبل و تراز آزمایشی",
+      "en": "Double-entry and trial balance"
+    },
+    "summary": {
+      "fa": "هر ثبت باید جمع بدهکار و بستانکار برابر داشته باشد. افزایش دارایی و هزینه عموماً بدهکار و افزایش بدهی، حقوق مالکانه و درآمد عموماً بستانکار است. تساوی تراز، ثبت ازدست‌رفته یا ثبت در حساب اشتباه را کشف نمی‌کند.",
+      "en": "Debits and credits must balance. Asset and expense increases are normally debits. Liability, equity and revenue increases are normally credits. A balanced trial balance can still contain omissions and misclassifications."
+    },
+    "sources": [
+      "openstax-adjusting"
+    ]
+  },
+  "accrual": {
+    "keywords": [
+      "ثبت اصلاحی",
+      "تعهدی",
+      "پیش پرداخت",
+      "پیش دریافت",
+      "هزینه معوق",
+      "درآمد تحقق نیافته",
+      "accrual",
+      "prepayment",
+      "adjusting entry",
+      "deferred revenue"
+    ],
+    "title": {
+      "fa": "ثبت‌های تعدیلی و مبنای تعهدی",
+      "en": "Accrual and adjusting entries"
+    },
+    "summary": {
+      "fa": "ماندهٔ پیش‌پرداخت با دریافت منفعت به هزینه منتقل می‌شود. هزینهٔ تحقق‌یافتهٔ پرداخت‌نشده معمولاً هزینه و بدهی ایجاد می‌کند. پیش‌دریافت تا ایفای تعهد معمولاً بدهی است.",
+      "en": "Prepayments become expenses as benefits are used. Incurred unpaid costs generally produce an expense and a liability. Advance receipts generally remain liabilities until the obligation is fulfilled."
+    },
+    "sources": [
+      "openstax-adjusting",
+      "ifrs-15"
+    ]
+  },
+  "statements": {
+    "keywords": [
+      "صورت مالی",
+      "صورتهای مالی",
+      "صورت های مالی",
+      "صورت وضعیت مالی",
+      "ترازنامه",
+      "سود و زیان",
+      "حقوق مالکانه",
+      "balance sheet",
+      "financial statements",
+      "income statement",
+      "equity"
+    ],
+    "title": {
+      "fa": "صورت‌های مالی و معادلهٔ حسابداری",
+      "en": "Financial statements and accounting equation"
+    },
+    "summary": {
+      "fa": "دارایی‌ها برابر بدهی‌ها به‌اضافهٔ حقوق مالکانه است. صورت وضعیت مالی در یک تاریخ تهیه می‌شود. صورت سود و زیان و صورت جریان نقد دوره‌ای هستند. مقایسه مستلزم دوره، مبنا و واحد یکسان است. استاندارد ارائه به دورهٔ گزارشگری و چارچوب بستگی دارد.",
+      "en": "Assets equal liabilities plus equity. Financial position is measured at a date. Profit and cash flows cover a period. Compare like periods, currency and basis. Presentation requirements depend on the framework and reporting period."
+    },
+    "sources": [
+      "ifrs-ias1",
+      "ifrs-18",
+      "iran-standard-1-copy"
+    ]
+  },
+  "cash_flow": {
+    "keywords": [
+      "جریان نقد",
+      "صورت جریان وجوه نقد",
+      "جریان وجوه نقد",
+      "نقدی عملیاتی",
+      "cash flow",
+      "operating cash",
+      "cashflow"
+    ],
+    "title": {
+      "fa": "جریان نقد و طبقه‌بندی آن",
+      "en": "Cash flows and classification"
+    },
+    "summary": {
+      "fa": "جریان‌های نقدی در دسته‌های عملیاتی، سرمایه‌گذاری و تأمین مالی گزارش می‌شوند. در روش غیرمستقیم، سود با اقلام غیرنقدی و تغییرات مرتبط سرمایهٔ در گردش تعدیل می‌شود. جزئیات طبقه‌بندی به چارچوب و دوره بستگی دارد.",
+      "en": "Cash flows are classified as operating, investing or financing. The indirect method adjusts profit for noncash items and relevant working-capital movements. Classification details depend on the framework and period."
+    },
+    "sources": [
+      "ifrs-ias7",
+      "iran-standard-2-copy"
+    ]
+  },
+  "inventory": {
+    "keywords": [
+      "بهای تمام شده",
+      "بهای فروش رفته",
+      "موجودی کالا",
+      "مواد و کالا",
+      "میانگین موزون",
+      "فایفو",
+      "fifo",
+      "inventory",
+      "cogs",
+      "net realizable"
+    ],
+    "title": {
+      "fa": "موجودی کالا و بهای تمام‌شده",
+      "en": "Inventory and cost of sales"
+    },
+    "summary": {
+      "fa": "در سیستم ادواری ساده، بهای کالای فروش‌رفته از موجودی اول دوره بعلاوهٔ خرید خالص منهای موجودی آخر دوره به‌دست می‌آید. در IFRS موجودی بر مبنای کمترینِ بهای تمام‌شده و خالص ارزش فروش اندازه‌گیری می‌شود. نسخهٔ بازنشرشدهٔ استاندارد ایران شمارهٔ ۸ برای تطبیق با متن معتبر دوره بررسی شود.",
+      "en": "In a simple periodic system, cost of goods sold equals opening inventory plus net purchases less closing inventory. Under IFRS, measure inventory at the lower of cost and net realisable value. Check the applicable edition of Iranian Accounting Standard 8 for local reporting."
+    },
+    "sources": [
+      "ifrs-ias2",
+      "iran-standard-8-copy"
+    ]
+  },
+  "depreciation": {
+    "keywords": [
+      "استهلاک",
+      "ارزش اسقاط",
+      "ارزش دفتری",
+      "دارایی ثابت",
+      "عمر مفید",
+      "depreciation",
+      "useful life",
+      "carrying amount",
+      "residual value"
+    ],
+    "title": {
+      "fa": "استهلاک و ارزش دفتری دارایی",
+      "en": "Depreciation and carrying amount"
+    },
+    "summary": {
+      "fa": "در روش خط مستقیم، بهای دارایی منهای ارزش باقیمانده بر عمر مفید تقسیم می‌شود. استهلاک حسابداری با پذیرش مالیاتی یکسان فرض نمی‌شود. برای میان‌دوره، تاریخ آماده‌به‌کار و سیاست تسهیم لازم است.",
+      "en": "Straight-line expense is cost less residual value divided by useful life. Accounting and tax depreciation can differ. Partial periods depend on the available-for-use date and proration policy."
+    },
+    "sources": [
+      "ifrs-ias16",
+      "openstax-adjusting",
+      "iran-standard-11-copy"
+    ]
+  },
+  "revenue": {
+    "keywords": [
+      "شناخت درآمد",
+      "تعهد عملکردی",
+      "درآمد قرارداد",
+      "revenue recognition",
+      "performance obligation",
+      "ifrs 15"
+    ],
+    "title": {
+      "fa": "شناخت درآمد قرارداد مشتری",
+      "en": "Revenue from customer contracts"
+    },
+    "summary": {
+      "fa": "در IFRS 15 باید تعهدات عملکردی، قیمت معامله، تخصیص قیمت و زمان ایفای تعهد مشخص شوند. زمان وصول وجه به‌تنهایی زمان شناسایی درآمد را تعیین نمی‌کند.",
+      "en": "IFRS 15 requires identifying performance obligations, determining and allocating the transaction price, and recognising revenue when or as performance obligations are satisfied. The cash receipt date alone does not determine recognition."
+    },
+    "sources": [
+      "ifrs-15",
+      "iran-standard-43-copy"
+    ]
+  },
+  "margin": {
+    "keywords": [
+      "حاشیه سود",
+      "سود ناخالص",
+      "حاشیه ناخالص",
+      "سود خالص",
+      "gross margin",
+      "gross profit",
+      "net margin",
+      "profit margin"
+    ],
+    "title": {
+      "fa": "سود و حاشیهٔ سود",
+      "en": "Profit and margins"
+    },
+    "summary": {
+      "fa": "سود ناخالص برابر فروش خالص منهای بهای کالای فروش‌رفته است. حاشیهٔ سود ناخالص، نسبت این سود به فروش خالص است. حاشیهٔ سود خالص از سود خالص پس از هزینه‌ها استفاده می‌کند. حاشیه سود با درصد اضافه‌شده بر بهای خرید فرق دارد.",
+      "en": "Gross profit is net sales less cost of goods sold. Gross margin divides gross profit by net sales. Net margin uses net income. Markup uses cost as its denominator."
+    },
+    "sources": [
+      "openstax-margins"
+    ]
+  },
+  "ratios": {
+    "keywords": [
+      "نسبت جاری",
+      "نسبت آنی",
+      "نسبت مالی",
+      "سرمایه در گردش",
+      "نسبت بدهی",
+      "current ratio",
+      "quick ratio",
+      "working capital",
+      "financial ratio",
+      "debt ratio"
+    ],
+    "title": {
+      "fa": "نسبت‌های مالی و نقدینگی",
+      "en": "Financial ratios and liquidity"
+    },
+    "summary": {
+      "fa": "نسبت جاری دارایی جاری تقسیم بر بدهی جاری است. برای نسبت آنی، اقلام سریع‌النقد مانند وجه نقد و مطالبات کوتاه‌مدت را مشخص کنید. تفاوت نسبت‌ها را در کنار کیفیت دارایی، صنعت و سررسید بدهی تحلیل کنید.",
+      "en": "Current ratio is current assets divided by current liabilities. Define quick assets explicitly, commonly cash and short-term receivables. Interpret ratios with asset quality, industry context and maturities."
+    },
+    "sources": [
+      "openstax-liquidity"
+    ]
+  },
+  "break_even": {
+    "keywords": [
+      "سر به سر",
+      "سربه سر",
+      "نقطه تعادل",
+      "حاشیه مشارکت",
+      "هزینه متغیر",
+      "break-even",
+      "break even",
+      "contribution margin",
+      "variable cost"
+    ],
+    "title": {
+      "fa": "نقطهٔ سربه‌سر و حاشیهٔ مشارکت",
+      "en": "Break-even and contribution margin"
+    },
+    "summary": {
+      "fa": "در مدل تک‌محصول، حاشیهٔ مشارکت هر واحد برابر قیمت فروش منهای هزینهٔ متغیر هر واحد است. هزینه ثابت تقسیم بر حاشیه مشارکت مثبت و گرد به بالا، حداقل تعداد واحد لازم است. این نتیجه به ثابت ماندن قیمت و هزینه‌ها در محدودهٔ تحلیل وابسته است.",
+      "en": "For a single product, unit contribution is unit price less unit variable cost. Divide fixed costs by positive unit contribution and round up for minimum whole units. The calculation assumes linear costs and prices over the relevant range."
+    },
+    "sources": [
+      "openstax-managerial"
+    ]
+  },
+  "loans": {
+    "keywords": [
+      "وام",
+      "قسط",
+      "اقساط",
+      "نرخ موثر",
+      "بهره وام",
+      "amortization",
+      "loan payment",
+      "installment",
+      "effective rate"
+    ],
+    "title": {
+      "fa": "اقساط، نرخ و هزینهٔ وام",
+      "en": "Loans, instalments and rates"
+    },
+    "summary": {
+      "fa": "مدل وام اقساط مساوی، نرخ هر دوره را با تعداد اقساط هم‌واحد می‌کند. کارمزد، بیمه، دورهٔ تنفس و جریمه می‌توانند هزینهٔ واقعی را تغییر دهند. برای مقایسه، جریان نقد واقعی دریافتی و پرداختی لازم است.",
+      "en": "Level-payment amortisation aligns the rate per period with the number of payments. Fees, insurance, grace periods and penalties can change effective cost. Compare cash actually received and paid."
+    },
+    "sources": [
+      "openstax-loans",
+      "investor-calculators"
+    ]
+  },
+  "valuation": {
+    "keywords": [
+      "ارزش فعلی",
+      "ارزش آتی",
+      "بهره مرکب",
+      "ارزش زمانی پول",
+      "ارزش فعلی خالص",
+      "compound interest",
+      "present value",
+      "future value",
+      "discount rate",
+      "npv"
+    ],
+    "title": {
+      "fa": "ارزش زمانی پول و ارزیابی سرمایه‌گذاری",
+      "en": "Time value of money and investment appraisal"
+    },
+    "summary": {
+      "fa": "ارزش آتی یک مبلغ با بهرهٔ مرکب از نرخ هر دوره و تعداد دوره استفاده می‌کند. ارزش فعلی خالص جمع جریان‌های نقد تنزیل‌شده با لحاظ سرمایه‌گذاری اولیه است. واحد تورمی و زمان‌بندی جریان‌ها باید با نرخ تنزیل سازگار باشد.",
+      "en": "Compound growth uses the periodic rate and the number of periods. Net present value sums discounted cash flows including the initial investment. Inflation basis and cash flow timing must match the discount rate."
+    },
+    "sources": [
+      "openstax-tvm",
+      "openstax-npv"
+    ]
+  },
+  "budget": {
+    "keywords": [
+      "بودجه شخصی",
+      "بودجه بندی",
+      "پس انداز",
+      "توان بازپرداخت",
+      "صندوق اضطراری",
+      "درآمد و مخارج",
+      "سهم بدهی",
+      "personal budget",
+      "emergency fund",
+      "savings goal",
+      "debt payoff"
+    ],
+    "title": {
+      "fa": "بودجه، بدهی و ذخیرهٔ اضطراری",
+      "en": "Budget, debt and emergency savings"
+    },
+    "summary": {
+      "fa": "درآمد قابل‌خرج، هزینه‌های ضروری، اقساط و پس‌انداز را با یک دورهٔ زمانی مشترک ثبت کنید. ذخیرهٔ اضطراری به مخارج ضروری و پایداری درآمد وابسته است. یک سناریو می‌تواند لزوم نقدشوندگی و کسری وجه را نشان دهد.",
+      "en": "Track spendable income, essentials, debt service and savings on a common time basis. Emergency reserves depend on essential expenses and income stability. Scenario analysis can reveal shortfalls and liquidity needs."
+    },
+    "sources": [
+      "cfpb-toolkit"
+    ]
+  },
+  "risk": {
+    "keywords": [
+      "ریسک پذیری",
+      "تحمل ریسک",
+      "تخصیص دارایی",
+      "تنوع بخشی",
+      "پرتفوی",
+      "سبد سرمایه",
+      "asset allocation",
+      "diversification",
+      "risk tolerance",
+      "portfolio"
+    ],
+    "title": {
+      "fa": "هدف، ریسک و تنوع‌بخشی",
+      "en": "Goals, risk and diversification"
+    },
+    "summary": {
+      "fa": "برای بررسی سبد، هدف، افق زمانی، نقدشوندگی لازم و توان تحمل زیان را مشخص کنید. همبستگی و تمرکز واقعی اهمیت دارد. درصد تخصیص بدون این ورودی‌ها یا بدون فرض صریح دربارهٔ سناریو مبنای کافی ندارد.",
+      "en": "Portfolio analysis starts with goals, horizon, liquidity needs and capacity for loss. Assess underlying concentration and correlation. Allocation percentages require explicit assumptions and adequate context."
+    },
+    "sources": [
+      "investor-allocation"
+    ]
+  },
+  "iran_reporting": {
+    "keywords": [
+      "استاندارد ایران",
+      "استاندارد سازمان حسابرسی",
+      "استاندارد حسابداری ایران",
+      "استانداردهای ایران",
+      "استانداردهای حسابداری ایران",
+      "iranian accounting standard",
+      "iran reporting"
+    ],
+    "title": {
+      "fa": "چارچوب گزارشگری ایران",
+      "en": "Iranian reporting framework"
+    },
+    "summary": {
+      "fa": "شماره و عنوان استاندارد، تاریخ اجرا و نوع واحد گزارشگر را روشن کنید. نسخه‌های بازنشر ممکن است قدیمی باشند. نرخ مالیات، معافیت و تکالیف جاری را باید از متن رسمیِ همان سال و نوع مؤدی احراز کرد.",
+      "en": "Identify the standard, effective date and type of reporting entity. Republished editions can be obsolete. Use the applicable official publication for tax, exemptions and current obligations."
+    },
+    "sources": [
+      "iran-republished-index",
+      "iran-standard-8-copy"
+    ]
+  }
+}

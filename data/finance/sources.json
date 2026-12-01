@@ -1,0 +1,297 @@
+{
+  "openstax-adjusting": {
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/4-2-discuss-the-adjustment-process-and-illustrate-common-types-of-adjusting-entries",
+    "name": "OpenStax · Adjusting entries",
+    "scope": "education"
+  },
+  "openstax-loans": {
+    "url": "https://openstax.org/books/principles-finance/pages/8-3-loan-amortization",
+    "name": "OpenStax · Loan amortization",
+    "scope": "education"
+  },
+  "openstax-managerial": {
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+    "name": "OpenStax · Break-even in units and dollars",
+    "scope": "education"
+  },
+  "ifrs-ias1": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
+    "name": "IFRS Foundation · IAS 1",
+    "scope": "ifrs"
+  },
+  "ifrs-ias2": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+    "name": "IFRS Foundation · IAS 2",
+    "scope": "ifrs"
+  },
+  "ifrs-ias7": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+    "name": "IFRS Foundation · IAS 7",
+    "scope": "ifrs"
+  },
+  "ifrs-ias16": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+    "name": "IFRS Foundation · IAS 16",
+    "scope": "ifrs"
+  },
+  "ifrs-15": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+    "name": "IFRS Foundation · IFRS 15",
+    "scope": "ifrs"
+  },
+  "ifrs-18": {
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+    "name": "IFRS Foundation · IFRS 18",
+    "scope": "ifrs"
+  },
+  "iran-standard-8-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/8.pdf",
+    "name": "استاندارد حسابداری شماره 8 - حسابداري‌ موجودي‌ مواد و کالا · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-republished-index": {
+    "name": "فهرست نسخه‌های بازنشرشدهٔ استانداردهای حسابداری ایران",
+    "url": "https://hesabgaranpishtaz.ir/accounting-standards-of-iran/",
+    "scope": "iran_republication"
+  },
+  "cfpb-toolkit": {
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_financial-empowerment_toolkit.pdf",
+    "name": "CFPB · Your Money, Your Goals",
+    "scope": "education"
+  },
+  "investor-allocation": {
+    "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+    "name": "SEC Investor.gov · Asset allocation",
+    "scope": "education"
+  },
+  "investor-calculators": {
+    "url": "https://www.investor.gov/use-financial-tools-and-calculators",
+    "name": "SEC Investor.gov · Financial calculators",
+    "scope": "education"
+  },
+  "openstax-liquidity": {
+    "url": "https://openstax.org/books/principles-finance/pages/6-3-liquidity-ratios",
+    "name": "OpenStax · Liquidity ratios",
+    "scope": "education"
+  },
+  "openstax-margins": {
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/6-1-compare-and-contrast-merchandising-versus-service-activities-and-transactions",
+    "name": "OpenStax · Merchandising income and cost of goods sold",
+    "scope": "education"
+  },
+  "openstax-tvm": {
+    "url": "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+    "name": "OpenStax · Time value of money",
+    "scope": "education"
+  },
+  "openstax-npv": {
+    "url": "https://openstax.org/books/principles-finance/pages/16-2-net-present-value-npv-method",
+    "name": "OpenStax · Net present value",
+    "scope": "education"
+  },
+  "iran-standard-1-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/1.pdf",
+    "name": "استاندارد حسابداری شماره 1 - ارائه صورت های مالی · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-2-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/2.pdf",
+    "name": "استاندارد حسابداری شماره 2 - صورت جریان های نقدی · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-3-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/3-1.pdf",
+    "name": "استاندارد حسابداری شماره 3 - درآمد عملياتي · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-4-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/4.pdf",
+    "name": "استاندارد حسابداری شماره 4 - ذخاير، بدهي هاي احتمالي و دارايي هاي احتمالي · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-5-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/5.pdf",
+    "name": "استاندارد حسابداری شماره 5 - رویدادهای بعد از تاریخ ترازنامه · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-6-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/6.pdf",
+    "name": "استاندارد حسابداری شماره 6 - گزارش‌ عملکرد مالی · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-9-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/9.pdf",
+    "name": "استاندارد حسابداری شماره 9 - حسابداري‌ پيمان هاي‌ بلندمدت · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-10-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/10.pdf",
+    "name": "استاندارد حسابداری شماره 10 - حسابداري‌ كمك هاي‌ بلاعوض‌ دولت‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-11-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/11.pdf",
+    "name": "استاندارد حسابداری شماره 11 - دارايي هاي ثابت مشهود · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-12-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/12.pdf",
+    "name": "استاندارد حسابداری شماره 12 - افشاي اطلاعات اشخاص وابسته · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-13-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/13-1.pdf",
+    "name": "استاندارد حسابداری شماره 13 - حسابداري‌ مخارج‌ تأمين‌ مالي‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-14-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/14.pdf",
+    "name": "استاندارد حسابداری شماره 14 - نحوه‌ ارائه‌ دارایی های‌ جاری‌ و بدهی های‌ جاری‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-15-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/15.pdf",
+    "name": "استاندارد حسابداری شماره 15 - حسابداری سرمایه‌گذاری ها · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-16-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/16.pdf",
+    "name": "استاندارد حسابداری شماره 16 - آثار تغییر در نرخ ارز · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-17-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/17.pdf",
+    "name": "استاندارد حسابداری شماره 17 - دارايي هاي نامشهود · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-18-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/18.pdf",
+    "name": "استاندارد حسابداری شماره 18 - صورت های مالی جداگانه · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-19-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/19.pdf",
+    "name": "استاندارد حسابداری شماره 19 - ترکیب های تجاری · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-20-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/20.pdf",
+    "name": "استاندارد حسابداری شماره 20 - سرمايه‌گذاري در واحدهاي تجاري وابسته · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-21-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/21.pdf",
+    "name": "استاندارد حسابداری شماره 21 - حسابداری‌ اجاره‌ها · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-22-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/22.pdf",
+    "name": "استاندارد حسابداری شماره 22 - گزارشگری مالی میان‌دوره‌ای · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-23-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/23.pdf",
+    "name": "استاندارد حسابداری شماره 23 - حسابداری‌ مشارکت های‌ خاص‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-24-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/24.pdf",
+    "name": "استاندارد حسابداری شماره 24 - گزارشگري‌ مالي‌ واحدهاي‌ تجاري‌ در مرحله‌ قبل از بهره‌برداري‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-25-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/25.pdf",
+    "name": "استاندارد حسابداری شماره 25 - گزارشگري‌ بر حسب‌ قسمت هاي‌ مختلف‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-26-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/26.pdf",
+    "name": "استاندارد حسابداری شماره 26 - فعاليت هاي‌ كشاورزي‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-27-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/27.pdf",
+    "name": "استاندارد حسابداری شماره 27 - طرح هاي‌ مزاياي‌ بازنشستگي‌ · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-28-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/28.pdf",
+    "name": "استاندارد حسابداری شماره 28 - فعاليت هاى بيمه عمومى · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-29-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/29.pdf",
+    "name": "استاندارد حسابداری شماره 29 - فعاليت هاي ساخت املاک · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-30-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/30.pdf",
+    "name": "استاندارد حسابداری شماره 30 - سود هر سهم · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-31-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/31.pdf",
+    "name": "استاندارد حسابداری شماره 31 - دارايي هاي غيرجاري نگهداري شده براي فروش و عمليات متوقف شده · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-32-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/32.pdf",
+    "name": "استاندارد حسابداری شماره 32 - کاهش‌ ارزش‌ دارایی ها · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-33-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/33.pdf",
+    "name": "استاندارد حسابداری شماره 33 - مزایای بازنشستگی کارکنان · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-34-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/34.pdf",
+    "name": "استاندارد حسابداری شماره 34 - رویه‌های حسابداری، تغییر در برآوردهای حسابداری و اشتباهات · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-35-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/35.pdf",
+    "name": "استاندارد حسابداری شماره 35 - مالیات بر درآمد · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-36-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/36.pdf",
+    "name": "استاندارد حسابداری شماره 36 - ابزارهای مالی: ارائه · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-37-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/37.pdf",
+    "name": "استاندارد حسابداری شماره 37 - ابزارهای مالی: افشا · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-38-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/38.pdf",
+    "name": "استاندارد حسابداری شماره 38 - ترکیب های تجاری · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-39-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/39.pdf",
+    "name": "استاندارد حسابداری شماره 39 - صورت های مالی تلفیقی · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-40-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/40.pdf",
+    "name": "استاندارد حسابداری شماره 40 - مشارکت ها · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-41-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/41.pdf",
+    "name": "استاندارد حسابداری شماره 41 - افشای منافع در واحدهای تجاری دیگر · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-42-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/42.pdf",
+    "name": "استاندارد حسابداری شماره 42 - اندازه‌گیری ارزش منصفانه · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  },
+  "iran-standard-43-copy": {
+    "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/43.pdf",
+    "name": "استاندارد حسابداری شماره 43 - درآمد عملیاتی حاصل از قرارداد با مشتریان · نسخهٔ بازنشرشده",
+    "scope": "iran_republication"
+  }
+}

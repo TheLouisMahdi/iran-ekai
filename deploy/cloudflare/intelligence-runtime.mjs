@@ -1,3 +1,4 @@
+import { preciseFinanceAnswer } from "./finance-chat.mjs";
 import { historicalValueAnswer } from "./historical-value.mjs";
 import { forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
 import { answerQuestion } from "./assistant.mjs";
@@ -21,7 +22,8 @@ async function archiveJson(env, path, payload) {
 }
 
 export async function answerWithIntelligence(env, question, sources, { useModel, search, recent = [], savedTopic = null }) {
-  const structured = async history => await historicalValueAnswer(question.question, question.lang, sources) ??
+  const structured = async history => preciseFinanceAnswer(question.question, question.lang) ??
+    await historicalValueAnswer(question.question, question.lang, sources) ??
     forecastAnswer(question.question, question.lang, sources, history, question.context, savedTopic);
   const topic = history => conversationTopic(question.question, history, question.context, savedTopic);
   const fallback = async reason => ({ ...((await structured(recent)) ?? await answerQuestion(question, sources)),
