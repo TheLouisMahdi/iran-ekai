@@ -1,3 +1,7 @@
+import { iranTaxReference, iranTaxTopics } from "./iran-tax.mjs";
+import { equityContext, equityWindows } from "./equity-market.mjs";
+import { financeEvidence, financeTopics, financialReferences } from "./finance-knowledge.mjs";
+import { calculateFinance, financeInputNames, financeOperations } from "./finance-calculations.mjs";
 import { indicativeTether } from "./prediction-context.mjs";
 import { selectPrediction, compactPrediction } from "./prediction-service.mjs";
 import { conditionalPurchasingPower } from "./prediction-core.mjs";
@@ -83,6 +87,26 @@ export function createTools(sources, now, evidence = []) {
         const value = calculate(operation, a, b);
         return result({ operation, a, b, formula: formulas[operation], value });
       }),
+    finance_reference: tool("finance_reference",
+      "Look up bilingual, cited accounting and personal finance notes. Use auto and a short topic phrase without personal identifiers, or specify a topic. Educational material and IFRS are not current Iranian tax authority.",
+      { topic:{type:"string",enum:["auto", ...financeTopics]}, query:{type:"string"}, lang:{type:"string",enum:["fa","en"]} },
+      async args => financialReferences(args)),
+    finance_calculation: tool("finance_calculation",
+      "Exact finance calculation from supplied inputs in one currency. Operations and input keys: gross_margin(sales,cogs); net_margin(sales,net_income); inventory_cogs(opening,purchases,closing); straight_line(cost,residual,life in years); current_ratio(assets,liabilities); quick_ratio(quick_assets,liabilities); break_even(fixed,price,variable per unit); loan_payment(principal,nominal_annual_percent,payments_per_year,periods); compound_value(principal,periodic_percent,periods); net_present_value(cash_flows from t=0,periodic_percent); liquidity_budget(monthly income,essentials,debt,liquid_savings); equity(assets,liabilities). Ask for missing or ambiguous inputs and never guess the currency or timing. IRT is toman and IRR is rial.",
+      { operation:{type:"string",enum:financeOperations}, currency:{type:"string"},
+        inputs:{type:"object",additionalProperties:false,properties:Object.fromEntries(financeInputNames.map(name =>
+          [name,name==="cash_flows" ? {type:"array",items:num} : num]))} },
+      async args => {
+        const calculation = calculateFinance(args);
+        return result(calculation, financeEvidence([calculation.topic]));
+      }),
+    iran_tax_reference: tool("iran_tax_reference",
+      "Read the reviewed Iranian legal record for general VAT, Article 101 exemption or VAT on immovable property. Use a Solar Hijri year or zero for the current Iranian year. Do not apply a tax result to the user without classifying the transaction or taxpayer.",
+      { topic:{type:"string",enum:iranTaxTopics}, year:{type:"integer"}, lang:{type:"string",enum:["fa","en"]} },
+      async args => iranTaxReference(args,now)),
+    equity_context: tool("equity_context",
+      "Compare the dated Tehran index close and indicative USD/toman average using matched dates. The change adjusted by USD is descriptive. It does not estimate a causal coefficient or a single stock.",
+      { days:{type:"integer",enum:equityWindows} }, async args => equityContext(args,now,sources)),
     market_quote: tool("market_quote", "Read one current market estimate with its source, clock, unit and freshness.",
       { series }, async ({ series: id }) => {
         if (!Object.hasOwn(instruments, id)) throw new Error("unknown_instrument");

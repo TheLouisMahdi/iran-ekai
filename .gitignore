@@ -14,3 +14,4 @@ node_modules/
 *.zip
 *.gguf
 *.local.md
+/data/finance/snapshots/

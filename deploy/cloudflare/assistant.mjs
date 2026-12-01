@@ -1,3 +1,4 @@
+import { financeReferenceAnswer } from "./finance-knowledge.mjs";
 import events from "../../data/phase02/iran-events.json" with { type: "json" };
 import { instruments, tehranDay } from "./market-quotes.mjs";
 import { normalize } from "./persian.mjs";
@@ -209,6 +210,10 @@ export const isTradingStatusQuestion = question => route(question).type === "sus
 export async function answerQuestion(question, sources) {
   const { lang } = question;
   const intent = route(question);
+  if (["events", "unsupported"].includes(intent.type)) {
+    const finance = financeReferenceAnswer(question.question, lang);
+    if (finance) return finance;
+  }
   switch (intent.type) {
     case "quotes": return marketAnswer(intent, lang, sources.market);
     case "cpi": return inflationAnswer(lang, sources.official);

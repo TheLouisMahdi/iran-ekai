@@ -1,3 +1,6 @@
+import { iranTaxAnswer } from "./iran-tax.mjs";
+import { equityAnswer } from "./equity-market.mjs";
+import { preciseFinanceAnswer } from "./finance-chat.mjs";
 import { historicalValueAnswer } from "./historical-value.mjs";
 import { currentPrediction, forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
 import { targets } from "./prediction-core.mjs";
@@ -118,7 +121,8 @@ export default {
 
     const sources = { market, official: async () => ({ latest: official }), history: async () => [],
       prediction: (target, horizon, threshold) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon, threshold) };
-    const direct = await historicalValueAnswer(question.question, question.lang, sources) ?? await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context);
+    const direct = iranTaxAnswer(question.question, question.lang) ?? preciseFinanceAnswer(question.question, question.lang) ?? await historicalValueAnswer(question.question, question.lang, sources) ?? await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context) ??
+      await equityAnswer(question.question, question.lang, new Date(), sources);
     const forecast_context = conversationTopic(question.question, history, question.context, payload.forecast_context);
     if (direct) return json({ ...direct, forecast_context });
     if (isTradingStatusQuestion(question)) return json({ ...await answerQuestion(question, sources), forecast_context });
