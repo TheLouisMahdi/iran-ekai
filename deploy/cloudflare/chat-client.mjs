@@ -134,7 +134,7 @@ function message(role, body, label) {
 
 function showAnswer(result) {
   if (typeof result?.answer !== "string") return;
-  const bubble = message("assistant", result.answer, ["deterministic_evidence","tool_receipt"].includes(result.method)
+  const bubble = message("assistant", result.answer, ["deterministic_evidence","tool_receipt","economic_calculation"].includes(result.method)
     ? text("پاسخ داده‌ای", "Data answer") : result.method === "forecast_analysis"
       ? text("تحلیل پیش‌بینی", "Forecast analysis") : text("دستیار", "Assistant"));
   if (result.status === "unverified" && !result.calculation_verified && !result.trace?.some(step => step.name === "calculator" && step.status === "ok")) {

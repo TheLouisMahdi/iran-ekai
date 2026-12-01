@@ -140,7 +140,7 @@ export class IntelligenceArchive {
     await tx.put("turn:" + at + ":" + id, record);
     const entries = [...(await tx.list({ prefix:"turn:", reverse:true, limit:61 })).keys()];
     if (entries.length > 60) await tx.delete(entries.slice(60));
-    if (["llm", "tool_receipt", "forecast_analysis"].includes(record.result.method)) {
+    if (["llm", "tool_receipt", "forecast_analysis", "economic_calculation"].includes(record.result.method)) {
       const history = await tx.get("model-history") ?? [];
       await tx.put("model-history", [...history, { question:record.question, answer:record.result.answer }].slice(-4));
     }
@@ -255,7 +255,7 @@ export class IntelligenceArchive {
         return Response.json(state);
       }
       if (path === "/save-forecast-turn") {
-        if (input?.result?.method !== "forecast_analysis" || typeof input.question !== "string" ||
+        if (!["forecast_analysis", "economic_calculation"].includes(input?.result?.method) || typeof input.question !== "string" ||
             typeof input.result.answer !== "string") return Response.json({ status:"invalid" }, { status:400 });
         const date = new Date().toISOString();
         await this.storage.transaction(tx => this.storeChatTurn(tx, { ...input, date }, date, crypto.randomUUID()));
