@@ -293,5 +293,15 @@
     "url": "https://hesabgaranpishtaz.ir/wp-content/uploads/2023/12/43.pdf",
     "name": "استاندارد حسابداری شماره 43 - درآمد عملیاتی حاصل از قرارداد با مشتریان · نسخهٔ بازنشرشده",
     "scope": "iran_republication"
+  },
+  "iran-tax-1405": {
+    "url": "https://taxiniran.com/wp-content/uploads/2026/09/%D8%A8%D8%AE%D8%B4%D9%86%D8%A7%D9%85%D9%87-%D8%A7%D8%AD%DA%A9%D8%A7%D9%85-%D9%85%D8%A7%D9%84%DB%8C%D8%A7%D8%AA%DB%8C-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A8%D9%88%D8%AF%D8%AC%D9%87-%D8%B3%D8%A7%D9%84-%DB%B1%DB%B4%DB%B0%DB%B5-%DA%A9%D9%84-%DA%A9%D8%B4%D9%88%D8%B1.pdf",
+    "name": "سازمان امور مالیاتی کشور · ابلاغ احکام مالیاتی بودجهٔ ۱۴۰۵ · نسخهٔ بازنشرشده",
+    "scope": "iran_official_republication"
+  },
+  "iran-vat-law": {
+    "url": "https://dadyar.org/library/laws/value-added-tax-law-1400",
+    "name": "قانون مالیات بر ارزش افزودهٔ مصوب ۱۴۰۰ · بازنشر متن قانون",
+    "scope": "iran_law_republication"
   }
 }

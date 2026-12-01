@@ -1,3 +1,4 @@
+import { equityAnswer } from "./equity-market.mjs";
 import { parseBarrier } from "./chat-barrier.mjs";
 import { barrierHorizons, barrierProbability, barrierVersion } from "./barrier-model.mjs";
 import barrierValidation from "./barrier-validation.json" with {type:"json"};
@@ -156,6 +157,8 @@ export async function forecastAnswer(question, lang, sources, history = [], cont
         "There is no validated price model for this horizon. Sustained FX supply can ease near-term depreciation pressure. Its persistence depends on monetary growth and inflation differentials. Provide an amount and assumed inflation rate to calculate a purchasing-power scenario.") };
   }
 
+  const equity = !intent.barrier && /بورس|شاخص کل|\btedpix\b/u.test(text)
+    ? equityAnswer(question, lang, new Date(), sources).catch(()=>null) : null;
   const quotes = intent.barrier ? null : Promise.resolve().then(() => sources.market()).catch(() => null);
   const records = await Promise.all(intent.assets.map(async target => {
     try { return await sources.prediction(target, intent.horizon, intent.barrier?.threshold ?? null); }
@@ -229,5 +232,10 @@ export async function forecastAnswer(question, lang, sources, history = [], cont
       t("تغییر دسترسی به معاملات، روش منبع یا رژیم بازار می‌تواند برآورد را نامعتبر کند.", "Changes in trading access, source methodology or market regime can invalidate this estimate."),
       t("شناسهٔ ثبت: ", "Recorded issue: ") + row.id.split(":").slice(0, 3).join(":")].filter(Boolean).join("\n\n");
   });
+  const otherMarket = await equity;
+  if (otherMarket?.citations.length) {
+    for (const source of otherMarket.citations) citations.set(source.url,source);
+    sections.push(otherMarket.answer);
+  }
   return { ...base, status: successful === records.length ? "answered" : "partial", answer:sections.join("\n\n"), citations:[...citations.values()] };
 }

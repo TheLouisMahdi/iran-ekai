@@ -1,0 +1,30 @@
+{
+  "verified_on": "2026-12-01",
+  "year": 1405,
+  "general_vat": {
+    "article": 7,
+    "budget_row": "1-6-3",
+    "base_percent": 9,
+    "surcharge_percentage_points": 1,
+    "rate_percent": 10,
+    "sources": [
+      "iran-tax-1405",
+      "iran-vat-law"
+    ]
+  },
+  "business_income_exemption": {
+    "article": 101,
+    "budget_row": "1-5-2",
+    "annual_taxable_income_cap_irt": 280000000,
+    "sources": [
+      "iran-tax-1405"
+    ]
+  },
+  "immovable_property_vat": {
+    "article": 9,
+    "paragraph": "الف، جزء ۱۰",
+    "sources": [
+      "iran-vat-law"
+    ]
+  }
+}

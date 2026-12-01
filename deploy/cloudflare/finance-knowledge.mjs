@@ -6,12 +6,14 @@ const iranGuide = { 1:"statements", 2:"cash_flow", 8:"inventory", 11:"depreciati
 
 export const financeTopics = Object.keys(topics);
 
-export function financeEvidence(ids) {
-  return [...new Set(ids.flatMap(id => topics[id]?.sources ?? []))].map(id => {
+export function financeSourceEvidence(ids) {
+  return [...new Set(ids)].map(id => {
     const { name, url, scope } = sources[id];
     return { name, url, kind:scope };
   });
 }
+
+export const financeEvidence = ids => financeSourceEvidence(ids.flatMap(id => topics[id]?.sources ?? []));
 
 export function financialReferences({ topic, query, lang }) {
   if (!["en", "fa"].includes(lang) || typeof query !== "string" || query.length > 420) {

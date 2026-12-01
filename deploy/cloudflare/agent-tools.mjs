@@ -1,3 +1,5 @@
+import { iranTaxReference, iranTaxTopics } from "./iran-tax.mjs";
+import { equityContext, equityWindows } from "./equity-market.mjs";
 import { financeEvidence, financeTopics, financialReferences } from "./finance-knowledge.mjs";
 import { calculateFinance, financeInputNames, financeOperations } from "./finance-calculations.mjs";
 import { indicativeTether } from "./prediction-context.mjs";
@@ -98,6 +100,13 @@ export function createTools(sources, now, evidence = []) {
         const calculation = calculateFinance(args);
         return result(calculation, financeEvidence([calculation.topic]));
       }),
+    iran_tax_reference: tool("iran_tax_reference",
+      "Read the reviewed Iranian legal record for general VAT, Article 101 exemption or VAT on immovable property. Use a Solar Hijri year or zero for the current Iranian year. Do not apply a tax result to the user without classifying the transaction or taxpayer.",
+      { topic:{type:"string",enum:iranTaxTopics}, year:{type:"integer"}, lang:{type:"string",enum:["fa","en"]} },
+      async args => iranTaxReference(args,now)),
+    equity_context: tool("equity_context",
+      "Compare the dated Tehran index close and indicative USD/toman average using matched dates. The change adjusted by USD is descriptive. It does not estimate a causal coefficient or a single stock.",
+      { days:{type:"integer",enum:equityWindows} }, async args => equityContext(args,now,sources)),
     market_quote: tool("market_quote", "Read one current market estimate with its source, clock, unit and freshness.",
       { series }, async ({ series: id }) => {
         if (!Object.hasOwn(instruments, id)) throw new Error("unknown_instrument");

@@ -255,7 +255,7 @@ export class IntelligenceArchive {
         return Response.json(state);
       }
       if (path === "/save-forecast-turn") {
-        if (!["forecast_analysis", "economic_calculation"].includes(input?.result?.method) || typeof input.question !== "string" ||
+        if (!["forecast_analysis", "economic_calculation", "deterministic_evidence"].includes(input?.result?.method) || typeof input.question !== "string" ||
             typeof input.result.answer !== "string") return Response.json({ status:"invalid" }, { status:400 });
         const date = new Date().toISOString();
         await this.storage.transaction(tx => this.storeChatTurn(tx, { ...input, date }, date, crypto.randomUUID()));
