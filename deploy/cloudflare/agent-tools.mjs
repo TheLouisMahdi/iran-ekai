@@ -1,3 +1,4 @@
+import { usdDriverEvidence } from "./usd-drivers.mjs";
 import { indicativeTether } from "./prediction-context.mjs";
 import { selectPrediction, compactPrediction } from "./prediction-service.mjs";
 import { conditionalPurchasingPower } from "./prediction-core.mjs";
@@ -83,6 +84,9 @@ export function createTools(sources, now, evidence = []) {
         const value = calculate(operation, a, b);
         return result({ operation, a, b, formula: formulas[operation], value });
       }),
+    usd_driver_evidence: tool("usd_driver_evidence",
+      "Read the historical Tehran free-market USD driver screen and, only when requested, recent matched AED closes and USD daily means. Comparison is descriptive. No causal attribution or forecast is available from this tool.",
+      { recent:{type:"boolean"} }, async ({recent}) => usdDriverEvidence({recent:recent === true},now)),
     market_quote: tool("market_quote", "Read one current market estimate with its source, clock, unit and freshness.",
       { series }, async ({ series: id }) => {
         if (!Object.hasOwn(instruments, id)) throw new Error("unknown_instrument");

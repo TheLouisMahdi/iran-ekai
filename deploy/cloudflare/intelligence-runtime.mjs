@@ -1,4 +1,5 @@
 import { historicalValueAnswer } from "./historical-value.mjs";
+import { usdDriversAnswer } from "./usd-drivers.mjs";
 import { forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
 import { answerQuestion } from "./assistant.mjs";
 import { runAgent, workersInference } from "./agent.mjs";
@@ -22,6 +23,7 @@ async function archiveJson(env, path, payload) {
 
 export async function answerWithIntelligence(env, question, sources, { useModel, search, recent = [], savedTopic = null }) {
   const structured = async history => await historicalValueAnswer(question.question, question.lang, sources) ??
+    await usdDriversAnswer(question.question, question.lang) ??
     forecastAnswer(question.question, question.lang, sources, history, question.context, savedTopic);
   const topic = history => conversationTopic(question.question, history, question.context, savedTopic);
   const fallback = async reason => ({ ...((await structured(recent)) ?? await answerQuestion(question, sources)),

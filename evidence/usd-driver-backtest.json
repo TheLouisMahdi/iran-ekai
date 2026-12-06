@@ -1,0 +1,2208 @@
+{
+  "dataset": "tehran-usd-free-market",
+  "vintage": "latest-vintage-research-only",
+  "target": "NerkhAra full UTC daily mean in toman",
+  "lead": "calendar days after the last observed full UTC day",
+  "global_release_buffer_days": 10,
+  "test": "fixed forward periods, expanding past-only training, disjoint outcomes per period",
+  "sources": {
+    "usd": {
+      "url": "https://nerkhara.com/api/v1/history/usd.json",
+      "snapshot_saved_utc": "2026-12-06T05:15:50.572574+00:00",
+      "sha256": "ed4cef4d3b17d7203a98664cac3be2e56d7179d597958417297b69249e17a57c",
+      "n": 3723,
+      "first": "2016-09-21",
+      "last": "2026-12-05"
+    },
+    "usdt": {
+      "url": "https://nerkhara.com/api/v1/history/usdt.json",
+      "snapshot_saved_utc": "2026-12-06T05:15:50.575071+00:00",
+      "sha256": "7f4100084714787a609873e0575c43ecfc35f4a581bacf30c07520d76af7e9df",
+      "n": 3160,
+      "first": "2018-04-12",
+      "last": "2026-12-05"
+    },
+    "gold-18k": {
+      "url": "https://nerkhara.com/api/v1/history/gold-18k.json",
+      "snapshot_saved_utc": "2026-12-06T05:15:50.579199+00:00",
+      "sha256": "25e422db6817498f31c643e6bc1e6daf1b69e3671818ec0e6586198aa06b9264",
+      "n": 3722,
+      "first": "2016-09-21",
+      "last": "2026-12-05"
+    },
+    "coin-emami": {
+      "url": "https://nerkhara.com/api/v1/history/coin-emami.json",
+      "snapshot_saved_utc": "2026-12-06T05:15:50.580200+00:00",
+      "sha256": "b7d554abdf32d941ef1fb1cd6d5fee2c1ca6e4d0a330dca0ed170e7236663caf",
+      "n": 3728,
+      "first": "2016-09-21",
+      "last": "2026-12-05"
+    },
+    "aed-remittance": {
+      "url": "https://api.tgju.org/v1/market/indicator/summary-table-data/transfer_aed?lang=fa&order_dir=asc",
+      "snapshot_saved_utc": "2026-12-06T05:18:22.724782+00:00",
+      "sha256": "e11192f04d4792198874cfc0508d200a970b2f82639c327e422d3a276b839e03",
+      "n": 2732,
+      "first": "2015-05-22",
+      "last": "2026-12-05"
+    },
+    "fed-dollar": {
+      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip",
+      "snapshot_saved_utc": "2026-12-06T05:17:57.504624+00:00",
+      "sha256": "8d4b49874087cd0a57abd211193646ced6fce86524e6ff7ab5468d048f2bfdaf",
+      "n": 5240,
+      "first": "2006-01-02",
+      "last": "2026-11-27"
+    },
+    "eia-brent": {
+      "url": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
+      "snapshot_saved_utc": "2026-12-06T05:16:37.674429+00:00",
+      "sha256": "a24603817ad7a7f3ea79a40783390683a768775a977352d1b6855b87089d1c36",
+      "n": 9142,
+      "first": "1987-05-20",
+      "last": "2026-12-01"
+    }
+  },
+  "results": {
+    "tether_move": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1352,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 281.22,
+            "with_driver": 285.74
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 51.4,
+            "with_driver": 52.38
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2082,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 589.73,
+            "with_driver": 589.06
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 58.91,
+            "with_driver": 58.31
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2779,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1618.03,
+            "with_driver": 1567.29
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 56.71,
+            "with_driver": 62.2
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1351,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 471.8,
+            "with_driver": 479.17
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.14,
+            "with_driver": 49.72
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2081,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 900.45,
+            "with_driver": 897.92
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 58.24,
+            "with_driver": 61.18
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2777,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2769.99,
+            "with_driver": 2702.0
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 55.09,
+            "with_driver": 60.48
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1346,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1063.46,
+            "with_driver": 1063.56
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 56.73,
+            "with_driver": 56.73
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2076,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1875.45,
+            "with_driver": 1855.7
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 67.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2769,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5757.69,
+            "with_driver": 5782.3
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 68.75
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1323,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2467.1,
+            "with_driver": 2437.78
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2053,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4594.93,
+            "with_driver": 4517.52
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 86.96
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2746,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 13907.21,
+            "with_driver": 13581.29
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "gold_move": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1899,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 280.63,
+            "with_driver": 293.62
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 53.04,
+            "with_driver": 55.17
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2629,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 590.7,
+            "with_driver": 594.46
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 59.21,
+            "with_driver": 59.06
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3326,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1614.34,
+            "with_driver": 1628.12
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 53.96
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1898,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 469.82,
+            "with_driver": 480.97
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.7,
+            "with_driver": 55.68
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2628,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 905.32,
+            "with_driver": 886.57
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 56.18,
+            "with_driver": 60.29
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3324,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2776.05,
+            "with_driver": 2883.89
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 49.7
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1893,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1049.19,
+            "with_driver": 1053.25
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 57.69,
+            "with_driver": 55.77
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2623,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1896.63,
+            "with_driver": 1914.82
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 66.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 3316,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5778.59,
+            "with_driver": 6403.81
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 62.5
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1870,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2461.12,
+            "with_driver": 2446.32
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2600,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4646.16,
+            "with_driver": 4335.09
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 86.96
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 3293,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14037.12,
+            "with_driver": 14881.81
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "aed_remittance_move": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-08",
+          "train_n": 1854,
+          "n": 536,
+          "mae_toman": {
+            "unchanged": 304.17,
+            "usd_only": 312.56,
+            "with_driver": 311.1
+          },
+          "direction_n": 441,
+          "direction_pct": {
+            "always_up": 50.11,
+            "usd_only": 53.29,
+            "with_driver": 54.88
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 306,
+          "mae_toman": {
+            "unchanged": 757.31,
+            "usd_only": 758.6,
+            "with_driver": 703.19
+          },
+          "direction_n": 287,
+          "direction_pct": {
+            "always_up": 58.54,
+            "usd_only": 59.58,
+            "with_driver": 68.64
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2697,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1608.0,
+            "with_driver": 1442.44
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 65.24
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-09",
+          "train_n": 1853,
+          "n": 271,
+          "mae_toman": {
+            "unchanged": 517.53,
+            "usd_only": 525.23,
+            "with_driver": 519.27
+          },
+          "direction_n": 263,
+          "direction_pct": {
+            "always_up": 55.13,
+            "usd_only": 53.61,
+            "with_driver": 55.51
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 153,
+          "mae_toman": {
+            "unchanged": 1208.53,
+            "usd_only": 1244.48,
+            "with_driver": 1127.68
+          },
+          "direction_n": 146,
+          "direction_pct": {
+            "always_up": 60.27,
+            "usd_only": 52.05,
+            "with_driver": 64.38
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2695,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2771.27,
+            "with_driver": 2659.11
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 59.28
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-11",
+          "train_n": 1848,
+          "n": 79,
+          "mae_toman": {
+            "unchanged": 1151.06,
+            "usd_only": 1120.21,
+            "with_driver": 1121.63
+          },
+          "direction_n": 79,
+          "direction_pct": {
+            "always_up": 59.49,
+            "usd_only": 62.03,
+            "with_driver": 60.76
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-30",
+          "train_n": 2391,
+          "n": 44,
+          "mae_toman": {
+            "unchanged": 2843.54,
+            "usd_only": 2795.67,
+            "with_driver": 2779.08
+          },
+          "direction_n": 44,
+          "direction_pct": {
+            "always_up": 65.91,
+            "usd_only": 65.91,
+            "with_driver": 65.91
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2687,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5779.46,
+            "with_driver": 5733.67
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-25",
+          "train_n": 1825,
+          "n": 19,
+          "mae_toman": {
+            "unchanged": 2822.73,
+            "usd_only": 2801.25,
+            "with_driver": 3036.13
+          },
+          "direction_n": 19,
+          "direction_pct": {
+            "always_up": 57.89,
+            "usd_only": 57.89,
+            "with_driver": 57.89
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-19",
+          "train_n": 2391,
+          "n": 10,
+          "mae_toman": {
+            "unchanged": 8471.12,
+            "usd_only": 7064.65,
+            "with_driver": 7065.09
+          },
+          "direction_n": 10,
+          "direction_pct": {
+            "always_up": 90.0,
+            "usd_only": 90.0,
+            "with_driver": 90.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2664,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14105.46,
+            "with_driver": 14064.64
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "aed_remittance_daily_move": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-08",
+          "train_n": 1854,
+          "n": 536,
+          "mae_toman": {
+            "unchanged": 304.17,
+            "usd_only": 312.56,
+            "with_driver": 311.38
+          },
+          "direction_n": 441,
+          "direction_pct": {
+            "always_up": 50.11,
+            "usd_only": 53.29,
+            "with_driver": 55.1
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 306,
+          "mae_toman": {
+            "unchanged": 757.31,
+            "usd_only": 758.6,
+            "with_driver": 706.62
+          },
+          "direction_n": 287,
+          "direction_pct": {
+            "always_up": 58.54,
+            "usd_only": 59.58,
+            "with_driver": 66.9
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2697,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1608.0,
+            "with_driver": 1422.92
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 64.94
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-09",
+          "train_n": 1853,
+          "n": 271,
+          "mae_toman": {
+            "unchanged": 517.53,
+            "usd_only": 525.23,
+            "with_driver": 519.94
+          },
+          "direction_n": 263,
+          "direction_pct": {
+            "always_up": 55.13,
+            "usd_only": 53.61,
+            "with_driver": 58.56
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 153,
+          "mae_toman": {
+            "unchanged": 1208.53,
+            "usd_only": 1244.48,
+            "with_driver": 1143.73
+          },
+          "direction_n": 146,
+          "direction_pct": {
+            "always_up": 60.27,
+            "usd_only": 52.05,
+            "with_driver": 63.7
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2695,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2771.27,
+            "with_driver": 2651.03
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 59.88
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-11",
+          "train_n": 1848,
+          "n": 79,
+          "mae_toman": {
+            "unchanged": 1151.06,
+            "usd_only": 1120.21,
+            "with_driver": 1105.75
+          },
+          "direction_n": 79,
+          "direction_pct": {
+            "always_up": 59.49,
+            "usd_only": 62.03,
+            "with_driver": 63.29
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-30",
+          "train_n": 2391,
+          "n": 44,
+          "mae_toman": {
+            "unchanged": 2843.54,
+            "usd_only": 2795.67,
+            "with_driver": 2749.62
+          },
+          "direction_n": 44,
+          "direction_pct": {
+            "always_up": 65.91,
+            "usd_only": 65.91,
+            "with_driver": 65.91
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2687,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5779.46,
+            "with_driver": 5737.9
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-25",
+          "train_n": 1825,
+          "n": 19,
+          "mae_toman": {
+            "unchanged": 2822.73,
+            "usd_only": 2801.25,
+            "with_driver": 3067.28
+          },
+          "direction_n": 19,
+          "direction_pct": {
+            "always_up": 57.89,
+            "usd_only": 57.89,
+            "with_driver": 57.89
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-19",
+          "train_n": 2391,
+          "n": 10,
+          "mae_toman": {
+            "unchanged": 8471.12,
+            "usd_only": 7064.65,
+            "with_driver": 6956.22
+          },
+          "direction_n": 10,
+          "direction_pct": {
+            "always_up": 90.0,
+            "usd_only": 90.0,
+            "with_driver": 90.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2664,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14105.46,
+            "with_driver": 13468.84
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "aed_remittance_weekly_move": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-08",
+          "train_n": 1854,
+          "n": 536,
+          "mae_toman": {
+            "unchanged": 304.17,
+            "usd_only": 312.56,
+            "with_driver": 311.49
+          },
+          "direction_n": 441,
+          "direction_pct": {
+            "always_up": 50.11,
+            "usd_only": 53.29,
+            "with_driver": 52.38
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 306,
+          "mae_toman": {
+            "unchanged": 757.31,
+            "usd_only": 758.6,
+            "with_driver": 733.22
+          },
+          "direction_n": 287,
+          "direction_pct": {
+            "always_up": 58.54,
+            "usd_only": 59.58,
+            "with_driver": 64.46
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2697,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1608.0,
+            "with_driver": 1563.67
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 60.67
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-09",
+          "train_n": 1853,
+          "n": 271,
+          "mae_toman": {
+            "unchanged": 517.53,
+            "usd_only": 525.23,
+            "with_driver": 522.7
+          },
+          "direction_n": 263,
+          "direction_pct": {
+            "always_up": 55.13,
+            "usd_only": 53.61,
+            "with_driver": 55.51
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2391,
+          "n": 153,
+          "mae_toman": {
+            "unchanged": 1208.53,
+            "usd_only": 1244.48,
+            "with_driver": 1186.6
+          },
+          "direction_n": 146,
+          "direction_pct": {
+            "always_up": 60.27,
+            "usd_only": 52.05,
+            "with_driver": 65.07
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2695,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2771.27,
+            "with_driver": 2731.06
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 58.68
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-11",
+          "train_n": 1848,
+          "n": 79,
+          "mae_toman": {
+            "unchanged": 1151.06,
+            "usd_only": 1120.21,
+            "with_driver": 1114.6
+          },
+          "direction_n": 79,
+          "direction_pct": {
+            "always_up": 59.49,
+            "usd_only": 62.03,
+            "with_driver": 62.03
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-30",
+          "train_n": 2391,
+          "n": 44,
+          "mae_toman": {
+            "unchanged": 2843.54,
+            "usd_only": 2795.67,
+            "with_driver": 2825.62
+          },
+          "direction_n": 44,
+          "direction_pct": {
+            "always_up": 65.91,
+            "usd_only": 65.91,
+            "with_driver": 65.91
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2687,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5779.46,
+            "with_driver": 5750.78
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-25",
+          "train_n": 1825,
+          "n": 19,
+          "mae_toman": {
+            "unchanged": 2822.73,
+            "usd_only": 2801.25,
+            "with_driver": 3062.48
+          },
+          "direction_n": 19,
+          "direction_pct": {
+            "always_up": 57.89,
+            "usd_only": 57.89,
+            "with_driver": 57.89
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-19",
+          "train_n": 2391,
+          "n": 10,
+          "mae_toman": {
+            "unchanged": 8471.12,
+            "usd_only": 7064.65,
+            "with_driver": 7065.16
+          },
+          "direction_n": 10,
+          "direction_pct": {
+            "always_up": 90.0,
+            "usd_only": 90.0,
+            "with_driver": 90.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2664,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14105.46,
+            "with_driver": 14163.09
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "tether_gap": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1352,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 281.22,
+            "with_driver": 280.05
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 51.4,
+            "with_driver": 51.72
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2082,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 589.73,
+            "with_driver": 600.14
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 58.91,
+            "with_driver": 52.72
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2779,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1618.03,
+            "with_driver": 1647.38
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 56.71,
+            "with_driver": 59.45
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1351,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 471.8,
+            "with_driver": 468.4
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.14,
+            "with_driver": 50.28
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2081,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 900.45,
+            "with_driver": 930.39
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 58.24,
+            "with_driver": 50.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2777,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2769.99,
+            "with_driver": 2838.6
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 55.09,
+            "with_driver": 53.29
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1346,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1063.46,
+            "with_driver": 1055.04
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 56.73,
+            "with_driver": 57.69
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2076,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1875.45,
+            "with_driver": 1878.26
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 68.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2769,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5757.69,
+            "with_driver": 5645.63
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 64.58
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1323,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2467.1,
+            "with_driver": 2426.71
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2053,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4594.93,
+            "with_driver": 4564.91
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 86.96
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2746,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 13907.21,
+            "with_driver": 13591.83
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "coin_relative_to_gold": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1899,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 280.63,
+            "with_driver": 319.41
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 53.04,
+            "with_driver": 51.07
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2629,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 590.7,
+            "with_driver": 590.58
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 59.21,
+            "with_driver": 58.16
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3326,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1614.34,
+            "with_driver": 1614.07
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 55.18
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1898,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 469.82,
+            "with_driver": 541.84
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.7,
+            "with_driver": 53.98
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2628,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 905.32,
+            "with_driver": 910.19
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 56.18,
+            "with_driver": 56.76
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3324,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2776.05,
+            "with_driver": 2780.39
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 52.69
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1893,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1049.19,
+            "with_driver": 1325.25
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 57.69,
+            "with_driver": 56.73
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2623,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1896.63,
+            "with_driver": 1865.02
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 67.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 3316,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5778.59,
+            "with_driver": 5759.17
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1870,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2461.12,
+            "with_driver": 3488.73
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2600,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4646.16,
+            "with_driver": 4877.1
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 82.61
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 3293,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14037.12,
+            "with_driver": 14600.76
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "aed_remittance_gap": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-08",
+          "train_n": 1863,
+          "n": 539,
+          "mae_toman": {
+            "unchanged": 303.32,
+            "usd_only": 311.53,
+            "with_driver": 309.09
+          },
+          "direction_n": 444,
+          "direction_pct": {
+            "always_up": 50.23,
+            "usd_only": 53.15,
+            "with_driver": 52.03
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2403,
+          "n": 306,
+          "mae_toman": {
+            "unchanged": 757.31,
+            "usd_only": 758.42,
+            "with_driver": 736.93
+          },
+          "direction_n": 287,
+          "direction_pct": {
+            "always_up": 58.54,
+            "usd_only": 59.58,
+            "with_driver": 62.72
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2709,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1607.85,
+            "with_driver": 1559.32
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 61.59
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-09",
+          "train_n": 1862,
+          "n": 271,
+          "mae_toman": {
+            "unchanged": 521.26,
+            "usd_only": 530.89,
+            "with_driver": 527.65
+          },
+          "direction_n": 263,
+          "direction_pct": {
+            "always_up": 55.51,
+            "usd_only": 53.99,
+            "with_driver": 47.91
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-31",
+          "train_n": 2403,
+          "n": 153,
+          "mae_toman": {
+            "unchanged": 1208.53,
+            "usd_only": 1243.43,
+            "with_driver": 1189.72
+          },
+          "direction_n": 146,
+          "direction_pct": {
+            "always_up": 60.27,
+            "usd_only": 52.05,
+            "with_driver": 65.75
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 2707,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2769.82,
+            "with_driver": 2726.16
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 55.09,
+            "with_driver": 58.08
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-08",
+          "train_n": 1857,
+          "n": 79,
+          "mae_toman": {
+            "unchanged": 1225.35,
+            "usd_only": 1198.51,
+            "with_driver": 1180.46
+          },
+          "direction_n": 79,
+          "direction_pct": {
+            "always_up": 59.49,
+            "usd_only": 62.03,
+            "with_driver": 53.16
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-30",
+          "train_n": 2403,
+          "n": 44,
+          "mae_toman": {
+            "unchanged": 2843.54,
+            "usd_only": 2792.61,
+            "with_driver": 2891.14
+          },
+          "direction_n": 44,
+          "direction_pct": {
+            "always_up": 65.91,
+            "usd_only": 65.91,
+            "with_driver": 52.27
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 2699,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5779.5,
+            "with_driver": 5764.1
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-07-25",
+          "train_n": 1834,
+          "n": 19,
+          "mae_toman": {
+            "unchanged": 2822.73,
+            "usd_only": 2798.3,
+            "with_driver": 2759.5
+          },
+          "direction_n": 19,
+          "direction_pct": {
+            "always_up": 57.89,
+            "usd_only": 57.89,
+            "with_driver": 57.89
+          }
+        },
+        {
+          "first_origin": "2025-01-25",
+          "last_outcome": "2025-12-19",
+          "train_n": 2403,
+          "n": 10,
+          "mae_toman": {
+            "unchanged": 8471.12,
+            "usd_only": 7062.27,
+            "with_driver": 7637.49
+          },
+          "direction_n": 10,
+          "direction_pct": {
+            "always_up": 90.0,
+            "usd_only": 90.0,
+            "with_driver": 90.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 2676,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14105.52,
+            "with_driver": 15313.38
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "fed-dollar": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1899,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 280.63,
+            "with_driver": 281.04
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 53.04,
+            "with_driver": 52.38
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2629,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 590.7,
+            "with_driver": 590.44
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 59.21,
+            "with_driver": 59.06
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3326,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1614.34,
+            "with_driver": 1614.09
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 55.79,
+            "with_driver": 55.79
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1898,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 469.82,
+            "with_driver": 472.65
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.7,
+            "with_driver": 52.56
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2628,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 905.32,
+            "with_driver": 906.03
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 56.18,
+            "with_driver": 56.47
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3324,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2776.05,
+            "with_driver": 2776.21
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 54.49,
+            "with_driver": 55.09
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1893,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1049.19,
+            "with_driver": 1062.21
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 57.69,
+            "with_driver": 56.73
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2623,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1896.63,
+            "with_driver": 1904.75
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 63.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 3316,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5778.59,
+            "with_driver": 5819.71
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1870,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2461.12,
+            "with_driver": 2439.5
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2600,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4646.16,
+            "with_driver": 4702.09
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 86.96
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 3293,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14037.12,
+            "with_driver": 14036.63
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    },
+    "eia-brent": {
+      "1": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-31",
+          "train_n": 1896,
+          "n": 729,
+          "mae_toman": {
+            "unchanged": 271.5,
+            "usd_only": 280.51,
+            "with_driver": 281.35
+          },
+          "direction_n": 609,
+          "direction_pct": {
+            "always_up": 50.08,
+            "usd_only": 52.87,
+            "with_driver": 53.2
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2626,
+          "n": 696,
+          "mae_toman": {
+            "unchanged": 590.2,
+            "usd_only": 589.51,
+            "with_driver": 590.53
+          },
+          "direction_n": 662,
+          "direction_pct": {
+            "always_up": 58.61,
+            "usd_only": 59.06,
+            "with_driver": 58.31
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3323,
+          "n": 338,
+          "mae_toman": {
+            "unchanged": 1617.8,
+            "usd_only": 1609.52,
+            "with_driver": 1631.06
+          },
+          "direction_n": 328,
+          "direction_pct": {
+            "always_up": 56.71,
+            "usd_only": 56.1,
+            "with_driver": 53.05
+          }
+        }
+      ],
+      "2": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1895,
+          "n": 364,
+          "mae_toman": {
+            "unchanged": 457.52,
+            "usd_only": 468.96,
+            "with_driver": 470.28
+          },
+          "direction_n": 352,
+          "direction_pct": {
+            "always_up": 53.41,
+            "usd_only": 51.42,
+            "with_driver": 49.72
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-31",
+          "train_n": 2625,
+          "n": 348,
+          "mae_toman": {
+            "unchanged": 901.26,
+            "usd_only": 904.55,
+            "with_driver": 905.58
+          },
+          "direction_n": 340,
+          "direction_pct": {
+            "always_up": 60.0,
+            "usd_only": 56.47,
+            "with_driver": 57.35
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-05",
+          "train_n": 3321,
+          "n": 169,
+          "mae_toman": {
+            "unchanged": 2711.98,
+            "usd_only": 2772.25,
+            "with_driver": 2829.06
+          },
+          "direction_n": 167,
+          "direction_pct": {
+            "always_up": 59.88,
+            "usd_only": 55.69,
+            "with_driver": 49.7
+          }
+        }
+      ],
+      "7": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-30",
+          "train_n": 1890,
+          "n": 104,
+          "mae_toman": {
+            "unchanged": 1051.08,
+            "usd_only": 1049.32,
+            "with_driver": 1048.85
+          },
+          "direction_n": 104,
+          "direction_pct": {
+            "always_up": 56.73,
+            "usd_only": 58.65,
+            "with_driver": 57.69
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-30",
+          "train_n": 2620,
+          "n": 100,
+          "mae_toman": {
+            "unchanged": 1949.45,
+            "usd_only": 1895.68,
+            "with_driver": 1897.5
+          },
+          "direction_n": 100,
+          "direction_pct": {
+            "always_up": 67.0,
+            "usd_only": 67.0,
+            "with_driver": 67.0
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-12-03",
+          "train_n": 3313,
+          "n": 48,
+          "mae_toman": {
+            "unchanged": 5873.99,
+            "usd_only": 5777.25,
+            "with_driver": 5913.24
+          },
+          "direction_n": 48,
+          "direction_pct": {
+            "always_up": 66.67,
+            "usd_only": 66.67,
+            "with_driver": 66.67
+          }
+        }
+      ],
+      "30": [
+        {
+          "first_origin": "2022-01-01",
+          "last_outcome": "2023-12-22",
+          "train_n": 1867,
+          "n": 24,
+          "mae_toman": {
+            "unchanged": 2341.08,
+            "usd_only": 2464.39,
+            "with_driver": 2467.1
+          },
+          "direction_n": 24,
+          "direction_pct": {
+            "always_up": 62.5,
+            "usd_only": 62.5,
+            "with_driver": 62.5
+          }
+        },
+        {
+          "first_origin": "2024-01-01",
+          "last_outcome": "2025-12-19",
+          "train_n": 2597,
+          "n": 23,
+          "mae_toman": {
+            "unchanged": 5502.87,
+            "usd_only": 4644.67,
+            "with_driver": 4656.65
+          },
+          "direction_n": 23,
+          "direction_pct": {
+            "always_up": 86.96,
+            "usd_only": 86.96,
+            "with_driver": 86.96
+          }
+        },
+        {
+          "first_origin": "2026-01-01",
+          "last_outcome": "2026-11-27",
+          "train_n": 3290,
+          "n": 11,
+          "mae_toman": {
+            "unchanged": 16860.3,
+            "usd_only": 14032.67,
+            "with_driver": 13715.26
+          },
+          "direction_n": 11,
+          "direction_pct": {
+            "always_up": 72.73,
+            "usd_only": 72.73,
+            "with_driver": 72.73
+          }
+        }
+      ]
+    }
+  }
+}
