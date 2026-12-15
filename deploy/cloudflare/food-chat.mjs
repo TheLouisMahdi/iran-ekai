@@ -2,6 +2,7 @@ import { foods, packaged } from "./food-catalog.mjs";
 import { announcements, foodSources, compare, monthName, number, percent, previousMonth, unit } from "./food.mjs";
 import seed from "./food-release.mjs";
 import { months, normalize } from "./persian.mjs";
+import {methods} from "./economic-methods.mjs";
 
 const names = new RegExp("(?<![\\p{L}])(" + months.join("|") + ")(?![\\p{L}])(?: +(1[34]\\d{2}))?|\\b(1[34]\\d{2})[-/](0?[1-9]|1[0-2])\\b","gu");
 function requestedPeriods(q, observations) {
@@ -138,5 +139,6 @@ export function foodAnswer(question,lang,release=seed) {
     lines.push(t("هم‌زمانی تغییرات، اثر علّی ارز یا یک رویداد را ثابت نمی‌کند.",
       "Co-movement cannot establish the effect of FX or an event."));
   }
+  if(showBasket)sources.push(methods.basket.reference);
   return reply(status,lines.join("\n\n"),sources);
 }

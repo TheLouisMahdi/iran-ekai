@@ -1,5 +1,6 @@
 import { createTools } from "./agent-tools.mjs";
 import { failureCode } from "./retrieval.mjs";
+import { identify, renderModel } from "./economic-models.mjs";
 
 export const defaultModel = "@cf/qwen/qwen3.8-27b";
 export const supportedModels = Object.freeze([defaultModel, "@cf/openai/gpt-oss-20b", "@cf/openai/gpt-oss-120b"]);
@@ -18,6 +19,17 @@ Use quantitative_forecast for forecast numbers. The application displays authori
 calculation. Never substitute your own formula or intermediate equation. Separate assumptions from evidence.
 For evidence on drivers of the Tehran free-market USD, use usd_driver_evidence. Distinguish a historical leading candidate, current descriptive co-movement, and causal attribution. Seek separate, timestamped sources before attributing a current move.
 Use food_basket for urban grocery costs, including analysis alongside currency moves or events. Keep its observation month, coverage and secondary attribution explicit. Do not infer a causal effect from the price gap.
+For economic questions, first identify the decision, country, measurement period, price basis and units.
+Select economic_model for the applicable methodology. A method citation supports a formula, never an observed Iranian price or an individual bank contract.
+Use fisher for exact real return or borrowing cost from effective nominal return and matching inflation. Distinguish expected from realized inflation.
+Use wage for constant-price earnings and break-even salary. Use dti for monthly debt payments over gross monthly income. Never import a foreign lending threshold.
+Use annuity for an unknown equal monthly loan payment. For an already agreed payment or cash losing value use real_payments. Do not charge interest twice.
+Use npv for discounted cash flows. Match real flows with real discount rates and nominal with nominal. Never choose the discount rate for the user.
+Use basket for fixed quantities and power for index deflation. Distinguish loss of purchasing power from the price increase needed to offset it.
+Use evaluation for forecast methodology. Require the issued forecast tool for market numbers. Explain historical out-of-sample error against persistence, horizon and uncertainty only when reported. Never claim validation in Iran from a textbook.
+For a model result marked needs_input, ask only for missing inputs. Never guess rates, tenor, unit, bank charges, dates or an unreported price. State assumptions, data provenance and one relevant limitation.
+For completed calculations the application shows the authoritative numbers. Do not recompute, alter or invent them. Method references are not independent market evidence.
+For comparisons explain why methods differ. For policy or causal claims distinguish hypotheses from identification and give a plausible alternative.
 Write concise plain text.`;
 
 export function workersInference(ai, model = defaultModel) {
@@ -27,7 +39,7 @@ export function workersInference(ai, model = defaultModel) {
     async complete(messages, tools) {
       const result = await ai.run(model, {
         messages, ...(tools.length ? { tools, tool_choice: "auto" } : {}),
-        max_tokens: 1800, reasoning_effort: "low", store: false,
+        max_tokens: messages.at(-1)?.name==="economic_model" ? 900 : 1800, reasoning_effort: "low", store: false,
       });
       const choice = result?.choices?.[0];
       if (choice?.message) return choice.message;
@@ -126,7 +138,7 @@ function quantitativeAnswer(receipts, question, answer, lang) {
 
 export async function runAgent({ inference, sources, question, lang, history = [], research = false, now = new Date() }) {
   const evidence = [];
-  const tools = createTools(sources, now, evidence);
+  const tools = createTools(sources, now, evidence, question, lang);
   if (research && !tools.search_domestic) throw new Error("research_search_unavailable");
   const definitions = Object.values(tools).map(tool => tool.definition);
   const messages = [
@@ -140,9 +152,27 @@ export async function runAgent({ inference, sources, question, lang, history = [
   const trace = [];
   const receipts = [];
   const numericEvidence = new Set();
+  // Preselect the documented method for conceptual questions. No additional
+  // model call is needed to discover a source that we already know.
+  const selected=research?null:identify(question);
+  let selectedMethod;
+  if(selected) {
+    const receipt=await tools.economic_model.run({model:selected});
+    if(receipt.data.status!=="definition")return {...renderModel(receipt,lang),
+      trace:[{name:"economic_model",status:"ok",evidence_ids:[]}],evidence:receipt.evidence};
+    selectedMethod=receipt;
+    messages[0].content+="\nThe application will display the exact economic_model formula. Only explain its economic implication and one limitation in at most two short sentences. Cite [E1]. No equations, arithmetic operations, figures or forecasts. No other tool is needed.";
+    if(lang==="fa") messages[0].content+="\nبا فارسی روان فقط برداشت اقتصادی را توضیح بده. فرمول و مراحل محاسبه را سامانه جداگانه نشان می‌دهد. آن‌ها را بازگو نکن. فقط شناسهٔ منبع را به لاتین بنویس.";
+    const source={...receipt.evidence[0],id:"E1"};
+    evidence.push(source);
+    trace.push({name:"economic_model",status:"ok",evidence_ids:["E1"]});
+    factualNumbers(receipt.data,numericEvidence);
+    messages.push({role:"assistant",content:"",tool_calls:[toolCall({id:"method",name:"economic_model",arguments:{model:selected}},0)]},
+      {role:"tool",name:"economic_model",tool_call_id:"method",content:JSON.stringify({data:receipt.data,evidence:[modelEvidence(source)]})});
+  }
   let calls = 0;
   for (let round = 0; round < 5; round++) {
-    const nextTools = research && round === 0 ? [tools.search_domestic.definition] : definitions;
+    const nextTools = selected ? [] : research && round === 0 ? [tools.search_domestic.definition] : definitions;
     const result = await inference.complete(messages, round < 4 && calls < 6 ? nextTools : []);
     const requested = Array.isArray(result?.tool_calls) ? result.tool_calls : [];
     if (!requested.length) {
@@ -178,6 +208,18 @@ export async function runAgent({ inference, sources, question, lang, history = [
       const urls=[...answer.matchAll(/https?:\/\/[^\s)\]<>]+/gi)].map(m=>m[0].replace(/[.,،。]+$/u,""));
       if(urls.some(url=>!citations.some(item=>item.url===url)))throw Error("invalid_evidence_references");
       const prose=answer.replace(/\[E\d+\]|https?:\/\/[^\s)\]]+/g,"").replace(/^\s*\p{Nd}+[.)]\s+/gmu,"");
+      if(selected && lang==="fa" && (!/[پچژگکیآ-ه]/u.test(prose) || /[a-z]{5,}/.test(prose))) {
+        throw Error("unexpected_response_language");
+      }
+      if(selectedMethod) {
+        // Formulae and numerical results always originate in code. Reject a
+        // second, potentially conflicting explanation of the arithmetic.
+        if (/[=÷×٪%\p{Nd}]|تقسیم|ضرب|منهای|به علاوه|برابر است با|پیش[‌ ]?بینی می|divid|multiply|minus|equals|plus/iu.test(prose)) {
+          return {...renderModel(selectedMethod,lang),trace,evidence};
+        }
+        return {status:"answered",method:"llm",answer:answer+"\n\n`"+selectedMethod.data.formula+"`",
+          model:inference.model,context:null,citations,evidence,trace};
+      }
       if(numberTokens(prose).some(n=>!numericEvidence.has(n))){
         if(round<3 && calls<6){
           messages.push({role:"user",content:"For every number use a tool or remove the unsupported claim. Use evidence IDs for sources."});
@@ -202,6 +244,13 @@ export async function runAgent({ inference, sources, question, lang, history = [
         }
         const result = await tools[name].run(args);
         const citations = result.evidence.map((item, index) => ({ ...item, id: `E${evidence.length + index + 1}` }));
+        if (!research && ((name==="economic_model" && result.data.status!=="definition") ||
+            (name==="real_payments" && result.data.answer))) {
+          const response=name==="economic_model"?renderModel({...result,evidence:citations},lang):
+            {...result.data,method:"economic_calculation",context:null,economic_model:"power",citations};
+          return {...response,model:inference.model,evidence:[...evidence,...citations],
+            trace:[...trace,{name,status:"ok",evidence_ids:citations.map(c=>c.id)}]};
+        }
         output = { data: result.data, evidence: citations.map(modelEvidence) };
         if (new TextEncoder().encode(JSON.stringify(output)).length > 8_192) throw new Error("tool_result_too_large");
         evidence.push(...citations);

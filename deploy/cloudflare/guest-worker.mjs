@@ -1,5 +1,6 @@
 import { historicalValueAnswer } from "./historical-value.mjs";
 import { powerAnswer } from "./power-chat.mjs";
+import { identify, modelResult, renderModel } from "./economic-models.mjs";
 import { foodAnswer } from "./food-chat.mjs";
 import { sectorAnswer } from "./sectors.mjs";
 import { failureCode } from "./retrieval.mjs";
@@ -176,7 +177,8 @@ export default {
       official:()=>archive(env,...publicRoutes["/official-cpi.json"]).catch(()=>({latest:official})),
       history:()=>archive(env,...publicRoutes["/market-history.json"]).catch(()=>[]),
       prediction: (target, horizon, threshold) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon, threshold) };
-    const direct = await powerAnswer(question.question,question.lang,sources) ??
+    const selected=identify(question.question);
+    const direct = selected ? null : await powerAnswer(question.question,question.lang,sources) ??
       sectorAnswer(question.question,question.lang,economy) ??
       foodAnswer(question.question, question.lang,economy?.food) ??
       await historicalValueAnswer(question.question, question.lang, sources) ??
@@ -205,17 +207,20 @@ export default {
         timeout = setTimeout(() => {
           timedOut = true;
           reject(Error("inference_timed_out"));
-        }, 15_000);
+        }, selected ? 32_000 : 15_000);
       });
       result = await Promise.race([runAgent({ inference, sources, ...question, history }), deadline]);
-    } catch {
-      result = await answerQuestion(question, sources);
-      result.fallback_reason = exhausted ? "daily_budget_exhausted" : "inference_unavailable";
+    } catch (error) {
+      result = selected ? renderModel(modelResult(selected,question.question),question.lang) : await answerQuestion(question, sources);
+      result.fallback_reason = exhausted ? "daily_budget_exhausted" : timedOut ? "inference_timed_out" :
+        ["no_inference_answer","unsupported_numeric_claim","invalid_evidence_references"].includes(error?.message) ?
+          error.message : "inference_unavailable";
     } finally {
       clearTimeout(timeout);
     }
     const { answer, citations, method, status, context, fallback_reason } = result;
     return json({ answer, citations, method, status, context, forecast_context, fallback_reason,
-      calculation_verified: result.trace?.some(step => step.name === "calculator" && step.status === "ok") });
+      economic_model:result.economic_model??selected??undefined,
+      calculation_verified:result.calculation_verified??result.trace?.some(step => step.name === "calculator" && step.status === "ok") });
   },
 };

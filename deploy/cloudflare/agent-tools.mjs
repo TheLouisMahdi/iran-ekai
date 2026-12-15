@@ -11,6 +11,9 @@ import { marketSources } from "./assistant.mjs";
 import { searchNews, readDomesticArticle } from "./research-search.mjs";
 import { failureCode } from "./retrieval.mjs";
 import { months } from "./persian.mjs";
+import { methods } from "./economic-methods.mjs";
+import { modelResult } from "./economic-models.mjs";
+import { powerAnswer } from "./power-chat.mjs";
 
 function tool(name, description, properties, run) {
   return { definition: { type: "function", function: { name, description,
@@ -78,8 +81,25 @@ export const mechanisms = {
     url: "https://www.imf.org/en/Data/Statistics/cpi-manual", name: "Consumer Price Index Manual" },
 };
 
-export function createTools(sources, now, evidence = []) {
+export function createTools(sources, now, evidence = [], question="", lang="fa") {
   const tools = {
+    economic_model: tool("economic_model",
+      "Choose an established method. Reads inputs from the current user question only. Returns a definition, a computed result or missing inputs. No guessed parameters.",
+      {model:{type:"string",enum:Object.keys(methods)}},async ({model})=>{
+        const receipt=modelResult(model,question);
+        if(lang==="fa") {
+          receipt.data.interpretation=methods[model].fa;
+          receipt.data.requires=methods[model].inputsFa;
+        }
+        return receipt;
+      }),
+    real_payments: tool("real_payments",
+      "Evaluate cash or fixed payments at base-month prices from the user's own question using Iranian monthly indices or explicit scenario rates. Does not infer a loan term.",
+      {}, async ()=>{
+        const answer=await powerAnswer(question,lang,sources);
+        if(!answer)return result({status:"needs_input",requires:"A toman amount and Solar Hijri months or a term and an explicit inflation rate."},[methods.power.reference]);
+        return result({status:answer.status,answer:answer.answer},answer.citations);
+      }),
     calculator: tool("calculator", "Compute arithmetic or purchasing power. percent_change uses a=old, b=new. real_value uses b=inflation percent. Set b=0 for rial/toman conversion.",
       { operation: calculation, a: num, b: num }, async ({ operation, a, b }) => {
         const value = calculate(operation, a, b);

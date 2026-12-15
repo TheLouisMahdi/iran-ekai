@@ -198,6 +198,8 @@ export async function forecastAnswer(question, lang, sources, history = [], cont
     const driver = row.regime === "higher" ? t("نوسان بالاتر", "higher volatility") : t("نوسان پایین‌تر", "lower volatility");
     const historySource = { name:"NerkhAra", url:row.evidence.url, published_at:row.evidence.generated };
     citations.set(historySource.url, historySource);
+    const accuracyUrl="https://otexts.com/fpp3/toolbox.html";
+    citations.set(accuracyUrl,{name:"Hyndman & Athanasopoulos · MAE",url:accuracyUrl,kind:"methodology"});
     const relative = row.model_mae <= row.baseline_mae ?
       t("خطای میانگین مدل برابر یا کمتر از قیمت ثابت بود.", "The model's mean absolute error was at or below persistence.") :
       t("قیمت ثابت در آزمون تاریخی خطای کمتری داشت.", "Persistence had lower historical error.");

@@ -6,6 +6,7 @@ import { nationalHistory, offsetMonth } from "./power-index.mjs";
 import { power, rangeOf } from "./power.mjs";
 import { classify } from "./power-intent.mjs";
 import model from "./power-model.json" with {type:"json"};
+import {methods} from "./economic-methods.mjs";
 
 const dates=new RegExp("(?<![\\p{L}])("+names.join("|")+")(?: ماه)?(?![\\p{L}])(?: +(1[34]\\d{2}))?|\\b(1[34]\\d{2})[-/](\\d{1,2})(?:[-/](\\d{1,2}))?\\b","gu");
 const loan=/قسط|اقساط|بازپرداخت|وام|instal+ments?|loans?|monthly payment|repayments?/;
@@ -139,6 +140,8 @@ export async function powerAnswer(question,lang,sources) {
   if (!r && !payment && !simulated) lines.push(t("بازهٔ کمینه و بیشینهٔ کالاها بدون قیمت‌های قابل مقایسه قابل محاسبه نیست.","No comparable food range for the selected dates."));
   const citations=[...result.sources.map(({name,url})=>({name,url}))];
   if ((r && !payment) || (!simulated && args.basis==="basket")) citations.push(foodSources(sources.food)[1]);
+  citations.push(methods.power.reference);
+  if(!simulated && args.basis==="basket")citations.push(methods.basket.reference);
   citations.push(calculator);
   return {...base,status:args.example||(!r&&!payment&&!simulated)?"partial":"answered",answer:lines.join("\n\n"),citations};
 }
