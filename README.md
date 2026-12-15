@@ -1,5 +1,7 @@
 # iran'eka'i
 
+[قدرت خرید و اقساط](https://thelouismahdi.github.io/iran-ekai/power.html) · [محاسبات، منابع و آموزش تشخیص سؤال](docs/REAL_MONEY.md)
+
 [تابلوی عمومی](https://thelouismahdi.github.io/iran-ekai/) · [دستیار](https://thelouismahdi.github.io/iran-ekai/chat.html) · [داده‌ها و زمان پایش](https://thelouismahdi.github.io/iran-ekai/data.html) · [English](https://thelouismahdi.github.io/iran-ekai/en.html)
 
 [روش پایش بازارها](docs/PUBLIC_MARKETS.md) · [سبد خوراکی و مقایسه با دلار](docs/FOOD_BASKET.md)

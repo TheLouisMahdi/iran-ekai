@@ -13,12 +13,14 @@ import official from "../deploy/cloudflare/official-seed.json" with { type: "jso
 import foodRelease from "../deploy/cloudflare/food-release.mjs";
 import sectorRelease from "../deploy/cloudflare/sector-release.mjs";
 import { categories } from "../deploy/cloudflare/sector-catalog.mjs";
+import { powerPage, powerStyle } from "./power-page.mjs";
 
 const output = resolve(process.argv[2] ?? "_public");
 const guestApi = "https://iran-ekai-public-assistant.poimu80.workers.dev/api/chat";
 const routes = {
   markets: { fa: ["./", "بازار"], en: ["en.html", "Markets"] },
   assistant: { fa: ["chat.html", "دستیار"], en: ["en-chat.html", "Assistant"] },
+  power: {fa:["power.html","قدرت خرید"],en:["en-power.html","Calculator"]},
   data: { fa: ["data.html", "داده‌ها"], en: ["en-data.html", "Data"] },
 };
 const csp = "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://iran-ekai-public-assistant.poimu80.workers.dev; base-uri 'none'; form-action 'none'";
@@ -27,6 +29,8 @@ await mkdir(join(output, "ui"), { recursive: true });
 for (const lang of ["fa", "en"]) {
   const fa = lang === "fa";
   const title = fa ? "نمای کلی بازار" : "Market overview";
+  await writeFile(join(output,routes.power[lang][0]),shell(lang,"power",routes.power[lang][1],powerPage(lang),
+    ["power-client.mjs"],{routes,stylesheet:"site.css",modules:true,csp}));
   const feeds = [
     ["markets.json",fa?"ارز، سکه و طلا":"Currencies, coins and gold"],
     ["market-history.json",fa?"نمونه‌های روزانهٔ بازار":"Daily market samples"],
@@ -71,13 +75,14 @@ await Promise.all([
   ...["katex-LICENSE","markdown-it-LICENSE"].map(file => copyFile(join(project,"ui-vendor",file),join(output,"ui",file))),
   copyFile(new URL("./quotes.mjs", import.meta.url), join(output, "quotes.mjs")),
   copyFile(new URL("./live.mjs", import.meta.url), join(output, "live.mjs")),
+  copyFile(new URL("./power-client.mjs", import.meta.url), join(output, "power-client.mjs")),
   // Plain ES module for browsers without JSON import attributes.
   writeFile(join(output,"food-release.mjs"),"export default "+JSON.stringify(foodRelease)+";\n"),
   writeFile(join(output,"sector-release.mjs"),"export default "+JSON.stringify(sectorRelease)+";\n"),
-  ...["market-data.mjs","market-client.mjs","snapshot.json","food-catalog.mjs","food.mjs",
+  ...["market-data.mjs","market-client.mjs","snapshot.json","food-catalog.mjs","food.mjs","power.mjs","power-index.mjs",
     "persian.mjs","sector-catalog.mjs","sectors.mjs","ui-sectors.mjs","ui-food.mjs","ui-table.mjs",
     "ui-chart.mjs","ui-cpi-rows.mjs"].map(file => copyFile(join(project,file),join(output,file))),
   copyFile(join(project,"ui-vendor","vazirmatn-OFL.txt"),join(output,"ui","vazirmatn-OFL.txt")),
   writeFile(join(output,"ui","vazirmatn.woff2"),Buffer.from(assets.font,"base64")),
-  writeFile(join(output,"site.css"),style.replace('url("/ui/vazirmatn.woff2")','url("./ui/vazirmatn.woff2")')),
+  writeFile(join(output,"site.css"),style.replace('url("/ui/vazirmatn.woff2")','url("./ui/vazirmatn.woff2")')+powerStyle),
 ]);

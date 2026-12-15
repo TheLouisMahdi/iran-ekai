@@ -191,6 +191,15 @@ export class OfficialCpiArchive {
         }
       }
     }
+    // Retain each accepted month for real-payment calculations, including
+    // a previous latest-only deployment's last month. Prefer original releases.
+    next.powerHistory={...previous.powerHistory};
+    for (const row of [previous.republication,previous.latest,next.republication,next.latest]) {
+      if (!row || (row.verification==="attributed_republication" &&
+          next.powerHistory[row.period]?.base_year===1400)) continue;
+      const {period,index,scope,source_url,verification,base_year,retrieved_at,payload_sha256}=row;
+      next.powerHistory[period]={period,index,scope,source_url,verification,base_year,retrieved_at,payload_sha256};
+    }
     await this.storage.put(records);
     return attempt;
   }

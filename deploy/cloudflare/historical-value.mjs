@@ -16,7 +16,7 @@ const tail = new RegExp(/^\s*(?:و\s+)?/.source + "(?<tail>" + /\d{1,3}/.source 
 const daily = /هر روز|روزی|روزانه|per day|every day|daily/u;
 const numeric = raw => words[raw] ?? Number(raw.replace(/[,٬]/g, ""));
 
-function moneyMentions(text) {
+export function moneyMentions(text) {
   const result = [];
   let end = 0;
   for (const match of text.matchAll(amounts)) {

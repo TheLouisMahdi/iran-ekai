@@ -2,6 +2,7 @@ import { escape } from "./ui-table.mjs";
 export { escape, tableRegion } from "./ui-table.mjs";
 
 const paths = {
+  power: '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h2m4 0h2m-8 5h2m4 0h2"/>',
   data: '<path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/>',
   markets: '<path d="M3 3v18h18M6 15l5-5 4 3 5-7M16 6h4v4"/>',
   assistant: '<path d="M20 11.5a8 8 0 0 1-8 7.5 9 9 0 0 1-3-.5L4 21l1.4-4.7A7.3 7.3 0 0 1 4 12a8 8 0 0 1 8-8 8 8 0 0 1 4 1"/><path d="M19 2v6m-3-3h6M8 12h8"/>',

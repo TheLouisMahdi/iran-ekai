@@ -1,4 +1,5 @@
 import { historicalValueAnswer } from "./historical-value.mjs";
+import { powerAnswer } from "./power-chat.mjs";
 import { foodAnswer } from "./food-chat.mjs";
 import { sectorAnswer } from "./sectors.mjs";
 import { failureCode } from "./retrieval.mjs";
@@ -175,7 +176,8 @@ export default {
       official:()=>archive(env,...publicRoutes["/official-cpi.json"]).catch(()=>({latest:official})),
       history:()=>archive(env,...publicRoutes["/market-history.json"]).catch(()=>[]),
       prediction: (target, horizon, threshold) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon, threshold) };
-    const direct = sectorAnswer(question.question,question.lang,economy) ??
+    const direct = await powerAnswer(question.question,question.lang,sources) ??
+      sectorAnswer(question.question,question.lang,economy) ??
       foodAnswer(question.question, question.lang,economy?.food) ??
       await historicalValueAnswer(question.question, question.lang, sources) ??
       await usdDriversAnswer(question.question, question.lang) ??

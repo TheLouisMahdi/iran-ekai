@@ -7,8 +7,8 @@ export function chatPage(lang, hostedModel, markets, options = {}) {
   const question = fa ? "سؤال شما" : "Your question";
   const settings = fa ? "تنظیمات گفت‌وگو" : "Conversation settings";
   const choices = fa
-    ? ["دلار و تتر چندند؟", "وقتی دلار تقریباً ثابت بود، سبد خوراکی چقدر تغییر کرد؟", "آخرین تورم مرکز آمار چیست؟", "مصالح چه اثری روی قیمت مسکن دارد؟", "قیمت متری گیشا و کرج", "قیمت پژو ۲۰۷ و دنا پلاس"]
-    : ["What are the USD and USDT prices?", "How did the food basket change when USD was nearly flat?", "What is the latest SCI inflation?", "How do construction costs affect housing?", "Housing in Gisha and Karaj", "Peugeot 207 and Dena prices"];
+    ? ["وام ۵۰ میلیون، قسط ۱ میلیون از شهریور تا آبان ۱۴۰۵ چه ارزشی داشت؟", "افت قدرت خرید ۵۰ میلیون از اردیبهشت تا آبان ۱۴۰۵", "دلار و تتر چندند؟", "وقتی دلار تقریباً ثابت بود، سبد خوراکی چقدر تغییر کرد؟", "آخرین تورم مرکز آمار چیست؟", "مصالح چه اثری روی قیمت مسکن دارد؟", "قیمت متری گیشا و کرج", "قیمت پژو ۲۰۷ و دنا پلاس"]
+    : ["50 million toman loan with 1 million monthly payments from 1405/06 to 1405/08", "What are the USD and USDT prices?", "How did the food basket change when USD was nearly flat?", "What is the latest SCI inflation?", "How do construction costs affect housing?", "Housing in Gisha and Karaj", "Peugeot 207 and Dena prices"];
   return shell(lang, "assistant", title, `
     <div class="assistant-layout">
       <section class="panel chat-panel" aria-labelledby="chat-title">
