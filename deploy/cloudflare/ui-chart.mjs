@@ -1,4 +1,4 @@
-import { escape } from "./ui-shell.mjs";
+import { escape } from "./ui-table.mjs";
 
 export function historyChart(points, lang, label, unit) {
   const series = points.filter(point => Number.isFinite(point.value) && Number.isFinite(point.x))

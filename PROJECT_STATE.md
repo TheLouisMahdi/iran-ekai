@@ -1,6 +1,10 @@
 # Project state
 
-## Current production state
+## Public service · 2026-12-15
+
+The user approved publishing the automated market dashboard and assistant without owner or admin access. This supersedes the hosted owner capabilities of D-014. Public prices have independent storage. The former deployment has no routes or schedules, and its records have not been transferred. Refer to the [public data and collection notes](docs/PUBLIC_MARKETS.md).
+
+## Historical production state
 
 The private Worker serves the owner workspace, native AI tools, research, persistent memory, scheduled forecasting, separately scored uncertainty trials and a private synthetic evaluation cohort. Cloudflare stores operational state in three SQLite Durable Objects. The local workbench remains optional. See [current acceptance and runtime version](UPDATED_FINAL_ACCEPTANCE_REPORT.md) and the [independent audit](INDEPENDENT_AUDIT.md).
 

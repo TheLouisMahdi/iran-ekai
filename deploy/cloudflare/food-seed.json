@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "calendar": "solar-hijri",
+  "scope": "Iran urban, SCI via Factnameh",
+  "denomination": "toman",
+  "article": "https://factnameh.com/fa/fact-checks/2026-12-09-iran-food-inflation-kalabarg-1405-08",
+  "levels": {
+    "url": "https://infogram.com/fc-2026-08-31-foodprice-2-1405-04-1hxj48mj0env52v",
+    "retrieved_at": "2026-12-15T12:34:20.452Z",
+    "payload_sha256": "223de3d9a27a1c460a7a2a9d392f32c23a7b1fd05c30ee0efd8ba76b6cf7bd5e"
+  },
+  "annual": {
+    "url": "https://infogram.com/fc-2026-08-31-foodprice-1-1405-04-1hnp27ej0y1dn4g",
+    "retrieved_at": "2026-12-15T12:34:20.584Z",
+    "payload_sha256": "c0a29f2b0489e4dca70370ca99a6298263ee16833a5236a4878687035aa81e75"
+  },
+  "fx": {
+    "url": "https://nerkhara.com/api/v1/history/usd.json",
+    "generated": "2026-12-15T12:32:31.000Z",
+    "retrieved_at": "2026-12-15T12:34:20.633Z",
+    "payload_sha256": "7140e98ab5b12e457b5557cea30cb360e64878768a2bcfb7752a437fe07ac115"
+  },
+  "observations": [
+    {
+      "period": "1405-01",
+      "prices": {
+        "chicken": 286623,
+        "eggs": 199174,
+        "rice": null,
+        "oil": 328128,
+        "meat": 1540816,
+        "pasta": 42603,
+        "sugar": 115909,
+        "milk": 101528,
+        "yogurt": 133752,
+        "cheese": 185611,
+        "pulses": 366495
+      },
+      "conflicts": {
+        "rice": {
+          "unit": 372939,
+          "reported": 655878
+        }
+      },
+      "yoy": {
+        "liquid": 308.1,
+        "mayo": 190.1
+      },
+      "usd": {
+        "mean": 156523.7171193548,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-02",
+      "prices": {
+        "chicken": 358267,
+        "eggs": 289110,
+        "rice": 390873,
+        "oil": null,
+        "meat": 1574638,
+        "pasta": 45872,
+        "sugar": 132752,
+        "milk": 107439,
+        "yogurt": 141654,
+        "cheese": 197264,
+        "pulses": 381726
+      },
+      "conflicts": {
+        "oil": {
+          "unit": 418036,
+          "reported": 33861
+        }
+      },
+      "yoy": {
+        "liquid": 353.9,
+        "mayo": 215.2,
+        "tea": 108.9,
+        "soda": 101.1
+      },
+      "usd": {
+        "mean": 171465.3426935484,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-03",
+      "prices": {
+        "chicken": 386344,
+        "eggs": 274727,
+        "rice": 405235,
+        "oil": 450674,
+        "meat": 1634479,
+        "pasta": 49731,
+        "sugar": 144658,
+        "milk": 118749,
+        "yogurt": 156840,
+        "cheese": 216519,
+        "pulses": 389070
+      },
+      "conflicts": {},
+      "yoy": {
+        "liquid": 367.6,
+        "mayo": 240.5,
+        "tuna": 108.3,
+        "tea": 110.3,
+        "soda": 109.7
+      },
+      "usd": {
+        "mean": 171917.17970645163,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-04",
+      "prices": {
+        "chicken": 329948,
+        "eggs": 244703,
+        "rice": 409795,
+        "oil": 480262,
+        "meat": 1652164,
+        "pasta": 51478,
+        "sugar": 149332,
+        "milk": 126555,
+        "yogurt": 169199,
+        "cheese": 249371,
+        "pulses": 389996
+      },
+      "conflicts": {},
+      "yoy": {
+        "liquid": 344.3,
+        "mayo": 253.1,
+        "tuna": 118.2,
+        "tea": 111,
+        "soda": 105.1
+      },
+      "usd": {
+        "mean": 177062.13520967742,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-05",
+      "prices": {
+        "chicken": 332927,
+        "eggs": 305314,
+        "rice": 410517,
+        "oil": 460309,
+        "meat": 1667365,
+        "pasta": 52550,
+        "sugar": 152285,
+        "milk": 131345,
+        "yogurt": null,
+        "cheese": 262773,
+        "pulses": 389406
+      },
+      "conflicts": {
+        "yogurt": {
+          "unit": 175115,
+          "reported": 430288
+        }
+      },
+      "yoy": {
+        "liquid": 340.3,
+        "mayo": 255.7,
+        "tuna": 130.7,
+        "tea": 114.5,
+        "soda": 101.7
+      },
+      "usd": {
+        "mean": 189238.2258064516,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-06",
+      "prices": {
+        "chicken": 305043,
+        "eggs": 308862,
+        "rice": 415324,
+        "oil": null,
+        "meat": 1768774,
+        "pasta": null,
+        "sugar": 153381,
+        "milk": 135185,
+        "yogurt": 181382,
+        "cheese": 268856,
+        "pulses": 389718
+      },
+      "conflicts": {
+        "oil": {
+          "unit": 485459,
+          "reported": 388367
+        },
+        "pasta": {
+          "unit": 108679,
+          "reported": 77628
+        }
+      },
+      "yoy": {
+        "liquid": 342.2,
+        "mayo": 253.3,
+        "paste": 104.7,
+        "tuna": 144.2,
+        "tea": 118,
+        "soda": 105.3
+      },
+      "usd": {
+        "mean": 220777.1302516129,
+        "days": 31
+      }
+    },
+    {
+      "period": "1405-07",
+      "prices": {
+        "chicken": 279632,
+        "eggs": 317526,
+        "rice": 427162,
+        "oil": 485341,
+        "meat": 1844901,
+        "pasta": 54834,
+        "sugar": 156765,
+        "milk": 139776,
+        "yogurt": 185231,
+        "cheese": 274243,
+        "pulses": 391813
+      },
+      "conflicts": {},
+      "yoy": {
+        "liquid": 337.9,
+        "mayo": 250.8,
+        "paste": 135,
+        "tuna": 152.4,
+        "tea": 122.6,
+        "soda": 108.9
+      },
+      "usd": {
+        "mean": 258157.19008,
+        "days": 30
+      }
+    },
+    {
+      "period": "1405-08",
+      "prices": {
+        "chicken": 340866,
+        "eggs": 349496,
+        "rice": 436852,
+        "oil": 489295,
+        "meat": 1907489,
+        "pasta": 57242,
+        "sugar": 192058,
+        "milk": 145151,
+        "yogurt": 189435,
+        "cheese": 280963,
+        "pulses": 394595
+      },
+      "conflicts": {},
+      "yoy": {
+        "liquid": 340.7,
+        "mayo": 244.2,
+        "paste": 173.6,
+        "tuna": 155.5,
+        "tea": 128.8,
+        "soda": 111.6
+      },
+      "usd": {
+        "mean": 268671.84585000004,
+        "days": 30
+      }
+    }
+  ]
+}

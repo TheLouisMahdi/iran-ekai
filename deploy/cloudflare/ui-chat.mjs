@@ -7,8 +7,8 @@ export function chatPage(lang, hostedModel, markets, options = {}) {
   const question = fa ? "سؤال شما" : "Your question";
   const settings = fa ? "تنظیمات گفت‌وگو" : "Conversation settings";
   const choices = fa
-    ? ["دلار و تتر چندند؟", "آخرین تورم مرکز آمار چیست؟", "گزارش روزانه بازار", "۱۰۰۰۰ ریال چند تومان است؟"]
-    : ["What are the USD and USDT prices?", "What is the latest SCI inflation?", "Daily market report", "10000 rials to tomans"];
+    ? ["دلار و تتر چندند؟", "وقتی دلار تقریباً ثابت بود، سبد خوراکی چقدر تغییر کرد؟", "آخرین تورم مرکز آمار چیست؟", "مصالح چه اثری روی قیمت مسکن دارد؟", "قیمت متری گیشا و کرج", "قیمت پژو ۲۰۷ و دنا پلاس"]
+    : ["What are the USD and USDT prices?", "How did the food basket change when USD was nearly flat?", "What is the latest SCI inflation?", "How do construction costs affect housing?", "Housing in Gisha and Karaj", "Peugeot 207 and Dena prices"];
   return shell(lang, "assistant", title, `
     <div class="assistant-layout">
       <section class="panel chat-panel" aria-labelledby="chat-title">

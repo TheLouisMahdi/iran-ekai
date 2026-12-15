@@ -3,6 +3,9 @@ import brent from "./brent-monthly.json" with { type: "json" };
 import { instruments } from "./market-quotes.mjs";
 import { escape, icon, sectionHeading, tableRegion } from "./ui-shell.mjs";
 import { historyChart } from "./ui-chart.mjs";
+import { foodPanel } from "./ui-food.mjs";
+import { sectorPanels } from "./ui-sectors.mjs";
+import { categories } from "./sector-catalog.mjs";
 
 const keys = { usd: "usd", eur: "eur", usdt: "usdt", "gold-18k": "gold" };
 const unit = (fa, id) => id === "xau" ? (fa ? "دلار" : "USD") : (fa ? "تومان" : "Toman");
@@ -19,8 +22,8 @@ export function marketPanel(lang, { quotes, providers }, { compact = false, quot
     return `<time dir="auto" data-time${datetime ? ` datetime="${escape(datetime)}"` : ""}>${datetime ? clock.format(new Date(datetime)) : "—"}</time>`;
   };
   const freshness = id => `<span class="freshness" data-status>${quotes[id] ? (quotes[id].stale ? (fa ? "قدیمی" : "Stale") : (fa ? "تازه" : "Fresh")) : "—"}</span>`;
-  const title = fa ? "قیمت‌های ارز و طلا" : "Currency and gold prices";
-  const refresh = fa ? "به‌روزرسانی قیمت‌ها" : "Refresh prices";
+  const title = fa ? "تابلوی قیمت‌ها" : "Price board";
+  const refresh = fa ? "به‌روزرسانی ارز و طلا" : "Refresh currencies and gold";
   const provider = name => providers[name]?.status === "available" ? (fa ? "دریافت شد" : "Received")
     : providers[name] ? (fa ? "آخرین دریافت ناموفق" : "Latest check failed") : (fa ? "در انتظار دریافت" : "Awaiting first check");
   const cards = Object.keys(keys).map(id => `<div class="quote-card" data-market-id="${id}">
@@ -33,6 +36,8 @@ export function marketPanel(lang, { quotes, providers }, { compact = false, quot
     <td class="table-price">${price(id)}</td><td>${unit(fa, id)}</td><td>${time(id)}</td><td>${freshness(id)}</td></tr>`).join("");
   const filters = [
     ["all", fa ? "همه" : "All"], ["currency", fa ? "ارز" : "Currencies"], ["gold", fa ? "طلا و سکه" : "Gold & coins"],
+    ["food", fa ? "خوراکی‌ها" : "Groceries"],
+    ...Object.entries(categories).map(([id,category])=>[id,category[lang]]),
   ];
   return `<section id="market-quotes" class="quote-workspace${compact ? " compact-markets" : ""}" aria-labelledby="market-title">
     <div class="quote-grid">${cards}</div>
@@ -40,6 +45,7 @@ export function marketPanel(lang, { quotes, providers }, { compact = false, quot
       ${sectionHeading("market-title", title, "markets", `<button class="icon-button refresh-quotes" type="button" aria-label="${refresh}" title="${refresh}">${icon("refresh")}</button>`)}
       <div class="market-tools" role="group" aria-label="${fa ? "گروه قیمت‌ها" : "Filter prices"}">
         ${filters.map(([id, name]) => `<button type="button" aria-pressed="${id === "all"}" data-filter="${id}">${name}</button>`).join("")}</div>
+      <div data-live-prices>
       ${tableRegion(title, `<table class="quote-table"><thead><tr>${labels.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`)}
       <p class="refresh-status" role="status" data-refresh-status></p>
       <details class="market-meta"><summary>${fa ? "منابع و زمان دریافت" : "Sources and timestamps"}</summary>
@@ -47,7 +53,9 @@ export function marketPanel(lang, { quotes, providers }, { compact = false, quot
         <ul><li><a href="https://nerkhara.com" dir="ltr">NerkhAra</a> · <span data-provider-status="nerkhara">${provider("nerkhara")}</span></li>
         <li><a href="https://gold-api.com" dir="ltr">Gold API</a> · <span data-provider-status="gold-api.com">${provider("gold-api.com")}</span></li></ul>
         <a href="${escape(quoteUrl)}">${fa ? "داده‌های قیمت" : "Quote data"}</a>
-      </details>
+      </details></div>
+      <p class="market-meta" data-economic-status role="status"></p>
+      <div data-economic-panels>${foodPanel(lang)}${sectorPanels(lang)}</div>
     </article></section>`;
 }
 

@@ -1,6 +1,7 @@
 import events from "../../data/phase02/iran-events.json" with { type: "json" };
 import { instruments, tehranDay } from "./market-quotes.mjs";
 import { normalize } from "./persian.mjs";
+import { foodAnswer } from "./food-chat.mjs";
 
 export const marketSources = {
   nerkhara: { name: "NerkhAra", url: "https://nerkhara.com/en/api/" },
@@ -208,6 +209,8 @@ export const isTradingStatusQuestion = question => route(question).type === "sus
 
 export async function answerQuestion(question, sources) {
   const { lang } = question;
+  const food = foodAnswer(question.question, lang);
+  if (food) return food;
   const intent = route(question);
   switch (intent.type) {
     case "quotes": return marketAnswer(intent, lang, sources.market);
@@ -237,7 +240,7 @@ export async function answerQuestion(question, sources) {
       return makeResponse("partial", limit + "\n" + archive.answer, archive.citations);
     }
     default: return makeResponse("needs_input", t(lang,
-      "می‌توانی دربارهٔ قیمت ارز و طلا، تورم مرکز آمار، گزارش روزانه، رویدادها، تبدیل ریال و تومان یا قدرت خرید سؤال بپرسی.",
-      "Ask about exchange rates, gold, SCI inflation, the daily report, economic events, rial/toman conversion, or purchasing power."));
+      "می‌توانی دربارهٔ قیمت ارز و طلا، سبد خوراکی، تورم مرکز آمار، گزارش روزانه، رویدادها، تبدیل ریال و تومان یا قدرت خرید سؤال بپرسی.",
+      "Ask about exchange rates, gold, grocery prices, SCI inflation, the daily report, economic events, rial/toman conversion, or purchasing power."));
   }
 }

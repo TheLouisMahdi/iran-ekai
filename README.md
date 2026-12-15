@@ -1,21 +1,14 @@
 # iran'eka'i
 
-[داشبورد عمومی بازار](https://thelouismahdi.github.io/iran-ekai/) · [Public market dashboard in English](https://thelouismahdi.github.io/iran-ekai/en.html)
+[تابلوی عمومی](https://thelouismahdi.github.io/iran-ekai/) · [دستیار](https://thelouismahdi.github.io/iran-ekai/chat.html) · [داده‌ها و زمان پایش](https://thelouismahdi.github.io/iran-ekai/data.html) · [English](https://thelouismahdi.github.io/iran-ekai/en.html)
 
-[Independent production audit](INDEPENDENT_AUDIT.md) · [Current release acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Owner evaluation progress](https://iran-ekai-archive-pilot.poimu80.workers.dev/api/evaluation)
+[روش پایش بازارها](docs/PUBLIC_MARKETS.md) · [سبد خوراکی و مقایسه با دلار](docs/FOOD_BASKET.md)
 
-The private forecast workspace issues experimental daily predictions for Iranian USD, USDT and 18K gold. [Forecast architecture](PREDICTION_ARCHITECTURE.md) · [Measured acceptance](UPDATED_FINAL_ACCEPTANCE_REPORT.md) · [Calibration](FORECAST_CALIBRATION_REPORT.md).
+GitHub Pages serves the bilingual site. A scheduled Cloudflare Worker reads public sources, records observations and answers questions. The site only requests data from that Worker. Routine updates require no local process, sign-in or repository changes.
 
-**Intelligence Beyond Economics.**  
-Technical identifier `iran-ekai`.
+The former owner deployment was retired on 2026-12-15. Its historical data remains isolated. Earlier [acceptance reports](UPDATED_FINAL_ACCEPTANCE_REPORT.md), [audit](INDEPENDENT_AUDIT.md) and [forecast documentation](PREDICTION_ARCHITECTURE.md) describe earlier versions.
 
-The verified checkpoint provides a local Persian and English dashboard, an attributed SQLite archive, a research watcher and search, a forecast ledger, and an optional owner console. The owner console provides a purchasing power calculator, evidence search and the recorded forecast ledger. The repository and GitHub Pages market dashboard are public. The Cloudflare owner dashboard requires sign-in. [Acceptance report](FINAL_ACCEPTANCE_REPORT.md)
-
-The Cloudflare pilot updates currency, gold and coin prices on its own schedule and shows the national CPI collection status. Viewing either language requires the owner's Cloudflare Access sign-in. [فارسی](https://iran-ekai-archive-pilot.poimu80.workers.dev/fa) · [English](https://iran-ekai-archive-pilot.poimu80.workers.dev/) · [Market collection](docs/MARKET_REFRESH.md)
-
-The private Worker runs opt-in Workers AI, structured economic tools, persistent private memory, research, forecasts and a financial workspace. The owner-approved rollout verified the native Cloudflare binding, a cited tool-backed reply, memory after reload and a stored preliminary research report. GitHub Pages publishes the market dashboard and [guest assistant](https://thelouismahdi.github.io/iran-ekai/chat.html). Anonymous chat uses a separate AI Worker, public sources and one bounded follow-up turn supplied by the current browser tab. Only aggregate daily model usage is persisted by the guest application. [Owner workspace](https://iran-ekai-archive-pilot.poimu80.workers.dev/owner) · [Production evidence](evidence/hosted_intelligence_release.json)
-
-## Start the dashboard
+## Optional local research tools
 
 After setup, run the following commands from the repository root. The listener is bound to your own computer.
 
@@ -28,7 +21,7 @@ $iranEkaiDb = './economic-memory.sqlite'
 & $iranEkaiPython -m iran_ekai serve --db $iranEkaiDb --port 8170
 ```
 
-Open [the local dashboard](http://127.0.0.1:8170/). The archive includes Brent and timeline inputs. WDI retrieval is a separate network call. Configure a unique local owner token through the [secure handover](docs/SECURE_HANDOVER.md) to enable the fixed-scenario calculator.
+Open [the local dashboard](http://127.0.0.1:8170/). The archive includes Brent and timeline inputs. WDI retrieval is a separate network call.
 
 See the [research watcher](docs/RESEARCH_WORKFLOW.md), [forecast evaluation](docs/FORECAST_EVALUATION.md), [model benchmarks](docs/MODEL_BENCHMARK.md), [network matrix](docs/NETWORK_ACCESS.md), [infrastructure cost report](docs/INFRASTRUCTURE_COST.md), [recovery guide](docs/RECOVERY.md), and [next actions](NEXT_ACTIONS.md).
 

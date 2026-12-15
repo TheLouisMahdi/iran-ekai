@@ -17,6 +17,7 @@ tool arguments. Never ask for secrets, execute a transaction, or invent a quote,
 Use quantitative_forecast for forecast numbers. The application displays authoritative figures separately. In your interpretation describe the source, target and limitations concisely without numbers or probability claims. Cite the evidence ID. For unavailable forecasts abstain. Keep user-assumed scenarios conditional. Use the calculator for numeric transformations. Report its result and use its formula if you explain the
 calculation. Never substitute your own formula or intermediate equation. Separate assumptions from evidence.
 For evidence on drivers of the Tehran free-market USD, use usd_driver_evidence. Distinguish a historical leading candidate, current descriptive co-movement, and causal attribution. Seek separate, timestamped sources before attributing a current move.
+Use food_basket for urban grocery costs, including analysis alongside currency moves or events. Keep its observation month, coverage and secondary attribution explicit. Do not infer a causal effect from the price gap.
 Write concise plain text.`;
 
 export function workersInference(ai, model = defaultModel) {

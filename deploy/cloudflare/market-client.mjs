@@ -7,18 +7,37 @@ export function attachMarketPanel(loadState, loadImmediately = false) {
   const refresh = panel.querySelector(".refresh-quotes");
   const filters = panel.querySelectorAll("[data-filter]");
   const rows = panel.querySelectorAll("[data-market-group]");
+  function showMonth() {
+    const month = panel.querySelector("[data-food-month]");
+    for (const view of panel.querySelectorAll("[data-food-period]")) {
+      view.hidden = view.dataset.foodPeriod !== month.value;
+    }
+  }
+  panel.addEventListener("change", e=>{if (e.target.matches("[data-food-month]")) showMonth();});
+  showMonth();
   let pending = false;
 
-  for (const button of filters) {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      for (const candidate of filters) candidate.setAttribute("aria-pressed", String(candidate === button));
-      for (const row of rows) {
-        const group = row.dataset.marketGroup;
-        row.hidden = filter !== "all" && (filter === "gold" ? group === "currency" : group !== filter);
-      }
-    });
+  function applyFilter() {
+    const filter=Array.from(filters).find(b=>b.dataset.filter===location.hash.slice(1))?.dataset.filter??"all";
+    panel.querySelector("[data-economic-status]").hidden =
+      panel.querySelector("[data-food]").hidden = !["all","food"].includes(filter);
+    for (const section of panel.querySelectorAll("[data-sector]")) {
+      section.hidden=filter!=="all" && section.dataset.sector!==filter;
+    }
+    panel.querySelector("[data-live-prices]").hidden = refresh.hidden = !["all","gold","currency"].includes(filter);
+    for (const candidate of filters) candidate.setAttribute("aria-pressed", String(candidate.dataset.filter===filter));
+    for (const row of rows) {
+      const group = row.dataset.marketGroup;
+      row.hidden = filter !== "all" && (filter === "gold" ? group === "currency" : group !== filter);
+    }
   }
+  for (const button of filters) button.addEventListener("click",()=>{
+    history.replaceState(null,"","#"+button.dataset.filter);
+    applyFilter();
+  });
+  window.addEventListener("hashchange",applyFilter);
+  panel.addEventListener("prices-updated",()=>{showMonth();applyFilter();});
+  applyFilter();
 
   async function refreshMarketPanel() {
     if (document.hidden || pending) return;

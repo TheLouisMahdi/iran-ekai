@@ -1,4 +1,5 @@
 import { usdDriverEvidence } from "./usd-drivers.mjs";
+import { foodEvidence, observations } from "./food.mjs";
 import { indicativeTether } from "./prediction-context.mjs";
 import { selectPrediction, compactPrediction } from "./prediction-service.mjs";
 import { conditionalPurchasingPower } from "./prediction-core.mjs";
@@ -93,6 +94,8 @@ export function createTools(sources, now, evidence = []) {
         const quote = (await sources.market()).quotes[id];
         return quote ? result({ series: id, ...quote }, [marketEvidence(quote)]) : result({ status: "missing" });
       }),
+    food_basket: tool("food_basket", "Read urban Iranian food prices, packaged category annual changes, fixed basket purchasing power and matched USD change. Solar Hijri months, newest last. Secondary source, separate from CPI.",
+      {period:{type:"string",enum:(sources.food?.observations??observations).map(row=>row.period)}}, async ({period})=>foodEvidence(period,sources.food)),
     inflation: tool("inflation", "Read Iranian official SCI CPI, separate attributed Mehr republication, and last direct check status.", {}, async () => {
       const { latest, republication, last_attempt: attempt } = await sources.official();
       return result({ latest: withCpiMonth(latest), republication: withCpiMonth(republication), direct_check: attempt?.status ?? null },

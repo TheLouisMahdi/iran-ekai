@@ -32,5 +32,21 @@ class_name = "GuestForecast"
 tag = "v2"
 new_sqlite_classes = ["GuestForecast"]
 
+[[durable_objects.bindings]]
+name = "PUBLIC_ECONOMY"
+class_name = "PublicEconomy"
+
+[[durable_objects.bindings]]
+name = "PUBLIC_MARKETS"
+class_name = "MarketQuoteArchive"
+
+[[durable_objects.bindings]]
+name = "PUBLIC_CPI"
+class_name = "OfficialCpiArchive"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["PublicEconomy", "MarketQuoteArchive", "OfficialCpiArchive"]
+
 [triggers]
-crons = ["20 1,9,17 * * *"]
+crons = ["* * * * *"]

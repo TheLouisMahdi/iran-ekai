@@ -1,4 +1,10 @@
 import { historicalValueAnswer } from "./historical-value.mjs";
+import { foodAnswer } from "./food-chat.mjs";
+import { sectorAnswer } from "./sectors.mjs";
+import { failureCode } from "./retrieval.mjs";
+export { PublicEconomy } from "./public-archive.mjs";
+export { MarketQuoteArchive } from "./market-quotes.mjs";
+export { OfficialCpiArchive } from "./official-cpi.mjs";
 import { usdDriversAnswer } from "./usd-drivers.mjs";
 import { currentPrediction, forecastAnswer, conversationTopic } from "./forecast-chat.mjs";
 import { targets } from "./prediction-core.mjs";
@@ -88,16 +94,60 @@ function validHistory(history) {
     typeof row.answer === "string" && row.answer.length <= 500);
 }
 
+const publicRoutes={
+  "/api/economy":["PUBLIC_ECONOMY","/snapshot"],
+  "/markets.json":["PUBLIC_MARKETS","/state"],
+  "/market-history.json":["PUBLIC_MARKETS","/history"],
+  "/official-cpi.json":["PUBLIC_CPI","/state"],
+};
+async function archive(env,key,path,slot) {
+  const stub=env[key]?.getByName("public-v1");
+  if (!stub) throw Error("public_archive_unavailable");
+  const response=await stub.fetch("https://public.invalid"+path,slot ?
+    {method:"POST",headers:{"x-scheduled-at":String(slot)}} : undefined);
+  if (!response.ok) throw Error("archive_read_failed");
+  return response.json();
+}
+async function collectDue(env,slot) {
+  const due=await archive(env,"PUBLIC_ECONOMY","/tick",slot);
+  await Promise.all(due.map(task=>archive(env,"PUBLIC_ECONOMY","/"+task,slot)));
+}
 export default {
-  async scheduled(_event, env) {
-    await Promise.all(targets.map(target => forecastArchive(env, "/update-prediction", { target })));
+  async scheduled(event, env) {
+    const slot=event.scheduledTime;
+    const date=new Date(slot), minute=date.getUTCMinutes(), hour=date.getUTCHours();
+    const jobs=[archive(env,"PUBLIC_MARKETS","/collect",slot),collectDue(env,slot)];
+    if (minute===17 && hour%6===0) jobs.push(archive(env,"PUBLIC_CPI","/collect",slot));
+    else if (minute%5===0) jobs.push(archive(env,"PUBLIC_CPI","/state").then(state=>
+      state.last_attempt ? null : archive(env,"PUBLIC_CPI","/collect",slot)));
+    if (minute===20 && hour%8===1) jobs.push(...targets.map(target => forecastArchive(env, "/update-prediction", { target })));
+    const results=await Promise.allSettled(jobs);
+    if (results.some(r=>r.status==="rejected")) throw Error("public_collection_incomplete");
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const headers = {
       "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", Vary: "Origin",
     };
     const json = (data, status = 200) => Response.json(data, { status, headers });
-    if (new URL(request.url).pathname !== "/api/chat") return json({ error: "not_found" }, 404);
+    const pathname=new URL(request.url).pathname;
+    if (Object.hasOwn(publicRoutes,pathname) && request.method==="GET") {
+      headers["Access-Control-Allow-Origin"]="*";
+      try {
+        const data=await archive(env,...publicRoutes[pathname]);
+        // On a new namespace, prime once while Cron configuration propagates.
+        // Slots and due times are server-controlled. A read cannot force a refresh.
+        const slot=Math.floor(Date.now()/60000)*60000;
+        const cold=pathname==="/api/economy" && Object.values(data.checks??{}).some(c=>c.status==="baseline");
+        if (cold) ctx?.waitUntil(collectDue(env,slot));
+        if (pathname==="/markets.json" && !data.providers?.nerkhara)
+          ctx?.waitUntil(archive(env,"PUBLIC_MARKETS","/collect",slot));
+        if (pathname==="/official-cpi.json" && !data.last_attempt)
+          ctx?.waitUntil(archive(env,"PUBLIC_CPI","/collect",slot));
+        headers["Cache-Control"]=cold?"no-store":pathname==="/markets.json"?"public, max-age=30":"public, max-age=300";
+        return json(data);
+      } catch(error) { return json({error:failureCode(error)},503); }
+    }
+    if (pathname !== "/api/chat") return json({ error: "not_found" }, 404);
     if (request.headers.get("Origin") !== origin) return json({ error: "origin_denied" }, 403);
     headers["Access-Control-Allow-Origin"] = origin;
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
@@ -117,9 +167,17 @@ export default {
     const history = payload?.history ?? [];
     if (!question || !validHistory(history)) return json({ error: "invalid_question" }, 400);
 
-    const sources = { market, official: async () => ({ latest: official }), history: async () => [],
+    const economy=await archive(env,...publicRoutes["/api/economy"]).catch(()=>undefined);
+    const sources = { market:async()=>{
+        const saved=await archive(env,...publicRoutes["/markets.json"]).catch(()=>null);
+        return saved && Object.keys(saved.quotes).length?saved:market();
+      }, food:economy?.food, economy,
+      official:()=>archive(env,...publicRoutes["/official-cpi.json"]).catch(()=>({latest:official})),
+      history:()=>archive(env,...publicRoutes["/market-history.json"]).catch(()=>[]),
       prediction: (target, horizon, threshold) => currentPrediction((path, input) => forecastArchive(env, path, input), target, horizon, threshold) };
-    const direct = await historicalValueAnswer(question.question, question.lang, sources) ??
+    const direct = sectorAnswer(question.question,question.lang,economy) ??
+      foodAnswer(question.question, question.lang,economy?.food) ??
+      await historicalValueAnswer(question.question, question.lang, sources) ??
       await usdDriversAnswer(question.question, question.lang) ??
       await forecastAnswer(question.question, question.lang, sources, history, question.context, payload.forecast_context);
     const forecast_context = conversationTopic(question.question, history, question.context, payload.forecast_context);

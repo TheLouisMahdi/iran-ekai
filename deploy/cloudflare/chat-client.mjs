@@ -1,4 +1,4 @@
-export const chatClient = String.raw`
+const renderClient = memoryControls => String.raw`
 "use strict";
 const form = document.getElementById("chat-form");
 const input = document.getElementById("question");
@@ -171,7 +171,57 @@ function showAnswer(result) {
   scroll.scrollTop = scroll.scrollHeight;
 }
 
-async function loadMemory() {
+${memoryControls}
+async function ask(question) {
+  const response = await fetch(form.action, { method: "POST", redirect: "error", credentials: guest ? "omit" : "same-origin",
+    headers: { "Content-Type": "application/json", "X-Ekai-Chat": "1" },
+    body: requestBody(question) });
+  if (response.status === 429) throw new Error("rate_limited");
+  if (!response.ok) throw new Error("unavailable");
+  return response.json();
+}
+
+for (const button of document.querySelectorAll("button[data-question]")) {
+  button.addEventListener("click", () => {
+    input.value = button.textContent;
+    input.focus();
+  });
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (send.disabled || !input.value.trim()) return;
+  const question = input.value.trim();
+  input.value = "";
+  send.disabled = true;
+  if (clear) clear.disabled = true;
+  status.textContent = text("در حال بررسی داده‌ها…", "Checking evidence…");
+  message("user", question);
+  try {
+    const result = await ask(question);
+    remember(question, result.answer);
+    context = result.context;
+    forecastTopic = result.forecast_context ?? null;
+    showAnswer(result);
+    status.textContent = result.fallback_reason === "daily_budget_exhausted"
+      ? text("سهمیهٔ پاسخ هوشمند امروز مصرف شده است. این پاسخ از داده‌های موجود است.", "Today’s AI budget is exhausted. This answer uses the available data.")
+      : result.fallback_reason
+      ? text("پاسخ از داده‌های موجود تهیه شد.", "Answered from available data.") : "";
+  } catch (error) {
+    status.textContent = error.message === "rate_limited"
+      ? text("یک دقیقه صبر کنید و دوباره سؤال بپرسید.", "Please wait a minute before asking again.")
+      : text("پاسخ دریافت نشد. دوباره تلاش کنید.", "No response received. Try again.");
+    if (!input.value) input.value = question;
+  } finally {
+    send.disabled = false;
+    if (clear) clear.disabled = false;
+    input.focus();
+  }
+});
+`;
+
+export const publicChatClient = renderClient("");
+export const chatClient = renderClient(String.raw`async function loadMemory() {
   if (!model) return;
   send.disabled = clear.disabled = true;
   try {
@@ -211,47 +261,4 @@ clear?.addEventListener("click", async () => {
   }
 });
 loadMemory();
-
-for (const button of document.querySelectorAll("button[data-question]")) {
-  button.addEventListener("click", () => {
-    input.value = button.textContent;
-    input.focus();
-  });
-}
-
-form.addEventListener("submit", async event => {
-  event.preventDefault();
-  if (send.disabled || !input.value.trim()) return;
-  const question = input.value.trim();
-  input.value = "";
-  send.disabled = true;
-  if (clear) clear.disabled = true;
-  status.textContent = text("در حال بررسی داده‌ها…", "Checking evidence…");
-  message("user", question);
-  try {
-    const response = await fetch(form.action, { method: "POST", redirect: "error", credentials: guest ? "omit" : "same-origin",
-      headers: { "Content-Type": "application/json", "X-Ekai-Chat": "1" },
-      body: requestBody(question) });
-    if (response.status === 429) throw new Error("rate_limited");
-    if (!response.ok) throw new Error("unavailable");
-    const result = await response.json();
-    remember(question, result.answer);
-    context = result.context;
-    forecastTopic = result.forecast_context ?? null;
-    showAnswer(result);
-    status.textContent = result.fallback_reason === "daily_budget_exhausted"
-      ? text("سهمیهٔ پاسخ هوشمند امروز مصرف شده است. این پاسخ از داده‌های موجود است.", "Today’s AI budget is exhausted. This answer uses the available data.")
-      : result.fallback_reason
-      ? text("پاسخ از داده‌های موجود تهیه شد.", "Answered from available data.") : "";
-  } catch (error) {
-    status.textContent = error.message === "rate_limited"
-      ? text("یک دقیقه صبر کنید و دوباره سؤال بپرسید.", "Please wait a minute before asking again.")
-      : text("پاسخ دریافت نشد. دوباره تلاش کنید.", "No response received. Try again.");
-    if (!input.value) input.value = question;
-  } finally {
-    send.disabled = false;
-    if (clear) clear.disabled = false;
-    input.focus();
-  }
-});
-`;
+`);

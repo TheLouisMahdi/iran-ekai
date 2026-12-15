@@ -94,6 +94,25 @@ svg { display: block; width: 1em; height: 1em; flex: none; }
 .market-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .7rem; }
 .market-tools button, .examples button { background: #eff5f9; border-color: transparent; min-height: 2.2rem; font-size: .8rem; }
 .market-tools button[aria-pressed="true"] { color: white; background: var(--link); }
+.food-panel { border-block-start: 1px solid var(--line); margin-block-start: .8rem; padding: .8rem .2rem .2rem; }
+.food-panel p, .food-heading label { font-size: .81rem; color: var(--muted); margin-block: .55rem; }
+.food-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.food-heading select { font: inherit; font-weight: 680; background: var(--card); color: var(--link); padding: .3rem; border: 1px solid var(--line); border-radius: .45rem; }
+.food-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.8rem), 1fr)); gap: .4rem; margin-block: .75rem; }
+.food-stats div { background: #eff5f9; padding: .65rem; border-radius: .6rem; }
+.food-stats div:first-child { background: #e3f5f1; color: #095b51; }
+.food-stats dt { font-size: .75rem; }
+.food-stats dd { margin: 0; font-size: .98rem; font-weight: 750; }
+.food-panel th span { color: #087267; font-size: .6rem; }
+.food-panel td { white-space: nowrap; }
+.food-panel details, .food-panel footer { margin-block-start: .5rem; }
+.sector aside { background: #e7f7f3; padding: .8rem; margin-block: .75rem; border-radius: .65rem; font-size: .85rem; color: #14504b; }
+.sector th small { display: block; color: var(--muted); }
+.sector th { min-width: 4.5rem; }
+.sector td { padding-inline: .5rem; }
+.sector .table-price { color: var(--link); }
+.sector h3 { margin-block: .2rem; }
+.market-meta:empty { display: none; }
 .market-tools button:not([aria-pressed="true"]):hover, .examples button:hover { background: var(--blue-tint); }
 .market-values { max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: .7rem; }
 table { width: 100%; border-collapse: collapse; font-size: .84rem; text-align: start; font-variant-numeric: tabular-nums; }

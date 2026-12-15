@@ -1,0 +1,142 @@
+{
+  "materials": {
+    "values": {
+      "cement": {
+        "price": 4885400,
+        "date": "1405-09-23"
+      },
+      "bitumen": {
+        "price": 63567,
+        "date": "1405-09-18"
+      },
+      "rebar": {
+        "price": 108225,
+        "date": "1405-09-24"
+      },
+      "beam": {
+        "price": 119496,
+        "date": "1405-09-24"
+      },
+      "sheet": {
+        "price": 159545,
+        "date": "1405-09-24"
+      }
+    },
+    "retrieved_at": "2026-12-15T12:34:20.185Z",
+    "payload_sha256": "59772575751b6cd79cffd36ec222d12d57c1b11b1de4d98a184931dcfd77cc05"
+  },
+  "cars": {
+    "values": {
+      "saina": {
+        "price": 2050000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      },
+      "shahin": {
+        "price": 3500000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      },
+      "peugeot": {
+        "price": 2790000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      },
+      "soren": {
+        "price": 3560000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      },
+      "dena": {
+        "price": 4490000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      },
+      "tara": {
+        "price": 4450000000,
+        "modelYear": 1405,
+        "age_minutes_at_capture": 420
+      }
+    },
+    "retrieved_at": "2026-12-15T12:34:22.052Z",
+    "payload_sha256": "ffdc1e4e8d440e06247d8711948cda47f941a77a57ef050570c94b1c5461b8b0"
+  },
+  "neighborhoods": {
+    "values": {
+      "zaferanieh": {
+        "price": 960600000,
+        "offers": 921,
+        "date": "1405-09-24"
+      },
+      "shahrak": {
+        "price": 784300000,
+        "offers": 701,
+        "date": "1405-09-24"
+      },
+      "saadat": {
+        "price": 750000000,
+        "offers": 2013,
+        "date": "1405-09-24"
+      },
+      "gisha": {
+        "price": 650000000,
+        "offers": 1095,
+        "date": "1405-09-24"
+      },
+      "yousef": {
+        "price": 616700000,
+        "offers": 1613,
+        "date": "1405-09-24"
+      }
+    },
+    "retrieved_at": "2026-12-15T12:34:20.562Z",
+    "payload_sha256": "3f4ea3ae2b18070708de2ed818bee5c50ad36c07921f0d91c543aa43dd0ef3b9",
+    "tehran_toman": 307100000
+  },
+  "cities": {
+    "values": {
+      "tehran": {
+        "price": 307100000,
+        "offers": 151564,
+        "date": null
+      },
+      "mashhad": {
+        "price": 144400000,
+        "offers": 64692,
+        "date": null
+      },
+      "karaj": {
+        "price": 142900000,
+        "offers": 35433,
+        "date": null
+      },
+      "shiraz": {
+        "price": 179000000,
+        "offers": 32517,
+        "date": null
+      },
+      "tabriz": {
+        "price": 139600000,
+        "offers": 24679,
+        "date": null
+      },
+      "isfahan": {
+        "price": 142000000,
+        "offers": 22525,
+        "date": null
+      },
+      "pardis": {
+        "price": 116200000,
+        "offers": 16382,
+        "date": null
+      },
+      "parand": {
+        "price": 42600000,
+        "offers": 16136,
+        "date": null
+      }
+    },
+    "retrieved_at": "2026-12-15T12:34:20.582Z",
+    "payload_sha256": "d81cfe34b7b4c2b973c76b73b234fd1948caaa121b0450bfc8e0400a35dfd032"
+  }
+}
