@@ -11,7 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 domestic = ["persiantools==6.2.0", "tzdata==2026.6"]
-documents = ["openpyxl==3.1.5", "pypdf==7.2.0", "defusedxml==0.7.1"]
+documents = ["openpyxl==3.1.5", "pypdf==7.4.2", "defusedxml==0.7.1"]
 validation = ["jsonschema==4.26.0", "rfc3339-validator==0.1.4", "rfc3986-validator==0.1.1"]
 
 [project.scripts]
